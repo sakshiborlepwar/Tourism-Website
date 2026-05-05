@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reviews & Feedback - WanderTours Travel</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:#0f172a;color:#f1f5f9;line-height:1.6;overflow-x:hidden;}
+.main-container{max-width:1100px;margin:0 auto;padding:0 20px;}
+
+/* Professional Header */
+.header{background:linear-gradient(135deg,#1e293b 0%,#334155 100%);color:white;padding:20px 0;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,0.1);}
+.header-content{display:flex;justify-content:space-between;align-items:center;}
+.logo{font-size:1.8rem;font-weight:700;background:linear-gradient(45deg,#3b82f6,#06b6d4);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.header-nav{display:flex;gap:30px;}
+.nav-link{color:#cbd5e1;font-weight:500;text-decoration:none;transition:all 0.3s;}
+.nav-link:hover{color:#3b82f6;transform:translateY(-2px);}
+
+/* Hero Section */
+.hero{background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%231e293b" width="1200" height="400"/><defs><pattern id="worldmap" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><circle fill=\"%233b82f6\" opacity=\"0.1\" cx=\"20\" cy=\"20\" r=\"2\"/><circle fill=\"%2306b6d4\" opacity=\"0.1\" cx=\"80\" cy=\"80\" r=\"1.5\"/><circle fill=\"%23f59e\" opacity=\"0.05\" cx=\"50\" cy=\"30\" r=\"1\"/></pattern></defs><rect fill=\"url(%23worldmap)\" width=\"1200\" height=\"400\"/></svg>') center/cover no-repeat;background-color:#1e293b;color:white;padding:100px 0;text-align:center;position:relative;}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.4);}
+.hero-content{position:relative;z-index:2;}
+.hero h1{font-size:3rem;font-weight:700;margin-bottom:1rem;}
+.hero-subtitle{font-size:1.2rem;opacity:0.9;max-width:600px;margin:0 auto;}
+
+/* Content Sections */
+.content-section{background:white;color:#1e293b;border-radius:24px;padding:50px 40px;margin:40px 0;box-shadow:0 20px 60px rgba(0,0,0,0.08);border:1px solid rgba(255,255,255,0.8);}
+.content-section.hidden{display:none;}
+.section-title{display:flex;align-items:center;gap:15px;font-size:1.8rem;font-weight:600;margin-bottom:30px;color:#1e293b;}
+.section-title i{color:#3b82f6;}
+
+/* Navigation Tabs */
+.tab-buttons{display:flex;gap:15px;justify-content:center;margin-bottom:30px;}
+.tab-btn{padding:12px 24px;border:2px solid #e2e8f0;border-radius:12px;background:#f8fafc;font-weight:600;cursor:pointer;transition:all 0.3s;}
+.tab-btn.active{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:white;border-color:#3b82f6;transform:translateY(-2px);}
+
+/* Reviews Form Styles */
+.filters-row{display:flex;gap:20px;align-items:center;margin-bottom:30px;flex-wrap:wrap;}
+.filter-select{padding:12px 20px;border:2px solid #e2e8f0;border-radius:12px;background:white;font-weight:500;transition:all 0.3s;cursor:pointer;}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-bottom:30px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-bottom:30px;}
+.rating-controls{display:flex;flex-direction:column;gap:25px;}
+.form-group label{display:block;font-weight:500;color:#475569;margin-bottom:8px;font-size:0.95rem;}
+.form-input,.form-select,.form-textarea{width:100%;padding:14px 18px;border:2px solid #e2e8f0;border-radius:12px;font-size:1rem;font-family:inherit;transition:all 0.3s;background:white;color:#1e293b;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:#3b82f6;transform:translateY(-1px);box-shadow:0 10px 25px rgba(59,130,246,0.15);}
+.form-textarea{min-height:100px;resize:vertical;}
+.rating-stars{display:flex;gap:8px;justify-content:center;}
+.star-rating{font-size:2.2rem;cursor:pointer;color:#d1d5db;transition:all 0.3s;padding:12px;border-radius:12px;}
+.star-rating:hover,.star-rating.active{color:#f59e0b;transform:scale(1.15);background:rgba(245,158,11,0.1);}
+.emoji-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.emoji-btn{font-size:2rem;padding:16px;border:2px solid #e2e8f0;border-radius:16px;background:white;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;justify-content:center;}
+.emoji-btn:hover,.emoji-btn.active{border-color:#3b82f6;background:rgba(59,130,246,0.1);transform:translateY(-4px) scale(1.1);}
+.preview-card{background:linear-gradient(135deg,#f8fafc,#e2e8f0);border:1px solid #cbd5e1;border-radius:16px;padding:25px;margin-bottom:25px;box-shadow:0 8px 25px rgba(0,0,0,0.08);}
+.preview-header{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-weight:600;color:#1e293b;}
+.preview-stars{font-size:1.6rem;color:#f59e0b;}
+
+/* Feedback Form Styles */
+.progress-bar{background:#e2e8f0;border-radius:12px;height:12px;overflow:hidden;margin:10px 0;}
+.progress-fill{background:linear-gradient(90deg,#10b981,#059669);height:100%;transition:all 0.3s;display:flex;align-items:center;justify-content:center;color:white;font-weight:600;border-radius:12px;min-width:50px;}
+.feedback-nav-buttons{display:flex;gap:15px;justify-content:center;margin-top:30px;}
+.reach-out-btn{padding:14px 28px;font-size:18px;background:#1e3d59;color:white;border:none;border-radius:6px;cursor:pointer;transition:all 0.3s;font-weight:600;}
+.reach-out-btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(30,61,89,0.3);}
+
+/* Action Buttons */
+.action-buttons{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border:none;border-radius:12px;font-weight:600;font-size:1rem;cursor:pointer;transition:all 0.3s;text-decoration:none;}
+.btn-primary{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:white;box-shadow:0 8px 25px rgba(59,130,246,0.3);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 35px rgba(59,130,246,0.4);}
+.btn-danger{background:#fee2e2;color:#dc2626;border:2px solid #fecaca;}
+.btn-danger:hover{background:#fecaca;transform:translateY(-2px);}
+
+/* Reviews & Feedback List */
+.reviews-list{display:flex;flex-direction:column;gap:20px;max-height:400px;overflow-y:auto;}
+.review-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:25px;transition:all 0.3s;position:relative;}
+.review-item:hover{transform:translateY(-4px);box-shadow:0 15px 40px rgba(0,0,0,0.1);}
+.review-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:15px;}
+.review-title{font-weight:600;color:#1e293b;font-size:1.15rem;}
+.review-score{display:flex;align-items:center;gap:8px;font-size:1.1rem;color:#f59e0b;}
+.review-body{color:#475569;line-height:1.6;margin-bottom:15px;}
+.review-footer{font-size:0.9rem;color:#64748b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.review-delete{
+  background:#fee2e2;
+  color:#dc2626;
+  border:none;
+  border-radius:8px;
+  padding:6px 10px;
+  font-size:0.8rem;
+  cursor:pointer;
+  transition:all 0.3s;
+}
+.review-delete:hover{background:#fecaca;transform:scale(1.05);}
+
+/* Toast & Success */
+.toast,.fb-success{position:fixed;top:20px;right:20px;background:#10b981;color:white;padding:16px 24px;border-radius:12px;box-shadow:0 10px 30px rgba(16,185,129,0.3);transform:translateX(400px);transition:transform 0.4s ease-in-out;z-index:1000;font-weight:500;}
+.toast.show,.fb-success.show{transform:translateX(0);}
+
+/* Responsive */
+@media (max-width:768px){
+  .header-nav{display:none;}
+  .form-grid{grid-template-columns:1fr;}
+  .rating-stars{justify-content:flex-start;}
+  .emoji-grid{grid-template-columns:repeat(2,1fr);}
+  .stats-grid{grid-template-columns:1fr;}
+  .filters-row{flex-direction:column;align-items:stretch;}
+  .tab-buttons{flex-direction:column;}
+  .rating-controls{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="main-container">
+    <div class="hero-content">
+      <h1>Share Your Experience</h1>
+      <p class="hero-subtitle">Leave a review or feedback to help fellow travelers</p>
+    </div>
+  </div>
+</section>
+
+<div class="main-container">
+  <!-- Tab Navigation -->
+  <div class="tab-buttons">
+    <button class="tab-btn active" onclick="showSection('reviewSection', this)">Reviews</button>
+    <button class="tab-btn" onclick="showSection('feedbackSection', this)">Feedback</button>
+  </div>
+
+  <!-- Reviews Section -->
+  <section class="content-section" id="reviewSection">
+    <div class="section-title">
+      <i class="fas fa-star"></i>
+      <span>Share Your Review</span>
+    </div>
+
+    <div class="filters-row">
+      <select class="filter-select" id="packageFilter">
+        <option>All Destinations</option>
+        <option>Goa Delight</option>
+        <option>Manali Adventure</option>
+        <option>Kashmir Paradise</option>
+        <option>Kerala Backwaters</option>
+        <option>Rajasthan Royal Tour</option>
+        <option>Andaman Escape</option>
+        <option>Dubai Luxury Tour</option>
+        <option>Ladakh Expedition</option>
+        <option>New York City</option>
+        <option>Bali Bliss</option>
+        <option>London Highlights</option>
+        <option>Tokyo Explorer</option>
+        <option>Dubai Luxury</option>
+        <option>Maldives Paradise</option>
+        <option>Paris Escape</option>
+        <option>Rome Heritage</option>
+      </select>
+      <div class="stats-grid">
+        <div>Total Reviews: <span id="reviewCount">0</span></div>
+        <div>Avg Rating: <span id="avgRating">0</span>/5</div>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" class="form-input" id="customerName" placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label>Destination</label>
+        <select class="form-select" id="destinationSelect">
+          <option value="">Select Package</option>
+          <option>Goa Delight</option>
+          <option>Manali Adventure</option>
+          <option>Kashmir Paradise</option>
+          <option>Kerala Backwaters</option>
+          <option>Rajasthan Royal Tour</option>
+          <option>Andaman Escape</option>
+          <option>Dubai Luxury Tour</option>
+          <option>Ladakh Expedition</option>
+          <option>New York City</option>
+          <option>Bali Bliss</option>
+          <option>London Highlights</option>
+          <option>Tokyo Explorer</option>
+          <option>Dubai Luxury</option>
+          <option>Maldives Paradise</option>
+          <option>Paris Escape</option>
+          <option>Rome Heritage</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="rating-controls">
+      <div class="form-group">
+        <label>Rating</label>
+        <div class="rating-stars" id="starRating">
+          <span class="star-rating" data-rating="1">★</span>
+          <span class="star-rating" data-rating="2">★</span>
+          <span class="star-rating" data-rating="3">★</span>
+          <span class="star-rating" data-rating="4">★</span>
+          <span class="star-rating" data-rating="5">★</span>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label>Experience</label>
+        <textarea class="form-textarea" id="reviewText" placeholder="Tell us about your journey with WanderTours..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Feeling</label>
+        <div class="emoji-grid" id="emojiGrid">
+          <button type="button" class="emoji-btn" data-emoji="😍">😍</button>
+          <button type="button" class="emoji-btn" data-emoji="😊">😊</button>
+          <button type="button" class="emoji-btn" data-emoji="😐">😐</button>
+          <button type="button" class="emoji-btn" data-emoji="😞">😞</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-card" id="previewArea">
+      <div style="color:#64748b;">Your review will appear here as you type</div>
+    </div>
+
+    <div class="action-buttons">
+      <button type="button" class="btn btn-primary" id="submitBtn">
+        <i class="fas fa-paper-plane"></i> Submit Review
+      </button>
+      <button type="button" class="btn btn-danger" id="clearAllBtn">
+        <i class="fas fa-trash"></i> Clear All Reviews
+      </button>
+    </div>
+
+    <div class="reviews-list" id="reviewsList"></div>
+  </section>
+
+  <!-- Feedback Section -->
+  <section class="content-section hidden" id="feedbackSection">
+    <div class="section-title">
+      <i class="fas fa-comments"></i>
+      <span>Share Your Feedback</span>
+    </div>
+
+    <!-- Feedback Filters & Counter -->
+    <div class="filters-row">
+      <select class="filter-select" id="feedbackFilter">
+        <option>All Feedback</option>
+        <option>Praise</option>
+        <option>Suggestion</option>
+        <option>Complaint</option>
+        <option>Question</option>
+      </select>
+      <div style="font-weight: 600; color: #3b82f6;">
+        Total Feedback: <span id="feedbackCount">0</span>
+      </div>
+    </div>
+
+    <form id="feedbackForm">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="fbName" class="form-input" placeholder="Your Name">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="fbEmail" class="form-input" placeholder="Your Email">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Feedback Type</label>
+        <select class="form-select" id="fbType" onchange="updateMood()" style="width:100%;">
+          <option value="">--Choose--</option>
+          <option value="Praise">Praise</option>
+          <option value="Suggestion">Suggestion</option>
+          <option value="Complaint">Complaint</option>
+          <option value="Question">Question</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Mood</label>
+        <div class="progress-bar">
+          <div class="progress-fill" id="fbMood">😐</div>
+        </div>
+        <div id="fbMoodText" style="text-align:center;font-weight:600;margin-top:5px;">Neutral</div>
+      </div>
+
+      <div class="form-group">
+        <label>Message</label>
+        <textarea class="form-textarea" id="fbMessage" placeholder="Write your feedback..."></textarea>
+      </div>
+
+      <div class="action-buttons">
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-paper-plane"></i> Submit Feedback
+        </button>
+        <button type="button" class="btn btn-danger" onclick="clearAllFeedbacks()" style="margin-left:10px;">
+          <i class="fas fa-trash"></i> Clear All Feedback
+        </button>
+      </div>
+    </form>
+
+    <div class="reviews-list" id="feedbackList"></div>
+
+    <div class="feedback-nav-buttons">
+      <button class="reach-out-btn" onclick="window.location.href='gallery.html'">Travel Adventures →</button>
+    </div>
+  </section>
+</div>
+
+<div id="toast" class="toast"></div>
+<div id="fbSuccess" class="fb-success">✅ Feedback Submitted Successfully!</div>
+
+<script>
+let currentRating = 0;
+let currentEmoji = '';
+let reviews = JSON.parse(localStorage.getItem('wanderToursReviews')) || [];
+let feedbacks = JSON.parse(localStorage.getItem('wanderToursFeedbacks')) || [];
+
+// Global elements
+let starRatingEl, emojiGridEl, previewAreaEl, reviewsListEl, packageFilterEl, reviewCountEl, avgRatingEl;
+let fbMoodEl, fbMoodTextEl, feedbackListEl, feedbackFilterEl, feedbackCountEl;
+
+function showSection(sectionName, button) {
+  document.querySelectorAll('.content-section').forEach(section => {
+    section.classList.add('hidden');
+  });
+  document.getElementById(sectionName).classList.remove('hidden');
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  if (button) button.classList.add('active');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Review elements
+  starRatingEl = document.getElementById('starRating');
+  emojiGridEl = document.getElementById('emojiGrid');
+  previewAreaEl = document.getElementById('previewArea');
+  reviewsListEl = document.getElementById('reviewsList');
+  packageFilterEl = document.getElementById('packageFilter');
+  reviewCountEl = document.getElementById('reviewCount');
+  avgRatingEl = document.getElementById('avgRating');
+  
+  // Feedback elements
+  feedbackListEl = document.getElementById('feedbackList');
+  feedbackFilterEl = document.getElementById('feedbackFilter');
+  feedbackCountEl = document.getElementById('feedbackCount');
+  fbMoodEl = document.getElementById('fbMood');
+  fbMoodTextEl = document.getElementById('fbMoodText');
+  
+  // Event listeners
+  document.getElementById('submitBtn').addEventListener('click', submitReview);
+  document.getElementById('clearAllBtn').addEventListener('click', clearAllReviews);
+  document.getElementById('feedbackForm').addEventListener('submit', submitFeedback);
+  
+  starRatingEl.addEventListener('click', function(e) {
+    if (e.target.classList.contains('star-rating')) {
+      const rating = parseInt(e.target.dataset.rating);
+      setRating(rating);
+    }
+  });
+  
+  emojiGridEl.addEventListener('click', function(e) {
+    if (e.target.classList.contains('emoji-btn')) {
+      const emoji = e.target.dataset.emoji;
+      setEmoji(emoji);
+    }
+  });
+  
+  document.getElementById('customerName').addEventListener('input', updatePreview);
+  document.getElementById('destinationSelect').addEventListener('change', updatePreview);
+  document.getElementById('reviewText').addEventListener('input', updatePreview);
+  packageFilterEl.addEventListener('change', renderReviews);
+  feedbackFilterEl.addEventListener('change', renderFeedbacks);
+  
+  renderReviews();
+  renderFeedbacks();
+  updatePreview();
+});
+
+function setRating(rating) {
+  currentRating = rating;
+  document.querySelectorAll('.star-rating').forEach((star, index) => {
+    star.classList.toggle('active', index < rating);
+  });
+  updatePreview();
+}
+
+function setEmoji(emoji) {
+  currentEmoji = emoji;
+  document.querySelectorAll('.emoji-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.emoji === emoji);
+  });
+  updatePreview();
+}
+
+function updatePreview() {
+  const name = document.getElementById('customerName').value || 'Traveler';
+  const dest = document.getElementById('destinationSelect').value || 'Destination';
+  const text = document.getElementById('reviewText').value || '';
+  const stars = '★'.repeat(currentRating);
+  
+  previewAreaEl.innerHTML = `
+    <div class="preview-header">
+      <span>${name}</span> 
+      <i class="fas fa-arrow-right" style="color:#3b82f6;"></i>
+      <span style="color:#3b82f6;">${dest}</span>
+    </div>
+    <div class="preview-stars">${stars} ${currentEmoji || ''}</div>
+    <div style="margin-top:12px;color:#475569;">${text}</div>
+  `;
+}
+
+function formatDateDDMMYYYY(dateObj){
+  const d = String(dateObj.getDate()).padStart(2,'0');
+  const m = String(dateObj.getMonth() + 1).padStart(2,'0');
+  const y = dateObj.getFullYear();
+  return `${d}/${m}/${y}`;
+}
+
+function submitReview() {
+  if (!currentRating || !currentEmoji || !document.getElementById('destinationSelect').value) {
+    showToast('Please complete all fields ⭐ + 😊 + Destination');
+    return;
+  }
+  
+  const review = {
+    id: Date.now(),
+    name: document.getElementById('customerName').value || 'Anonymous',
+    destination: document.getElementById('destinationSelect').value,
+    rating: currentRating,
+    emoji: currentEmoji,
+    text: document.getElementById('reviewText').value || 'Great experience!',
+    date: formatDateDDMMYYYY(new Date())
+  };
+  
+  reviews.unshift(review);
+  localStorage.setItem('wanderToursReviews', JSON.stringify(reviews));
+  clearForm();
+  renderReviews();
+  showToast('✅ Review submitted successfully!');
+}
+
+function clearForm() {
+  currentRating = 0;
+  currentEmoji = '';
+  document.getElementById('customerName').value = '';
+  document.getElementById('destinationSelect').value = '';
+  document.getElementById('reviewText').value = '';
+  document.querySelectorAll('.star-rating').forEach(star => star.classList.remove('active'));
+  document.querySelectorAll('.emoji-btn').forEach(btn => btn.classList.remove('active'));
+  previewAreaEl.innerHTML = '<div style="color:#64748b;">Your review will appear here as you type</div>';
+}
+
+function clearAllReviews() {
+  if (confirm('⚠️ Delete ALL reviews? This cannot be undone!')) {
+    reviews = [];
+    localStorage.removeItem('wanderToursReviews');
+    renderReviews();
+    showToast('🗑️ ALL Reviews Deleted!');
+  }
+}
+
+function renderReviews() {
+  const filter = packageFilterEl.value;
+  const filteredReviews = filter === 'All Destinations' ? reviews : reviews.filter(r => r.destination === filter);
+  
+  reviewsListEl.innerHTML = filteredReviews.slice(0, 5).map(review => `
+    <div class="review-item">
+      <div class="review-header">
+        <div class="review-title">${review.destination}</div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="review-score">
+            ${'★'.repeat(review.rating)} 
+            <span style="font-size:0.9rem;color:#64748b;">${review.emoji}</span>
+          </div>
+          <button class="review-delete" onclick="deleteReview(${review.id})">×</button>
+        </div>
+      </div>
+      <div class="review-body">${review.text}</div>
+      <div class="review-footer">
+        <span>${review.date}</span>
+        <span>${review.name}</span>
+      </div>
+    </div>
+  `).join('');
+  
+  reviewCountEl.textContent = filteredReviews.length;
+  const avg = filteredReviews.length ? (filteredReviews.reduce((sum, r) => sum + r.rating, 0) / filteredReviews.length) : 0;
+  avgRatingEl.textContent = avg.toFixed(1);
+}
+
+function deleteReview(id) {
+  if (confirm('Delete this review?')) {
+    reviews = reviews.filter(r => r.id !== id);
+    localStorage.setItem('wanderToursReviews', JSON.stringify(reviews));
+    renderReviews();
+    showToast('🗑️ Review deleted!');
+  }
+}
+
+// Feedback functions
+function renderFeedbacks() {
+  const filter = feedbackFilterEl.value;
+  const filteredFeedbacks = filter === 'All Feedback' ? feedbacks : feedbacks.filter(f => f.type === filter);
+  
+  feedbackListEl.innerHTML = filteredFeedbacks.slice(0, 5).map(feedback => `
+    <div class="review-item">
+      <div class="review-header">
+        <div class="review-title">
+          ${feedback.type} <span style="color:#3b82f6;">${feedback.emoji}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-weight:600;color:#10b981;">${feedback.mood}</span>
+          <button class="review-delete" onclick="deleteFeedback(${feedback.id})">×</button>
+        </div>
+      </div>
+      <div class="review-body">${feedback.message}</div>
+      <div class="review-footer">
+        <span>${feedback.date}</span>
+        <span>${feedback.name}</span>
+        <span style="font-size:0.8rem;color:#64748b;">${feedback.email}</span>
+      </div>
+    </div>
+  `).join('');
+  
+  feedbackCountEl.textContent = filteredFeedbacks.length;
+}
+
+function submitFeedback(e) {
+  e.preventDefault();
+  
+  const name = document.getElementById('fbName').value.trim();
+  const email = document.getElementById('fbEmail').value.trim();
+  const type = document.getElementById('fbType').value;
+  const message = document.getElementById('fbMessage').value.trim();
+  
+  if (!name || !email || !type || !message) {
+    showToast('❌ Please fill all feedback fields');
+    return;
+  }
+  
+  const moodMap = {
+    'Praise': {emoji: '😄', mood: 'Happy'},
+    'Suggestion': {emoji: '🙂', mood: 'Positive'},
+    'Complaint': {emoji: '😞', mood: 'Unhappy'},
+    'Question': {emoji: '🤔', mood: 'Curious'}
+  };
+  const moodData = moodMap[type];
+  
+  const feedback = {
+    id: Date.now(),
+    name,
+    email,
+    type,
+    message,
+    emoji: moodData.emoji,
+    mood: moodData.mood,
+    date: formatDateDDMMYYYY(new Date())
+  };
+  
+  feedbacks.unshift(feedback);
+  localStorage.setItem('wanderToursFeedbacks', JSON.stringify(feedbacks));
+  
+  document.getElementById('feedbackForm').reset();
+  updateMood();
+  
+  renderFeedbacks();
+  showToast('✅ Feedback submitted & saved!');
+  
+  const fbSuccess = document.getElementById('fbSuccess');
+  fbSuccess.classList.add('show');
+  setTimeout(() => fbSuccess.classList.remove('show'), 3000);
+}
+
+function deleteFeedback(id) {
+  if (confirm('Delete this feedback?')) {
+    feedbacks = feedbacks.filter(f => f.id !== id);
+    localStorage.setItem('wanderToursFeedbacks', JSON.stringify(feedbacks));
+    renderFeedbacks();
+    showToast('🗑️ Feedback deleted!');
+  }
+}
+
+function clearAllFeedbacks() {
+  if (confirm('⚠️ Delete ALL feedback? This cannot be undone!')) {
+    feedbacks = [];
+    localStorage.removeItem('wanderToursFeedbacks');
+    renderFeedbacks();
+    showToast('🗑️ ALL Feedback Deleted!');
+  }
+}
+
+function updateMood() {
+  const fbType = document.getElementById('fbType').value;
+  const moodMap = {
+    'Praise': {emoji: '😄', text: 'Happy', width: '90%'},
+    'Suggestion': {emoji: '🙂', text: 'Positive', width: '70%'},
+    'Complaint': {emoji: '😞', text: 'Unhappy', width: '30%'},
+    'Question': {emoji: '🤔', text: 'Curious', width: '55%'}
+  };
+  
+  const mood = moodMap[fbType];
+  if (mood) {
+    fbMoodEl.innerText = mood.emoji;
+    fbMoodEl.style.width = mood.width;
+    fbMoodTextEl.innerText = mood.text;
+  } else {
+    fbMoodEl.innerText = '😐';
+    fbMoodEl.style.width = '0%';
+    fbMoodTextEl.innerText = 'Neutral';
+  }
+}
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - WanderTours</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: #2c3e50; background: #f8fafc; }
+
+/* Header */
+.page-header { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 80px 0 60px; text-align: center; }
+.page-header h1 { font-size: 3rem; font-weight: 700; margin-bottom: 16px; }
+.page-header p { font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+
+/* Container */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* Main Content */
+.main-content { background: white; margin: 40px 0 80px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); overflow: hidden; }
+
+/* Contact Cards */
+.contact-section { display: grid; grid-template-columns: 1fr 1fr; gap: 0; min-height: 700px; }
+.contact-card { padding: 60px 50px; }
+.contact-card:nth-child(odd) { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+.contact-card:nth-child(even) { background: white; }
+
+.card-title { font-size: 2rem; font-weight: 600; margin-bottom: 40px; display: flex; align-items: center; gap: 12px; }
+
+/* Contact Details */
+.contact-detail { display: flex; align-items: center; gap: 20px; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: all 0.3s ease; }
+.contact-card:nth-child(even) .contact-detail { border-color: #e2e8f0; }
+.contact-detail:hover { transform: translateX(8px); }
+.contact-icon { width: 56px; height: 56px; background: rgba(255,255,255,0.2); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+.contact-card:nth-child(even) .contact-icon { background: #f1f5f9; color: #64748b; }
+.contact-info h4 { font-size: 1.125rem; font-weight: 500; margin-bottom: 4px; }
+.contact-info p { font-size: 0.95rem; opacity: 0.8; margin: 0; }
+
+/* Map Section */
+.map-section { height: 400px; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-top: 30px; position: relative; }
+.map-overlay { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.95); padding: 12px 20px; border-radius: 25px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); font-weight: 600; color: #1e293b; z-index: 10; backdrop-filter: blur(10px); display: flex; align-items: center; gap: 8px; }
+.map-overlay .location-loader { border: 3px solid #f3f3f3; border-top: 3px solid #3b82f6; border-radius: 50%; width: 18px; height: 18px; animation: spin 1s linear infinite; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+#maharashtraMap { width: 100%; height: 100%; border: 0; }
+
+/* Form */
+.form-group { margin-bottom: 32px; position: relative; }
+.form-group input, .form-group textarea, .form-group select { width: 100%; padding: 18px 24px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 1rem; font-family: inherit; transition: all 0.3s ease; background: white; }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(59,130,246,0.1); }
+.form-group label { position: absolute; left: 24px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 0.95rem; font-weight: 500; pointer-events: none; transition: all 0.3s ease; background: white; padding: 0 8px; }
+.form-group input:focus + label, .form-group input:not(:placeholder-shown) + label,
+.form-group textarea:focus + label, .form-group textarea:not(:placeholder-shown) + label,
+.form-group select:focus + label { top: -12px; left: 20px; font-size: 0.8rem; color: #3b82f6; }
+.form-group textarea { min-height: 140px; resize: vertical; }
+.submit-btn { width: 100%; padding: 20px; background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); color: white; border: none; border-radius: 12px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 30px rgba(59,130,246,0.3); }
+
+/* Office Hours */
+.office-hours { background: #f8fafc; padding: 40px; text-align: center; border-top: 1px solid #e2e8f0; }
+.hours-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 24px; }
+.hour-item { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+
+/* WhatsApp */
+.whatsapp-float { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: #25d366; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; box-shadow: 0 10px 25px rgba(37,211,102,0.4); transition: all 0.3s ease; z-index: 100; text-decoration: none; }
+.whatsapp-float:hover { transform: scale(1.1); }
+
+/* Responsive */
+@media (max-width: 768px) { .contact-section { grid-template-columns: 1fr; } .contact-card { padding: 40px 30px; min-height: auto; } .page-header h1 { font-size: 2.25rem; } .container { padding: 0 16px; } .map-section { height: 300px; } }
+@media (max-width: 480px) { .contact-card { padding: 30px 20px; } .hours-grid { grid-template-columns: 1fr; } .map-overlay { position: relative; top: 0; right: 0; margin: 10px; } }
+</style>
+</head>
+<body>
+
+<!-- WhatsApp -->
+<a href="https://wa.me/919876543210?text=Hi%20WanderTours%2C%20I%20need%20travel%20assistance" class="whatsapp-float" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Header -->
+<header class="page-header">
+  <div class="container">
+    <h1>Contact Us</h1>
+    <p>We're here to help you plan your perfect trip. Connect with our travel experts anytime.</p>
+  </div>
+</header>
+
+<!-- Main Content -->
+<div class="container">
+  <div class="main-content">
+    <div class="contact-section">
+      <!-- Contact Info with Map -->
+      <div class="contact-card">
+        <h2 class="card-title"><i class="fas fa-phone"></i> Get In Touch</h2>
+
+        <div class="contact-detail" onclick="window.open('tel:+91 8446294067')">
+          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+          <div class="contact-info"><h4>+91 8446294067</h4><h4>+91 9146116680</h4><p>24x7 Customer Care</p></div>
+        </div>
+
+        <div class="contact-detail" onclick="window.location.href='mailto:support@wandertours.com'">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-info"><h4>info@wandertours.com</h4><p>Reply within 2 hours</p></div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="contact-info"><h4>Pune, Maharashtra, India</h4><p>Head Office - 411052</p></div>
+        </div>
+
+        <!-- Map Section -->
+        <div class="map-section">
+          <div class="map-overlay" id="userLocation"><i class="fas fa-map-marker-alt"></i><span class="location-loader"></span></div>
+          <iframe id="maharashtraMap" src="https://www.google.com/maps?q=Maharashtra,India&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-card">
+        <h2 class="card-title"><i class="fas fa-paper-plane"></i> Send Message</h2>
+        <form id="contactForm">
+          <div class="form-group"><input type="text" id="name" placeholder=" " required><label>Full Name</label></div>
+          <div class="form-group"><input type="email" id="email" placeholder=" " required><label>Email Address</label></div>
+          <div class="form-group"><input type="tel" id="phone" placeholder=" " required><label>Phone Number</label></div>
+          <div class="form-group">
+            <select id="service" required>
+              <option value="" disabled selected>Travel Service</option>
+              <option value="international">International Tours</option>
+              <option value="domestic">Domestic Tours</option>
+              <option value="honeymoon">Honeymoon Packages</option>
+              <option value="groups">Group Tours</option>
+              <option value="visa">Visa Assistance</option>
+            </select>
+            <label>Service Required</label>
+          </div>
+          <div class="form-group"><textarea id="message" placeholder=" " rows="4" required></textarea><label>Trip Details</label></div>
+          <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Office Hours -->
+    <div class="office-hours">
+      <h3 style="font-size:1.5rem; margin-bottom:16px; color:#1e293b;"><i class="fas fa-clock"></i> Working Hours</h3>
+      <div class="hours-grid">
+        <div class="hour-item"><h4>Monday - Friday</h4><p>9:00 AM - 8:00 PM</p></div>
+        <div class="hour-item"><h4>Saturday</h4><p>10:00 AM - 6:00 PM</p></div>
+        <div class="hour-item"><h4>Sunday</h4><p>10:00 AM - 4:00 PM</p></div>
+        <div class="hour-item"><h4>Emergency</h4><p>24x7 Available</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align: center; margin: 40px 0;">
+  <button 
+    onclick="window.location.href='review.html'" 
+    style="
+      padding: 14px 32px; 
+      font-size: 18px; 
+      font-weight: 600;
+      background: linear-gradient(135deg, #3b82f6, #1e3d59);
+      color: white; 
+      border: none; 
+      border-radius: 50px; 
+      cursor: pointer; 
+      box-shadow: 0 8px 20px rgba(59,130,246,0.3);
+      transition: all 0.4s ease;
+    "
+    onmouseover="this.style.transform='scale(1.1)'; this.style.boxShadow='0 12px 25px rgba(59,130,246,0.5)';" 
+    onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 8px 20px rgba(59,130,246,0.3)';"
+  >
+    Let's Connect
+  </button>
+</div>
+
+
+<script>
+// Contact form submission
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const btn = this.querySelector('.submit-btn');
+  const originalText = btn.innerHTML;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+  btn.disabled = true;
+  setTimeout(() => { alert('Thank you! Our team will contact you within 2 hours.'); this.reset(); btn.innerHTML = originalText; btn.disabled = false; }, 2000);
+});
+
+// Live location detection
+const locationText = document.getElementById("userLocation");
+const mapFrame = document.getElementById("maharashtraMap");
+
+if("geolocation" in navigator){
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    const lat = pos.coords.latitude;
+    const lon = pos.coords.longitude;
+
+    try{
+      const response = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
+      const data = await response.json();
+      const city = data.address.city || data.address.town || data.address.village || '';
+      const state = data.address.state || '';
+      const country = data.address.country || '';
+      locationText.innerHTML = `<i class="fas fa-map-marker-alt"></i> ${city}, ${state}, ${country}`;
+      mapFrame.src = `https://www.google.com/maps?q=${lat},${lon}&z=15&output=embed`;
+    } catch{
+      locationText.innerHTML = `<i class="fas fa-map-marker-alt"></i> Coordinates detected`;
+      mapFrame.src = `https://www.google.com/maps?q=${lat},${lon}&z=15&output=embed`;
+    }
+  }, error=>{
+    locationText.innerHTML = `<i class="fas fa-map-marker-alt"></i> Maharashtra, India`;
+    mapFrame.src = `https://www.google.com/maps?q=Maharashtra,India&output=embed`;
+  }, { enableHighAccuracy:true, timeout:10000, maximumAge:0 });
+} else{
+  locationText.innerHTML = `<i class="fas fa-map-marker-alt"></i> Location not supported`;
+}
+</script>
+
+</body>
+</html>

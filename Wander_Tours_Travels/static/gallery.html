@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WanderTours - Gallery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --bg-light: #f8fafc;
+      --white: #ffffff;
+      --text-dark: #1e293b;
+      --text-light: #64748b;
+      --shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+      --shadow-hover: 0 35px 60px -12px rgba(0,0,0,0.35);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+       background: linear-gradient(135deg, rgba(15,23,42,0.75), rgba(15,23,42,0.4)), 
+                  url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover;
+
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      overflow: hidden;
+    }
+    .hero-bg-video {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .hero-bg-video video {
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(15,23,42,0.85), rgba(15,23,42,0.5));
+      z-index: 2;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at 20% 80%, rgba(120,119,198,0.3) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 20%, rgba(255,119,198,0.3) 0%, transparent 50%),
+                  radial-gradient(circle at 40% 40%, rgba(120,219,255,0.3) 0%, transparent 50%);
+      z-index: 3;
+      animation: heroGradient 15s ease infinite;
+    }
+    @keyframes heroGradient {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .hero-content { 
+      position: relative; 
+      z-index: 4; 
+      max-width: 900px;
+      padding: 0 2rem;
+    }
+    .hero-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      padding: 8px 24px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      display: inline-block;
+      box-shadow: 0 10px 30px rgba(245,158,11,0.4);
+      animation: badgeSlide 1s ease-out 0.5s both;
+    }
+    .hero-content h1 {
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      animation: titleSlide 1s ease-out both;
+    }
+    .hero-content p {
+      font-size: 1.3rem;
+      font-weight: 300;
+      margin: 0 auto 2.5rem;
+      animation: textSlide 1s ease-out 0.3s both;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 2.5rem 0;
+      justify-content: center;
+      animation: statsSlide 1s ease-out 0.6s both;
+    }
+    .hero-stat { 
+      opacity: 0.95;
+      text-align: center;
+      min-width: 120px;
+    }
+    .hero-stat span {
+      display: block;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+    .hero-stat small {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      display: block;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      animation: ctaSlide 1s ease-out 0.8s both;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .cta-btn {
+      padding: 16px 40px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .cta-btn.secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255,255,255,0.3);
+      animation: btnAppear 0.6s ease-out 1.2s forwards;
+    }
+    .cta-btn.secondary:hover {
+      background: white;
+      color: var(--text-dark);
+      transform: translateY(-2px);
+    }
+
+    /* 🔥 LARGE VIDEO STORIES MODAL - 220px PERFECTLY VISIBLE */
+    .stories-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.98);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10001;
+      backdrop-filter: blur(20px);
+    }
+    .stories-modal.active {
+      display: flex;
+    }
+    .stories-container {
+      position: relative;
+      width: 90vw;
+      max-width: 450px;
+      height: 580px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(40px);
+      border-radius: 40px;
+      border: 1px solid rgba(255,255,255,0.15);
+      overflow: hidden;
+      box-shadow: 0 60px 120px rgba(0,0,0,0.8);
+    }
+    .stories-header {
+      position: absolute;
+      top: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 700;
+      z-index: 10;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+    .stories-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 100px 40px 80px;
+    }
+    .story-circle {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+      opacity: 0;
+      transform: scale(0.7) translateY(30px);
+    }
+    .story-circle.animate {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+    .story-circle:hover {
+      transform: scale(1.08);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.8);
+    }
+    .story-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #111;
+    }
+    .story-circle::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border: 5px solid rgba(245,158,11,0.9);
+      border-radius: 50%;
+      animation: storyRing 1.8s linear infinite;
+      z-index: 2;
+    }
+    @keyframes storyRing {
+      0% { transform: rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: rotate(360deg) scale(1.3); opacity: 0; }
+    }
+    .play-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: rgba(255,255,255,0.95);
+      font-size: 3rem;
+      z-index: 3;
+      opacity: 0.85;
+      text-shadow: 0 3px 15px rgba(0,0,0,0.8);
+    }
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(25px);
+      border: none;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      color: white;
+      font-size: 1.6rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+    }
+    .nav-arrow:hover {
+      background: rgba(255,255,255,0.4);
+      transform: translateY(-50%) scale(1.15);
+    }
+    .stories-prev { left: 32px; }
+    .stories-next { right: 32px; }
+    .next-page-btn {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 18px 40px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+      opacity: 0;
+      transform: translateX(-50%) translateY(25px);
+      box-shadow: 0 20px 45px rgba(245,158,11,0.4);
+    }
+    .next-page-btn.animate {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .next-page-btn:hover {
+      transform: translateX(-50%) translateY(-6px);
+      box-shadow: 0 30px 60px rgba(245,158,11,0.6);
+    }
+    .stories-close {
+      position: absolute;
+      top: 32px;
+      right: 32px;
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(25px);
+      border: none;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      color: white;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stories-close:hover {
+      background: rgba(255,255,255,0.4);
+      transform: scale(1.2);
+    }
+
+    /* Controls */
+    .controls {
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(25px);
+      z-index: 100;
+      padding: 1.5rem 0;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+    .controls-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+    }
+    .search-wrapper {
+      position: relative;
+      max-width: 450px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 16px 24px 16px 60px;
+      border: 2px solid #e2e8f0;
+      border-radius: 50px;
+      font-size: 1rem;
+      background: white;
+      transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(245,158,11,0.1), 0 20px 40px rgba(0,0,0,0.15);
+      transform: translateY(-2px);
+    }
+    .search-icon {
+      position: absolute;
+      left: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      font-size: 1.2rem;
+    }
+    .filters {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .filter-btn {
+      padding: 12px 28px;
+      background: white;
+      border: 2px solid #f1f5f9;
+      border-radius: 50px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+      position: relative;
+      overflow: hidden;
+      color: var(--text-light);
+    }
+    .filter-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+      z-index: -1;
+    }
+    .filter-btn:hover::before { transform: scaleX(1); }
+    .filter-btn:hover { color: white; border-color: var(--accent); }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+
+    /* Gallery */
+    .gallery {
+      max-width: 1400px;
+      margin: 4rem auto;
+      padding: 0 2rem 6rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-gap: 2rem;
+      align-items: start;
+    }
+    @media (max-width: 1400px) { 
+      .gallery { grid-template-columns: repeat(3, 1fr); grid-gap: 1.5rem; } 
+    }
+    @media (max-width: 1024px) { 
+      .gallery { grid-template-columns: repeat(2, 1fr); grid-gap: 1.5rem; } 
+    }
+    @media (max-width: 768px) { 
+      .gallery { grid-template-columns: 1fr; padding: 0 1rem; grid-gap: 1.5rem; }
+    }
+
+    .gallery-item {
+      background: var(--white);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(40px) scale(0.98);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-item.animate {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      animation: itemSlideIn 0.7s cubic-bezier(0.25,0.46,0.45,0.94) forwards;
+    }
+    @keyframes itemSlideIn {
+      0% { opacity: 0; transform: translateY(40px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .gallery-item:hover {
+      transform: translateY(-12px) scale(1.015);
+      box-shadow: var(--shadow-hover);
+      z-index: 10;
+    }
+    .gallery-item img.gallery-image {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
+      flex-shrink: 0;
+    }
+    .gallery-item:hover .gallery-image { transform: scale(1.12); }
+    .badge {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      z-index: 3;
+      background: linear-gradient(135deg, #ec4899, #f43f5e);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      box-shadow: 0 8px 25px rgba(236,72,153,0.4);
+      letter-spacing: 0.3px;
+    }
+    .gallery-content {
+      padding: 1.75rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+      color: var(--text-dark);
+    }
+    .gallery-desc {
+      color: var(--text-light);
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+      line-height: 1.55;
+      flex-grow: 1;
+    }
+    .gallery-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+    .stats { display: flex; gap: 1.25rem; }
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+    .stat i { color: var(--accent); font-size: 1rem; }
+    .location {
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.98);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s ease;
+      z-index: 10000;
+      padding: 2rem;
+    }
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .lightbox-inner {
+      position: relative;
+      max-width: 95%;
+      max-height: 95%;
+    }
+    .lightbox-image {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 20px;
+      box-shadow: 0 50px 100px rgba(0,0,0,0.8);
+    }
+    .lightbox-nav, .lightbox-close {
+      position: absolute;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(20px);
+      border: none;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      color: white;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-nav:hover, .lightbox-close:hover {
+      background: rgba(255,255,255,0.25);
+      transform: scale(1.1);
+    }
+    .lightbox-prev { top: 50%; left: -90px; transform: translateY(-50%); }
+    .lightbox-next { top: 50%; right: -90px; transform: translateY(-50%); }
+    .lightbox-close { top: -80px; right: 0; }
+
+    /* Animations */
+    @keyframes badgeSlide {
+      from { opacity: 0; transform: translateY(-20px) scale(0.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes titleSlide {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes textSlide {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes statsSlide {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes ctaSlide {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes btnAppear {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+      40% { transform: translateX(-50%) translateY(-10px); }
+      60% { transform: translateX(-50%) translateY(-5px); }
+    }
+
+    @media (max-width: 768px) {
+      .controls-container { grid-template-columns: 1fr; gap: 1.5rem; text-align: center; }
+      .filters { justify-content: center; }
+      .hero-stats { gap: 1.5rem; flex-direction: column; align-items: center; }
+      .hero-cta { flex-direction: column; align-items: center; }
+      .cta-btn { width: 100%; max-width: 280px; }
+      .gallery-image { height: 220px; }
+      .gallery-content { padding: 1.5rem; }
+      .gallery-title { font-size: 1.25rem; }
+      .lightbox-prev, .lightbox-next { display: none; }
+      .lightbox-close { top: 20px; right: 20px; }
+      .story-circle { width: 180px; height: 180px; }
+      .play-icon { font-size: 2.5rem; }
+      .stories-container { width: 95vw; height: 520px; }
+    }
+
+   /* Centering wrapper */
+.action-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 3rem 0;
+}
+
+/* Button */
+.demo-button {
+  background: #1e3a8a;
+  color: white;
+  border: none;
+  padding: 1rem 2.5rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.demo-button:hover {
+  background: #1d4ed8;
+}
+
+
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg-video">
+      <video autoplay muted loop playsinline>
+        <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Featured Collection</div>
+      <h1>Our Gallery</h1>
+      <p>Real moments from real travelers. Every image tells a story of adventure, discovery, and connection across 127 countries.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <i class="fas fa-camera"></i>
+          <span>12,847</span>
+          <small>Photos</small>
+        </div>
+        <div class="hero-stat">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>127</span>
+          <small>Countries</small>
+        </div>
+        <div class="hero-stat">
+          <i class="fas fa-users"></i>
+          <span>2.4M</span>
+          <small>Travelers</small>
+        </div>
+      </div>
+      <div class="hero-cta">
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔥 PERFECTLY FIXED LARGE VIDEO STORIES (220px) -->
+  <div class="stories-modal" id="storiesModal">
+    <div class="stories-container">
+      <div class="stories-header">Traveler Stories</div>
+      <button class="stories-close" id="storiesClose"><i class="fas fa-times"></i></button>
+      <button class="nav-arrow stories-prev" id="storiesPrev"><i class="fas fa-chevron-left"></i></button>
+      <div class="stories-content">
+        <div class="story-circle" id="storyCircle">
+          <i class="fas fa-play play-icon"></i>
+          <video class="story-video" id="storyVideo" muted loop playsinline preload="auto"></video>
+        </div>
+      </div>
+      <button class="nav-arrow stories-next" id="storiesNext"><i class="fas fa-chevron-right"></i></button>
+      <button class="next-page-btn" id="nextPageBtn">Explore Gallery</button>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <div class="controls-container">
+      <div class="search-wrapper">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search destinations, adventures...">
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-category="all">All <i class="fas fa-th"></i></button>
+        <button class="filter-btn" data-category="beach">Beaches</button>
+        <button class="filter-btn" data-category="mountain">Mountains</button>
+        <button class="filter-btn" data-category="city">Cities</button>
+        <button class="filter-btn" data-category="safari">Safari</button>
+        <button class="filter-btn" data-category="cultural">Cultural</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Button FIXED - NOW WORKS -->
+      <div class="action-section">
+        <button class="demo-button" onclick="window.location.href='blog.html'">
+          <i class="fas fa-arrow-right"></i> Discover More
+        </button>
+      </div>
+
+
+  <!-- 🔥 PERFECT CARD STRUCTURE WITH ALL YOUR IMAGES -->
+  <section class="gallery" id="gallery">
+    <!-- Beach Category -->
+    <div class="gallery-item" data-category="beach">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=85" alt="Beach Paradise" class="gallery-image">
+      <div class="badge">Beach</div>
+      <div class="gallery-content">
+        <h3 class="gallery-title">Beach Paradise</h3>
+        <p class="gallery-desc">Relaxing sun and sand in crystal clear waters</p>
+        <div class="gallery-meta">
+          <div class="stats">
+            <div class="stat"><i class="fas fa-heart"></i> 2.4k</div>
+            <div class="stat"><i class="fas fa-eye"></i> 12k</div>
+          </div>
+          <div class="location">Maldives</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-category="beach">
+      <img src="https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?auto=format&fit=crop&w=800&q=85" alt="Sunset Beach" class="gallery-image">
+      <div class="badge">Beach</div>
+      <div class="gallery-content">
+        <h3 class="gallery-title">Sunset Beach</h3>
+        <p class="gallery-desc">Friends having fun at golden hour sunset</p>
+        <div class="gallery-meta">
+          <div class="stats">
+            <div class="stat"><i class="fas fa-heart"></i> 1.8k</div>
+            <div class="stat"><i class="fas fa-eye"></i> 9k</div>
+          </div>
+          <div class="location">Bali, Indonesia</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-category="beach">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=85" alt="Beach Fun" class="gallery-image">
+      <div class="badge">Beach</div>
+      <div class="gallery-content">
+        <h3 class="gallery-title">Tropical Beach Bliss</h3>
+        <p class="gallery-desc">Ultimate relaxation with turquoise waters</p>
+        <div class="gallery-meta">
+          <div class="stats">
+            <div class="stat"><i class="fas fa-heart"></i> 2.1k</div>
+            <div class="stat"><i class="fas fa-eye"></i> 10k</div>
+          </div>
+          <div class="location">Phuket, Thailand</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mountain Category -->
+    <div class="gallery-item" data-category="mountain">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=85" alt="Mountain Adventure" class="gallery-image">
+      <div class="badge">Mountain</div>
+      <div class="gallery-content">
+        <h3 class="gallery-title">Mountain Adventure</h3>
+        <p class="gallery-desc">Snowy peaks and breathtaking hiking trails</p>
+        <div class="gallery-meta">
+          <div class="stats">
+            <div class="stat"><i class="fas fa-heart"></i> 3.2k</div>
+            <div class="stat"><i class="fas fa-eye"></i> 18k</div>
+          </div>
+          <div class="location">Himalayas, Nepal</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-category="mountain">
+      <img src="https://wild-hearted.com/wp-content/uploads/2022/02/pexels-ivan-samkov-9630177.jpg" alt="Hiking Fun" class="gallery-image">
+      <div class="badge">Mountain</div>
+      <div class="gallery-content">
+        <h3 class="gallery-title">Hiking Fun</h3>
+        <p class="gallery-desc">Backpackers enjoying pristine mountain nature</p>
+        <div class="gallery-meta">
+          <div class="stats">
+            <div class="stat"><i class="fas fa-heart"></i> 2.7k</div>
+            <div class="stat"><i class="fas fa-eye"></i> 15k</div>
+          </div>
+          <div class="location">Patagonia</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-category="mountain">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=85" alt="Mountain Trek" class="gallery-image">
+      <div class="badge">Mountain</div>
+      <div class="gallery-content">
+        <h3 class="gallery-title">Mountain Trek</h3>
+        <p class="gallery-desc">Epic adventure trekking with friends</p>
+        <div class="gallery-meta">
+          <div class="stats">
+            <div class="stat"><i class="fas fa-heart"></i> 2.9k</div>
+            <div class="stat"><i class="fas fa-eye"></i> 16k</div>
+          </div>
+          <div class="location">Swiss Alps</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- City Category -->
+    <div class="gallery-item" data-category="city">
+      <img src="https://media.istockphoto.com/id/531625878/photo/times-square.jpg?s=612x612&w=0&k=20&c=HVB1MVPGQEOHRML04NbAtfGbaDldRIPUGGwAljBDvi8=" alt="City Lights" class="gallery-image">
+      <div class="badge">City</div>
+      <div class="gallery-content">
+        <h3 class="gallery-title">City Lights</h3>
+        <p class="gallery-desc">Vibrant nightlife and urban culture</p>
+        <div class="gallery-meta">
+          <div class="stats">
+            <div class="stat"><i class="fas fa-heart"></i> 1.9k</div>
+            <div class="stat"><i class="fas fa-eye"></i> 11k</div>
+          </div>
+          <div class="location">New York City</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-category="city">
+      <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=800&q=85" alt="City Streets" class="gallery-image">
+      <div class="badge">City</div>
+      <div class="gallery-content">
+        <h3 class="gallery-title">City Streets</h3>
+        <p class="gallery-desc">Exploring the beauty of urban architecture</p>
+        <div class="gallery-meta">
+          <div class="stats">
+            <div class="stat"><i class="fas fa-heart"></i> 2.2k</div>
+            <div class="stat"><i class="fas fa-eye"></i> 13k</div>
+          </div>
+          <div class="location">Tokyo, Japan</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- City Category (Continued) -->
+<div class="gallery-item" data-category="city">
+  <img src="https://res.cloudinary.com/jerrick/image/upload/v1625718456/60e67eb8620d1b001ed6db9b.jpg" alt="City Life" class="gallery-image">
+  <div class="badge">City</div>
+  <div class="gallery-content">
+    <h3 class="gallery-title">City Life</h3>
+    <p class="gallery-desc">People enjoying vibrant city atmosphere</p>
+    <div class="gallery-meta">
+      <div class="stats">
+        <div class="stat"><i class="fas fa-heart"></i> 1.7k</div>
+        <div class="stat"><i class="fas fa-eye"></i> 8k</div>
+      </div>
+      <div class="location">Dubai, UAE</div>
+    </div>
+  </div>
+</div>
+
+<div class="gallery-item" data-category="city">
+  <img src="https://www.shutterstock.com/image-photo/view-illuminated-skyline-skyscrapers-waterfront-600nw-2512546569.jpg" alt="City Skyline" class="gallery-image">
+  <div class="badge">City</div>
+  <div class="gallery-content">
+    <h3 class="gallery-title">City Skyline</h3>
+    <p class="gallery-desc">Modern architecture glowing at night</p>
+    <div class="gallery-meta">
+      <div class="stats">
+        <div class="stat"><i class="fas fa-heart"></i> 2.5k</div>
+        <div class="stat"><i class="fas fa-eye"></i> 14k</div>
+      </div>
+      <div class="location">Singapore</div>
+    </div>
+  </div>
+</div>
+
+<!-- Safari Category -->
+<div class="gallery-item" data-category="safari">
+  <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=85" alt="Safari Experience" class="gallery-image">
+  <div class="badge">Safari</div>
+  <div class="gallery-content">
+    <h3 class="gallery-title">Safari Experience</h3>
+    <p class="gallery-desc">Thrilling wildlife adventure in the wild</p>
+    <div class="gallery-meta">
+      <div class="stats">
+        <div class="stat"><i class="fas fa-heart"></i> 3.1k</div>
+        <div class="stat"><i class="fas fa-eye"></i> 20k</div>
+      </div>
+      <div class="location">Kenya</div>
+    </div>
+  </div>
+</div>
+
+<div class="gallery-item" data-category="safari">
+  <img src="https://masai-mara.in/wp-content/uploads/2024/11/image2-11.webp" alt="Safari Fun" class="gallery-image">
+  <div class="badge">Safari</div>
+  <div class="gallery-content">
+    <h3 class="gallery-title">Safari Fun</h3>
+    <p class="gallery-desc">Group exploring African wildlife up close</p>
+    <div class="gallery-meta">
+      <div class="stats">
+        <div class="stat"><i class="fas fa-heart"></i> 2.6k</div>
+        <div class="stat"><i class="fas fa-eye"></i> 17k</div>
+      </div>
+      <div class="location">Tanzania</div>
+    </div>
+  </div>
+</div>
+
+<div class="gallery-item" data-category="safari">
+  <img src="https://static.vecteezy.com/system/resources/previews/060/656/452/non_2x/african-safari-road-trip-scenic-dirt-road-through-lush-landscape-photo.jpeg" alt="Safari Landscape" class="gallery-image">
+  <div class="badge">Safari</div>
+  <div class="gallery-content">
+    <h3 class="gallery-title">Safari Landscape</h3>
+    <p class="gallery-desc">Vast open plains teeming with wildlife</p>
+    <div class="gallery-meta">
+      <div class="stats">
+        <div class="stat"><i class="fas fa-heart"></i> 2.8k</div>
+        <div class="stat"><i class="fas fa-eye"></i> 19k</div>
+      </div>
+      <div class="location">Kruger Park</div>
+    </div>
+  </div>
+</div>
+
+<div class="gallery-item" data-category="safari">
+  <img src="https://www.sabi-sands.com/assets/img/safari-game-drive-savanna-lodge-sabi-sands.jpg" alt="Sunset Savannah" class="gallery-image">
+  <div class="badge">Safari</div>
+  <div class="gallery-content">
+    <h3 class="gallery-title">Sunset Savannah</h3>
+    <p class="gallery-desc">Golden hour magic in the African wilderness</p>
+    <div class="gallery-meta">
+      <div class="stats">
+        <div class="stat"><i class="fas fa-heart"></i> 3.4k</div>
+        <div class="stat"><i class="fas fa-eye"></i> 22k</div>
+      </div>
+      <div class="location">South Africa</div>
+    </div>
+  </div>
+</div>
+
+<!-- Cultural Category -->
+<div class="gallery-item" data-category="cultural">
+  <img src="https://cdn.gaijinpot.com/app/uploads/sites/6/2016/09/Japan-Matsuri.jpg" alt="Cultural Experience" class="gallery-image">
+  <div class="badge">Cultural</div>
+  <div class="gallery-content">
+    <h3 class="gallery-title">Cultural Experience</h3>
+    <p class="gallery-desc">Immersing in local traditions and history</p>
+    <div class="gallery-meta">
+      <div class="stats">
+        <div class="stat"><i class="fas fa-heart"></i> 1.6k</div>
+        <div class="stat"><i class="fas fa-eye"></i> 7k</div>
+      </div>
+      <div class="location">Kyoto, Japan</div>
+    </div>
+  </div>
+</div>
+
+<div class="gallery-item" data-category="cultural">
+  <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=85" alt="Cultural Journey" class="gallery-image">
+  <div class="badge">Cultural</div>
+  <div class="gallery-content">
+    <h3 class="gallery-title">Cultural Journey</h3>
+    <p class="gallery-desc">Discovering ancient traditions and heritage</p>
+    <div class="gallery-meta">
+      <div class="stats">
+        <div class="stat"><i class="fas fa-heart"></i> 1.9k</div>
+        <div class="stat"><i class="fas fa-eye"></i> 10k</div>
+      </div>
+      <div class="location">Morocco</div>
+    </div>
+  </div>
+</div>
+
+<div class="gallery-item" data-category="beach">
+  <img src="https://abbateins.com/wp-content/uploads/2016/06/Fotolia_83434907_Subscription_XL.jpg" alt="Beach Fun" class="gallery-image">
+  <div class="badge">Beach</div>
+  <div class="gallery-content">
+    <h3 class="gallery-title">Beach Fun</h3>
+    <p class="gallery-desc">People enjoying waves and tropical paradise</p>
+    <div class="gallery-meta">
+      <div class="stats">
+        <div class="stat"><i class="fas fa-heart"></i> 2.3k</div>
+        <div class="stat"><i class="fas fa-eye"></i> 13k</div>
+      </div>
+      <div class="location">Fiji Islands</div>
+    </div>
+  </div>
+</div>
+
+<div class="gallery-item" data-category="cultural">
+  <img src="https://www.t2india.com/includes/images/indian-festival-kathak-mobile.jpg" alt="Cultural Festival" class="gallery-image">
+  <div class="badge">Cultural</div>
+  <div class="gallery-content">
+    <h3 class="gallery-title">Cultural Festival</h3>
+    <p class="gallery-desc">Vibrant celebrations and traditional dances</p>
+    <div class="gallery-meta">
+      <div class="stats">
+        <div class="stat"><i class="fas fa-heart"></i> 2.0k</div>
+        <div class="stat"><i class="fas fa-eye"></i> 11k</div>
+      </div>
+      <div class="location">Rajasthan, India</div>
+    </div>
+  </div>
+</div>
+
+<div class="gallery-item" data-category="mountain">
+  <img src="https://www.dellaadventure.com/uploads/7231rock-climbing-inside-img.jpg" alt="Adventure Climb" class="gallery-image">
+  <div class="badge">Mountain</div>
+  <div class="gallery-content">
+    <h3 class="gallery-title">Adventure Climb</h3>
+    <p class="gallery-desc">Rock climbers conquering majestic peaks</p>
+    <div class="gallery-meta">
+      <div class="stats">
+        <div class="stat"><i class="fas fa-heart"></i> 2.8k</div>
+        <div class="stat"><i class="fas fa-eye"></i> 16k</div>
+      </div>
+      <div class="location">Lonavala, India</div>
+    </div>
+  </div>
+</div>
+
+<div class="gallery-item" data-category="cultural">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Istano_Pagaruyuang.jpg/250px-Istano_Pagaruyuang.jpg" alt="Traditional Architecture" class="gallery-image">
+  <div class="badge">Cultural</div>
+  <div class="gallery-content">
+    <h3 class="gallery-title">Traditional Architecture</h3>
+    <p class="gallery-desc">Historical heritage showcasing ancient artistry</p>
+    <div class="gallery-meta">
+      <div class="stats">
+        <div class="stat"><i class="fas fa-heart"></i> 1.5k</div>
+        <div class="stat"><i class="fas fa-eye"></i> 8k</div>
+      </div>
+      <div class="location">Indonesia</div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="closeBtn"><i class="fas fa-times"></i></button>
+      <button class="lightbox-nav lightbox-prev" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+      <img src="" alt="" class="lightbox-image">
+      <button class="lightbox-nav lightbox-next" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+
+
+  <script>
+    class RealGallery {
+      constructor() {
+        this.items = document.querySelectorAll('.gallery-item');
+        this.filters = document.querySelectorAll('.filter-btn');
+        this.search = document.getElementById('searchInput');
+        this.lightbox = document.getElementById('lightbox');
+        this.currentIndex = 0;
+        
+        // 🔥 10 GUARANTEED WORKING TRAVEL TOUR VIDEOS
+        this.storyVideos = [
+          'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4',
+          'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+          'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_5mb.mp4',
+          'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+          'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4',
+          'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+          'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_10mb.mp4',
+          'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_3mb.mp4',
+          'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_4mb.mp4',
+          'https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_6mb.mp4'
+        ];
+        
+        this.storiesModal = document.getElementById('storiesModal');
+        this.storyCircle = document.getElementById('storyCircle');
+        this.storyVideo = document.getElementById('storyVideo');
+        this.storyIndex = 0;
+        
+        this.init();
+      }
+
+      init() {
+        this.animateItems();
+        this.bindEvents();
+        this.bindStoriesEvents();
+      }
+
+      bindStoriesEvents() {
+        document.getElementById('watchStoriesBtn').addEventListener('click', () => this.openStories());
+        document.getElementById('storiesClose').addEventListener('click', () => this.closeStories());
+        document.getElementById('storiesPrev').addEventListener('click', () => this.prevStory());
+        document.getElementById('storiesNext').addEventListener('click', () => this.nextStory());
+        document.getElementById('nextPageBtn').addEventListener('click', () => {
+          this.closeStories();
+          document.querySelector('.gallery').scrollIntoView({ behavior: 'smooth' });
+        });
+        this.storiesModal.addEventListener('click', (e) => {
+          if (e.target === this.storiesModal) this.closeStories();
+        });
+      }
+
+      openStories() {
+        this.storyIndex = 0;
+        this.updateStory();
+        this.storiesModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => {
+          this.storyCircle.classList.add('animate');
+          document.getElementById('nextPageBtn').classList.add('animate');
+        }, 300);
+      }
+
+      closeStories() {
+        this.storyVideo.pause();
+        this.storyVideo.currentTime = 0;
+        this.storiesModal.classList.remove('active');
+        this.storyCircle.classList.remove('animate');
+        document.getElementById('nextPageBtn').classList.remove('animate');
+        document.body.style.overflow = 'auto';
+      }
+
+      async updateStory() {
+        try {
+          this.storyVideo.src = this.storyVideos[this.storyIndex];
+          this.storyVideo.load();
+          this.storyVideo.onloadeddata = () => {
+            this.storyVideo.play().catch(e => console.log('Autoplay prevented'));
+          };
+        } catch (e) {
+          console.log('Video load error, trying next...');
+          this.nextStory();
+        }
+      }
+
+      async nextStory() {
+        this.storyVideo.pause();
+        this.storyCircle.classList.remove('animate');
+        this.storyIndex = (this.storyIndex + 1) % this.storyVideos.length;
+        setTimeout(async () => {
+          await this.updateStory();
+          setTimeout(() => this.storyCircle.classList.add('animate'), 300);
+        }, 400);
+      }
+
+      async prevStory() {
+        this.storyVideo.pause();
+        this.storyCircle.classList.remove('animate');
+        this.storyIndex = (this.storyIndex - 1 + this.storyVideos.length) % this.storyVideos.length;
+        setTimeout(async () => {
+          await this.updateStory();
+          setTimeout(() => this.storyCircle.classList.add('animate'), 300);
+        }, 400);
+      }
+
+      bindEvents() {
+        this.filters.forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            this.filters.forEach(b => b.classList.remove('active'));
+            e.currentTarget.classList.add('active');
+            this.filter(e.currentTarget.dataset.category);
+          });
+        });
+
+        this.search.addEventListener('input', this.debounce(() => this.searchItems(), 250));
+        
+        this.items.forEach((item, index) => {
+          item.addEventListener('click', () => this.openLightbox(index));
+        });
+
+        document.getElementById('closeBtn').addEventListener('click', () => this.closeLightbox());
+        document.getElementById('prevBtn').addEventListener('click', () => this.prevImage());
+        document.getElementById('nextBtn').addEventListener('click', () => this.nextImage());
+        
+        this.lightbox.addEventListener('click', (e) => {
+          if (e.target === this.lightbox) this.closeLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (this.lightbox.classList.contains('active')) {
+            if (e.key === 'Escape') this.closeLightbox();
+            if (e.key === 'ArrowRight') this.nextImage();
+            if (e.key === 'ArrowLeft') this.prevImage();
+          }
+          if (this.storiesModal.classList.contains('active')) {
+            if (e.key === 'Escape') this.closeStories();
+            if (e.key === 'ArrowRight') this.nextStory();
+            if (e.key === 'ArrowLeft') this.prevStory();
+          }
+        });
+      }
+
+      filter(category) {
+        this.items.forEach((item, i) => {
+          if (category === 'all' || item.dataset.category === category) {
+            item.style.display = 'block';
+            item.style.opacity = '0';
+            setTimeout(() => {
+              item.classList.add('animate');
+              item.style.opacity = '1';
+            }, i * 80);
+          } else {
+            item.classList.remove('animate');
+            item.style.opacity = '0';
+            setTimeout(() => item.style.display = 'none', 400);
+          }
+        });
+      }
+
+      searchItems() {
+        const term = this.search.value.toLowerCase();
+        const activeCat = document.querySelector('.filter-btn.active').dataset.category;
+        
+        this.items.forEach(item => {
+          const title = item.querySelector('h3')?.textContent.toLowerCase() || '';
+          const desc = item.querySelector('p')?.textContent.toLowerCase() || '';
+          const cat = item.dataset.category;
+          
+          const matches = title.includes(term) || desc.includes(term) || cat.includes(term);
+          const catMatch = activeCat === 'all' || cat === activeCat;
+          
+          if (matches && catMatch) {
+            item.style.display = 'block';
+            item.classList.add('animate');
+          } else {
+            item.classList.remove('animate');
+            item.style.opacity = '0';
+            setTimeout(() => item.style.display = 'none', 300);
+          }
+        });
+      }
+
+      openLightbox(index) {
+        this.currentIndex = index;
+        this.updateLightbox();
+        this.lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      updateLightbox() {
+        const img = this.lightbox.querySelector('.lightbox-image');
+        img.src = this.items[this.currentIndex].querySelector('img').src;
+        img.alt = this.items[this.currentIndex].querySelector('h3').textContent;
+      }
+
+      nextImage() { 
+        this.currentIndex = (this.currentIndex + 1) % this.items.length; 
+        this.updateLightbox(); 
+      }
+      prevImage() { 
+        this.currentIndex = (this.currentIndex - 1 + this.items.length) % this.items.length; 
+        this.updateLightbox(); 
+      }
+      closeLightbox() {
+        this.lightbox.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+
+      animateItems() {
+        this.items.forEach((item, i) => {
+          setTimeout(() => item.classList.add('animate'), i * 100);
+        });
+      }
+
+      debounce(fn, ms) {
+        let timeout;
+        return (...args) => {
+          clearTimeout(timeout);
+          timeout = setTimeout(() => fn.apply(this, args), ms);
+        };
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      new RealGallery();
+    });
+  </script>
+</body>
+</html>

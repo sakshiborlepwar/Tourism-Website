@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Hub - Premium Travel Experiences</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <!-- Leaflet CSS for Interactive Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --success-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            --warning-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --dark-gradient: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-light: 0 20px 40px rgba(0,0,0,0.1);
+            --shadow-hover: 0 30px 60px rgba(0,0,0,0.15);
+            --shadow-card: 0 15px 35px rgba(0,0,0,0.08);
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            line-height: 1.7; 
+            color: #2d3748; 
+            background: var(--dark-gradient);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 32, 39, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--accent-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: #00f2fe;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero { 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover;
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            justify-content: center; 
+            text-align: center; 
+            color: white;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%);
+        }
+
+        .hero-content h1 { 
+            font-size: 4.5rem; 
+            font-weight: 800;
+            margin-bottom: 1.5rem; 
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: fadeInUp 1.2s ease-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content p { 
+            font-size: 1.4rem; 
+            max-width: 700px; 
+            margin: 0 auto 2rem;
+            font-weight: 300;
+            animation: fadeInUp 1.2s ease-out 0.2s both;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: white;
+            box-shadow: 0 15px 35px rgba(79, 172, 254, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(79, 172, 254, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #2d3748;
+            transform: translateY(-3px);
+        }
+
+        /* Main Container */
+        .container { 
+            max-width: 1300px; 
+            margin: 0 auto; 
+            padding: 5rem 2rem; 
+        }
+
+        /* Sections */
+        .section { 
+            background: var(--glass-bg);
+            margin: 3rem 0; 
+            border-radius: 30px; 
+            padding: 4rem;
+            box-shadow: var(--shadow-light);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--accent-gradient);
+        }
+
+        .section:hover { 
+            transform: translateY(-15px); 
+            box-shadow: var(--shadow-hover);
+        }
+
+        .section h2 { 
+            color: #1a365d; 
+            font-size: 3rem; 
+            font-weight: 700;
+            margin-bottom: 2rem; 
+            text-align: center; 
+            position: relative;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section h2::after { 
+            content: ''; 
+            display: block; 
+            width: 100px; 
+            height: 5px; 
+            background: var(--accent-gradient); 
+            margin: 1.5rem auto; 
+            border-radius: 3px; 
+        }
+
+        /* Grid */
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+            gap: 2.5rem; 
+            margin-top: 3rem; 
+        }
+
+        .card { 
+            background: white; 
+            border-radius: 25px; 
+            padding: 2.5rem; 
+            box-shadow: var(--shadow-card);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--success-gradient);
+        }
+
+        .card:hover { 
+            transform: translateY(-10px) scale(1.02); 
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+
+        .card h3 { 
+            color: #1a365d; 
+            margin-bottom: 1.2rem; 
+            font-size: 1.6rem; 
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .card h3 i {
+            font-size: 1.4rem;
+            color: #48bb78;
+        }
+
+        /* Enhanced Accordion */
+        .accordion { 
+            margin-top: 2rem; 
+        }
+
+        .accordion-item { 
+            border-bottom: 1px solid rgba(0,0,0,0.05); 
+            overflow: hidden;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .accordion-header {
+            padding: 2rem;
+            cursor: pointer;
+            font-weight: 600;
+            background: var(--primary-gradient);
+            color: white;
+            transition: all 0.4s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            font-size: 1.1rem;
+        }
+
+        .accordion-header:hover { 
+            background: var(--secondary-gradient);
+            transform: translateX(10px);
+        }
+
+        .accordion-header.active { 
+            background: var(--warning-gradient);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .accordion-icon { 
+            font-size: 1.3rem; 
+            transition: all 0.4s ease; 
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+        }
+
+        .accordion-header.active .accordion-icon { 
+            transform: rotate(180deg) scale(1.1);
+            background: rgba(255,255,255,0.4);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: white;
+        }
+
+        .accordion-content.active {
+            max-height: 800px;
+            padding: 2.5rem;
+            border-radius: 0 0 20px 20px;
+        }
+
+        /* NEW WEATHER WIDGET STYLES */
+        .weather-widget {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.1), rgba(0, 242, 254, 0.1));
+            border: 2px solid rgba(79, 172, 254, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            margin: 2rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .weather-widget:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(79, 172, 254, 0.2);
+        }
+
+        .weather-input-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .weather-input {
+            padding: 0.8rem 1.2rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 25px;
+            background: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+
+        .weather-input:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .weather-btn {
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .weather-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .weather-result {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .weather-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .weather-temp {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a365d;
+            margin-bottom: 0.5rem;
+        }
+
+        .weather-desc {
+            font-size: 1.2rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        /* NEW CHATBOT STYLES */
+        .chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1001;
+        }
+
+        .chat-toggle {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.4);
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(79, 172, 254, 0.6);
+        }
+
+        .chat-window {
+            width: 350px;
+            height: 500px;
+            background: var(--glass-bg);
+            border-radius: 20px;
+            box-shadow: var(--shadow-hover);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            animation: slideUp 0.3s ease;
+        }
+
+        .chat-header {
+            background: var(--accent-gradient);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            max-height: 350px;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 15px;
+            max-width: 80%;
+        }
+
+        .message.bot {
+            background: var(--success-gradient);
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .message.user {
+            background: rgba(79, 172, 254, 0.2);
+            color: #1a365d;
+            margin-right: auto;
+        }
+
+        .chat-input-container {
+            padding: 1.5rem;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.8rem 1.2rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 25px;
+            background: rgba(255,255,255,0.9);
+            outline: none;
+        }
+
+        .chat-send {
+            background: var(--success-gradient);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .chat-send:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Offer Cards */
+        .offer { 
+            background: var(--warning-gradient); 
+            color: white; 
+            text-align: center; 
+            padding: 3rem; 
+            border-radius: 25px;
+            margin: 2rem 0;
+            box-shadow: 0 20px 40px rgba(250, 112, 154, 0.3);
+        }
+
+        /* Tips Grid */
+        .tips-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 2rem; 
+            margin-top: 3rem; 
+        }
+
+        .tip-card { 
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(248, 250, 252, 0.8)); 
+            padding: 2rem; 
+            border-radius: 20px; 
+            border-left: 6px solid #f6ad55;
+            box-shadow: var(--shadow-card);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .tip-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .tip-card h4 {
+            color: #f6ad55;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        /* Tables */
+        .accordion-content table {
+            width: 100%; 
+            border-collapse: collapse; 
+            margin: 2rem 0;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .accordion-content th {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 1.5rem;
+            text-align: left;
+        }
+
+        .accordion-content td {
+            padding: 1.5rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .accordion-content tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        /* CTA Buttons */
+        .feedback-nav-buttons { 
+            text-align: center; 
+            margin: 5rem 0; 
+            padding: 3rem;
+        }
+
+        .reach-out-btn {
+            background: var(--accent-gradient);
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding: 1.5rem 3.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 20px 40px rgba(79, 172, 254, 0.4);
+            text-decoration: none;
+        }
+
+        .reach-out-btn:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(79, 172, 254, 0.6);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp { 
+            from { 
+                opacity: 0; 
+                transform: translateY(50px); 
+            } 
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            } 
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 { 
+                font-size: 3rem; 
+            }
+
+            .hero-content p { 
+                font-size: 1.2rem; 
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .container { 
+                padding: 3rem 1rem; 
+            }
+
+            .section { 
+                padding: 2.5rem 2rem; 
+                margin: 2rem 0;
+            }
+
+            .section h2 {
+                font-size: 2.2rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .weather-input-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .weather-input {
+                width: 100%;
+                min-width: auto;
+            }
+
+            .chat-window {
+                width: 300px;
+                height: 450px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 { 
+                font-size: 2.5rem; 
+            }
+
+            .card, .section {
+                padding: 2rem 1.5rem;
+            }
+
+            .chat-window {
+                width: 280px;
+                right: 15px;
+            }
+        }
+
+.container { 
+    max-width: 1300px !important; 
+    margin: 0 auto !important; 
+    padding: 5rem 2rem !important;
+    width: 100%;
+}
+
+/* Ensure sections stay within container */
+#booking-terms, #emergency, #policies {
+    max-width: 100% !important;
+    margin: 3rem auto !important;
+    width: fit-content !important;
+    min-width: 0 !important;
+}
+
+/* Fix grid cards from stretching full width */
+#booking-terms .grid,
+#emergency .grid {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 1rem;
+    width: fit-content !important;
+}
+
+/* Cards should not stretch full container */
+#booking-terms .card,
+#emergency .card {
+    max-width: 380px !important;
+    width: fit-content !important;
+    flex: 0 1 320px !important;
+    margin: 0 auto !important;
+}
+
+/* Responsive fix */
+@media (max-width: 768px) {
+    #booking-terms .grid,
+    #emergency .grid {
+        grid-template-columns: 1fr !important;
+        max-width: 100% !important;
+        padding: 0 1rem !important;
+    }
+    
+    #booking-terms .card,
+    #emergency .card {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 0 2rem 0 !important;
+    }
+}
+
+/* MATCHES Legal Policies top bar (accent-gradient) */
+#sustainability::before {
+    background: var(--accent-gradient) !important;
+    height: 5px;
+}
+
+/* MATCHES section h2 (primary-gradient) */
+#sustainability h2 {
+    background: var(--primary-gradient) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+#sustainability h2::after {
+    background: var(--accent-gradient) !important;
+}
+
+/* MATCHES Legal Policies accordion (primary → secondary → warning progression) */
+#sustainability .accordion-header {
+    background: var(--primary-gradient) !important;
+}
+
+#sustainability .accordion-header:hover {
+    background: var(--secondary-gradient) !important;
+    transform: translateX(10px);
+}
+
+#sustainability .accordion-header.active {
+    background: var(--warning-gradient) !important;
+    border-radius: 20px 20px 0 0;
+}
+
+/* MATCHES Legal Policies table headers */
+#sustainability .accordion-content th {
+    background: var(--primary-gradient) !important;
+}
+
+/* Icons match card style (#48bb78 green) */
+#sustainability .accordion-header i {
+    color: white !important;
+    margin-right: 0.1rem;
+}
+
+/* Width fix matches other sections */
+#sustainability {
+    max-width: 100% !important;
+    margin: 3rem auto !important;
+    width: fit-content !important;
+}
+
+/* Responsive matches existing */
+@media (max-width: 768px) {
+    #sustainability {
+        padding: 2.5rem 2rem !important;
+        margin: 2rem 0 !important;
+    }
+    
+    #sustainability h2 {
+        font-size: 2.2rem !important;
+    }
+}
+/* Button */
+.demo-button {
+  background: #1e3a8a;
+  color: white;
+  border: none;
+  padding: 1rem 2.5rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.demo-button:hover {
+  background: #1d4ed8;
+}
+
+/* Centering wrapper */
+.action-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 3rem 0;
+}
+
+    </style>
+</head>
+<body>
+    
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Travel Hub</h1>
+            <p>Your one-stop destination for FAQs, insurance, deals, safety, weather updates, and expert travel tips. Explore worry-free adventures!</p>
+            <div class="cta-buttons">
+                <a href="#faq" class="btn-primary">
+                    <i class="fas fa-map-marked-alt"></i>
+                    Safety Cover
+                </a>
+                <a href="#policies" class="btn-secondary">
+                    <i class="fas fa-shield-alt"></i>
+                    Get Protected
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- NEW WEATHER SECTION -->
+        <section class="section fade-in" id="weather">
+            <h2>🌦️ Weather Info</h2>
+            <p style="text-align: center; font-size: 1.2rem; color: #64748b; margin-bottom: 2rem;">
+                Check current weather for your destination to help with trip planning
+            </p>
+            <div class="weather-widget">
+                <div class="weather-input-group">
+                    <input type="text" id="weatherCity" class="weather-input" placeholder="Enter city (e.g., Goa, Manali)">
+                    <button class="weather-btn" onclick="getWeather()">
+                        <i class="fas fa-cloud-sun"></i> Check
+                    </button>
+                </div>
+                <div id="weatherResult" class="weather-result">
+                    <div class="weather-icon" id="weatherIcon"></div>
+                    <div class="weather-temp" id="weatherTemp"></div>
+                    <div class="weather-desc" id="weatherDesc"></div>
+                    <div id="weatherDetails" style="font-size: 1rem; color: #1a365d;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="section fade-in" id="faq">
+            <h2>Common Questions</h2>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(event, this)">
+                        <span><i class="fas fa-globe-americas"></i> What tours do you offer?</span>
+                        <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>We specialize in adventure, cultural, and luxury tours worldwide. Popular destinations include Himalayas, Goa, Kerala backwaters, and international spots like Maldives and Europe. Customize your itinerary with our experts.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(event, this)">
+                        <span><i class="fas fa-credit-card"></i> How do payments work?</span>
+                        <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Secure online payments via card (Visa/Mastercard), UPI, net banking, or bank transfer. We offer 0% EMI options and full refund policy within 48 hours of booking. All transactions are encrypted with SSL.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(event, this)">
+                        <span><i class="fas fa-exchange-alt"></i> Can I change my booking?</span>
+                        <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Yes, free changes up to 7 days before departure. Contact our 24/7 support team via WhatsApp, email, or phone. Name changes cost ₹500 only.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(event, this)">
+                        <span><i class="fas fa-undo"></i> What is the refund policy?</span>
+                        <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Refunds are available up to 14 days before the tour starts. A 10% cancellation fee applies. Contact support to process your refund.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Travel Insurance -->
+        <section class="section fade-in">
+            <h2>Travel Insurance</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3><i class="fas fa-plane"></i> Domestic Trips</h3>
+                    <p>Covers accidents, baggage loss, and trip delays. Starting at ₹500/trip. Essential for short getaways.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-globe"></i> International Trips</h3>
+                    <p>Full medical coverage, evacuation, and COVID protection. Up to ₹50 lakhs. Buy instantly online.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-shield-alt"></i> Why Insure?</h3>
+                    <p>Protects against emergencies, cancellations, and health issues. Peace of mind for every journey.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-check-double"></i> What's Included?</h3>
+                    <p>Accommodation, guided tours, meals (as specified), airport transfers, and travel insurance are included in your package.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-lock"></i> Secure Booking</h3>
+                    <p>Safe and encrypted payment process. Your personal and financial details are protected at every step.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-tags"></i>Price Guarantee</h3>
+                    <p>We offer the best prices with no hidden charges. Get maximum value for every tour package.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Offers -->
+        <section class="section fade-in">
+            <h2>Special Offers</h2>
+            <div class="offer">
+                <h3 style="font-size: 2.5rem; margin-bottom: 1rem;"><i class="fas fa-tags"></i> Limited Time Deals!</h3>
+                <p style="font-size: 1.3rem;">Book now and save up to 50% on premium destinations</p>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <h3><i class="fas fa-snowflake"></i> Winter Escape: 30% Off</h3>
+                    <p><strong>Himalayas Package</strong> - ₹15,999. Book by Dec 31!</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-cocktail"></i> Goa Fest Deal</h3>
+                    <p><strong>5N/6D All-Inclusive:</strong> Save ₹5,000. Limited spots.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-users"></i> Family Bundle</h3>
+                    <p><strong>4 Pax Kerala Tour:</strong> 25% Discount. Valid till Jan 2026.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-mountain"></i> Adventure Seekers</h3>
+                    <p><strong>Himachal Trekking:</strong> 15% Off. Offer valid till Mar 2026.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-cloud-rain"></i> Monsoon Magic</h3>
+                    <p><strong>Coorg & Munnar:</strong> Flat ₹6,000 Off on monsoon bookings. Book before Aug.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-user-clock"></i> Senior Citizen Special</h3>
+                    <p><strong>Spiritual India Tour:</strong> Extra comfort stays + 20% Discount. Limited period offer.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Travel Tips -->
+        <section class="section fade-in">
+            <h2>Travel Tips & Guides</h2>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(event, this)">
+                        <span><i class="fas fa-suitcase"></i> Packing Essentials</span>
+                        <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>• Layered clothing for varying weather<br>• Universal adapter + power bank<br>• Basic meds (painkillers, anti-diarrheal, motion sickness)<br>• Reusable water bottle + snacks<br>• Roll clothes to save 30% luggage space<br>• Copies of ID/passport/insurance</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(event, this)">
+                        <span><i class="fas fa-handshake"></i> Local Customs & Etiquette</span>
+                        <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>• Remove shoes before entering homes/temples<br>• Greet with "Namaste" (palms together)<br>• Use right hand for eating/handshakes<br>• Bargain politely at markets (expect 30-50% off)<br>• No public displays of affection in conservative areas<br>• Tip 10% at restaurants (not included in bill)</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(event, this)">
+                        <span><i class="fas fa-rupee-sign"></i> Currency & Payments</span>
+                        <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>• Carry ₹2000-5000 cash for small vendors<br>• UPI works everywhere (PhonePe/Google Pay)<br>• ATMs at all major locations<br>• Exchange USD/EUR at airport (poor rates)<br>• Cards accepted at hotels/restaurants<br>• Inform bank before international travel</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(event, this)">
+                        <span><i class="fas fa-language"></i> Language Survival Guide</span>
+                        <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>• "Dhanyavaad" = Thank you<br>• "Kitna rupaya?" = How much?<br>• "Yahaan kya hai?" = What's this?<br>• "Bathroom kahan hai?" = Where's toilet?<br>• Download Google Translate (offline Hindi)<br>• English works in tourist areas/hotels</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(event, this)">
+                        <span><i class="fas fa-heartbeat"></i> Health & Safety</span>
+                        <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>• Drink bottled water only<br>• Use hand sanitizer frequently<br>• Mosquito repellent (evenings)<br>• Avoid street ice in drinks<br>• Download "Aarogya Setu" app<br>• Emergency: Dial 112 (all India)</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Quick Tips Cards -->
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h4><i class="fas fa-rocket"></i> Pro Tip</h4>
+                    <p>Book trains 120 days early on IRCTC for confirmed seats.</p>
+                </div>
+                <div class="tip-card">
+                    <h4><i class="fas fa-coins"></i> Save Money</h4>
+                    <p>Travel off-season (Mar-May, Sep-Nov) for 40% discounts.</p>
+                </div>
+                <div class="tip-card">
+                    <h4><i class="fas fa-mobile-alt"></i> Must-Have Apps</h4>
+                    <p>IRCTC, Uber, Google Maps, Ixigo, MakeMyTrip.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency Info -->
+        <section class="section fade-in" id="emergency">
+            <h2>Emergency & Advisories</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3><i class="fas fa-virus"></i> COVID Guidelines</h3>
+                    <p>Vaccination proof required for international. Masks in flights. Check latest RT-PCR rules.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-cloud-sun"></i> Weather Alerts</h3>
+                    <p>Check live weather updates above. Haryana: Clear skies. Monsoon watch in South India. IMD updates hourly.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-user-shield"></i> Safety Tips</h3>
+                    <p>Share itinerary, use ride-sharing apps, avoid solo night walks. Emergency: 112.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-utensils"></i> Local Cuisine Guide</h3>
+                    <p>Try regional dishes, street food delicacies, and traditional beverages to fully experience the culture.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-map-marked-alt"></i> Top Attractions</h3>
+                    <p>Discover must-visit landmarks, hidden gems, and curated itineraries for each destination.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-shuttle-van"></i> Transport Options</h3>
+                    <p>Airport transfers, local taxis, and rental cars to make your journey smooth and convenient.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Legal Policies Section -->
+        <section class="section fade-in" id="policies">
+            <h2>Legal Policies</h2>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(event, this)">
+                        <span><i class="fas fa-lock"></i> Privacy Policy</span>
+                        <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <p><strong>Your Privacy Matters:</strong> We collect only essential information (name, email, phone, travel preferences) to provide personalized services. All data is encrypted and stored securely on Indian servers compliant with DPDP Act 2023.</p>
+                        <ul style="margin-top: 1.5rem; padding-left: 1.5rem;">
+                            <li>• No sharing with third parties without consent</li>
+                            <li>• Cookies used only for site functionality</li>
+                            <li>• Right to access/delete your data anytime</li>
+                            <li>• Data retention: 2 years post-trip completion</li>
+                            <li>• Contact: <a href="mailto:privacy@travelhub.in" style="color: #667eea;">privacy@travelhub.in</a></li>
+                        </ul>
+                        <p style="margin-top: 2rem; font-size: 0.95rem; color: #64748b;">Last updated: Dec 2025</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(event, this)">
+                        <span><i class="fas fa-file-contract"></i> Terms & Conditions</span>
+                        <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <p><strong>Booking Terms:</strong> All bookings are subject to availability and final confirmation. Prices include taxes but exclude personal expenses, visas, and travel insurance (recommended).</p>
+                        <ul style="margin-top: 1.5rem; padding-left: 1.5rem;">
+                            <li>• Minimum 2 persons per booking</li>
+                            <li>• Age limit: 5-70 years (special cases approved)</li>
+                            <li>• Force majeure clause applies (natural disasters, strikes)</li>
+                            <li>• Photos/videos may be used for marketing (opt-out available)</li>
+                            <li>• Dispute resolution: Consumer Court, Haryana jurisdiction</li>
+                        </ul>
+                        <p style="margin-top: 2rem; font-size: 0.95rem; color: #64748b;">Effective: Dec 2025</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(event, this)">
+                        <span><i class="fas fa-exchange-alt"></i> Cancellation & Refund Policy</span>
+                        <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Days Before Departure</th>
+                                    <th>Cancellation Fee</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>30+ days</td>
+                                    <td>Free</td>
+                                </tr>
+                                <tr>
+                                    <td>15-29 days</td>
+                                    <td>10% of package cost</td>
+                                </tr>
+                                <tr>
+                                    <td>7-14 days</td>
+                                    <td>25% of package cost</td>
+                                </tr>
+                                <tr>
+                                    <td>0-6 days</td>
+                                    <td>50% of package cost</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p style="margin-top: 2rem;"><strong>Refund Process:</strong> Processed within 7-10 working days to original payment method. No refunds for no-shows.</p>
+                        <p style="font-size: 0.95rem; color: #64748b;">Contact: <a href="mailto:refunds@travelhub.in" style="color: #667eea;">refunds@travelhub.in</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Booking Terms Section -->
+<section class="section fade-in" id="booking-terms">
+    <h2>Booking Terms & Conditions</h2>
+    <div class="grid">
+        <div class="card">
+            <h3><i class="fas fa-calendar-check"></i> Booking Process</h3>
+            <p>Fill inquiry form → Get customized quote within 24hrs → Pay 30% advance → Receive confirmation & itinerary → Balance payment 7 days before departure.</p>
+        </div>
+        <div class="card">
+            <h3><i class="fas fa-credit-card"></i> Payment Policy</h3>
+            <p>Accept UPI, cards, net banking. All payments secure via Razorpay/PayU. Prices include GST. No hidden charges. EMI options available.</p>
+        </div>
+        <div class="card">
+            <h3><i class="fas fa-id-card"></i> Documents Required</h3>
+            <p>Valid ID proof (Aadhaar/Passport), 2 passport photos, vaccination certificate, travel insurance (recommended), visa (for international).</p>
+        </div>
+        <div class="card">
+            <h3><i class="fas fa-clock"></i> Booking Timeline</h3>
+            <p>Book 15-30 days advance for best rates. Last minute: +15% premium. Group bookings (6+): 10% discount. Instant confirmation for < ₹10,000 trips.</p>
+        </div>
+        <div class="card">
+            <h3><i class="fas fa-shield-alt"></i> What's Included</h3>
+            <p>Accommodation (3-star+), meals (as specified), transport (AC vehicle), guide fees, entry tickets, airport transfers. Personalized itinerary.</p>
+        </div>
+        <div class="card">
+            <h3><i class="fas fa-times-circle"></i> What's Excluded</h3>
+            <p>Personal expenses, shopping, laundry, telephone, tips, camera fees, alcohol, adventure activities insurance. Flight tickets unless specified.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Sustainability Policies Section -->
+<section class="section fade-in" id="sustainability">
+    <h2>Sustainability Policies</h2>
+    <div class="accordion">
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(event, this)">
+                <span><i class="fas fa-leaf"></i> Eco-Friendly Practices</span>
+                <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Our Green Commitment:</strong> 100% carbon-neutral tours with verified offsets. No single-use plastics on any trip. Solar-powered vehicles where available.</p>
+                <ul style="margin-top: 1.5rem; padding-left: 1.5rem;">
+                    <li>• Tree planted per booking (5000+ trees planted 2025)</li>
+                    <li>• Reusable bottles provided to all guests</li>
+                    <li>• 85% local staff employment</li>
+                    <li>• Rainwater harvesting at partner properties</li>
+                    <li>• Waste segregation mandatory on tours</li>
+                </ul>
+                <p style="margin-top: 2rem; font-size: 0.95rem; color: #64748b;">Updated: Jan 2026</p>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(event, this)">
+                <span><i class="fas fa-recycle"></i> Waste Management Policy</span>
+                <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+            </div>
+            <div class="accordion-content">
+                <p><strong>Zero Waste Goal:</strong> Segregate waste at source. Partner with local recyclers. Compost organic waste from tours.</p>
+                <ul style="margin-top: 1.5rem; padding-left: 1.5rem;">
+                    <li>• Plastic bottles banned since 2024</li>
+                    <li>• 75% waste recycling rate achieved</li>
+                    <li>• Guest education on local waste rules</li>
+                    <li>• Beach/mountain cleanups monthly</li>
+                    <li>• Report: <a href="#" style="color: #667eea;">2025 Sustainability Report</a></li>
+                </ul>
+                <p style="margin-top: 2rem; font-size: 0.95rem; color: #64748b;">Effective: Jan 2026</p>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(event, this)">
+                <span><i class="fas fa-users"></i> Community Support Policy</span>
+                <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+            </div>
+            <div class="accordion-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Initiative</th>
+                            <th>2025 Impact</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Local School Support</td>
+                            <td>₹15 lakhs donated</td>
+                        </tr>
+                        <tr>
+                            <td>Skill Training</td>
+                            <td>450 youth trained</td>
+                        </tr>
+                        <tr>
+                            <td>Healthcare Camps</td>
+                            <td>12 camps, 3000 patients</td>
+                        </tr>
+                        <tr>
+                            <td>Women Employment</td>
+                            <td>65% female staff</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 2rem;"><strong>Future Goals:</strong> 2% profits to community projects. 100% local sourcing by 2027.</p>
+                <p style="font-size: 0.95rem; color: #64748b;">Contact: <a href="mailto:green@travelhub.in" style="color: #667eea;">green@travelhub.in</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <div class="feedback-nav-buttons">
+        <a class="reach-out-btn" onclick="window.location.href='stories.html'">
+            <i class="fas fa-plane-departure"></i> 
+            Enjoy Your Journey →
+        </a>
+    </div>
+
+    <!-- NEW CHATBOT -->
+    <div class="chatbot-container" id="chatbot">
+        <div class="chat-toggle" onclick="toggleChat()" id="chatToggle">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <div>💬 Travel Helper</div>
+                <i class="fas fa-times" onclick="toggleChat()" style="cursor: pointer;"></i>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">Hi! I'm your travel assistant. Ask me about your trips.</div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Ask about your trip..." onkeypress="handleKeyPress(event)">
+                <button class="chat-send" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+<script>
+/* =========================================================
+   OFFLINE WEATHER DATABASE
+   ========================================================= */
+const MOCK_WEATHER = {
+    chakan: { temp: 28, feels: 30, humidity: 65, wind: 8, desc: 'Sunny – Perfect for Pune trips', icon: '☀️' },
+    pune: { temp: 27, feels: 29, humidity: 68, wind: 7, desc: 'Pleasant city weather', icon: '⛅' },
+    mumbai: { temp: 31, feels: 34, humidity: 72, wind: 12, desc: 'Humid coastal weather', icon: '☁️' },
+    goa: { temp: 29, feels: 31, humidity: 78, wind: 15, desc: 'Beach-perfect weather', icon: '☀️' },
+    manali: { temp: 12, feels: 10, humidity: 45, wind: 5, desc: 'Cold mountain weather', icon: '❄️' },
+    kerala: { temp: 32, feels: 35, humidity: 85, wind: 6, desc: 'Warm tropical weather', icon: '⛈️' },
+    default: { temp: 25, feels: 27, humidity: 60, wind: 10, desc: 'Great travel weather', icon: '🌤️' }
+};
+
+/* =========================================================
+   WEATHER FUNCTION (OFFLINE)
+   ========================================================= */
+function getWeather() {
+    const city = document.getElementById('weatherCity').value.trim().toLowerCase();
+    if (!city) {
+        alert('Enter a city name');
+        return;
+    }
+
+    const data = MOCK_WEATHER[city] || MOCK_WEATHER.default;
+    document.getElementById('weatherResult').style.display = 'block';
+
+    setTimeout(() => {
+        document.getElementById('weatherIcon').textContent = data.icon;
+        document.getElementById('weatherTemp').textContent = data.temp + '°C';
+        document.getElementById('weatherDesc').textContent = data.desc;
+        document.getElementById('weatherDetails').innerHTML =
+            `Feels like: ${data.feels}°C | Humidity: ${data.humidity}% | Wind: ${data.wind} km/h`;
+    }, 600);
+}
+
+/* =========================================================
+   ACCORDION (BUG-FREE)
+   ========================================================= */
+function toggleAccordion(event, header) {
+    event.stopPropagation();
+    const content = header.nextElementSibling;
+    const isActive = header.classList.contains('active');
+
+    document.querySelectorAll('.accordion-header').forEach(h => {
+        h.classList.remove('active');
+        h.nextElementSibling?.classList.remove('active');
+    });
+
+    if (!isActive) {
+        header.classList.add('active');
+        content.classList.add('active');
+    }
+}
+
+/* =========================================================
+   CHATBOT – 100% FIXED (NO AUTO OPEN)
+   ========================================================= */
+let isChatOpen = false;
+
+function toggleChat(event) {
+    if (event) event.stopPropagation();
+    const chatWindow = document.getElementById('chatWindow');
+
+    if (isChatOpen) {
+        chatWindow.style.display = 'none';
+        isChatOpen = false;
+    } else {
+        chatWindow.style.display = 'flex';
+        isChatOpen = true;
+    }
+}
+
+/* Prevent clicks inside chatbot from bubbling */
+document.getElementById('chatbot')?.addEventListener('click', e => {
+    e.stopPropagation();
+});
+
+/* Close chatbot ONLY when clicking outside */
+document.addEventListener('click', () => {
+    if (isChatOpen) {
+        document.getElementById('chatWindow').style.display = 'none';
+        isChatOpen = false;
+    }
+});
+
+/* =========================================================
+   CHAT MESSAGES
+   ========================================================= */
+function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    addMessage(msg, 'user');
+    input.value = '';
+
+    setTimeout(() => {
+        addMessage(getBotResponse(msg.toLowerCase()), 'bot');
+    }, 500);
+}
+
+function handleKeyPress(e) {
+    if (e.key === 'Enter') sendMessage();
+}
+
+function addMessage(text, sender) {
+    const box = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.className = `message ${sender}`;
+    div.textContent = text;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+}
+
+function getBotResponse(msg) {
+
+    // Greeting
+    if (msg.includes('hi') || msg.includes('hello'))
+        return "Namaste! 👋 How can I assist you with your travel plans?";
+
+    // 1. Destination suggestion
+    if (msg.includes('where should i go') || msg.includes('suggest destination'))
+        return "🌍 We can suggest destinations based on your budget, time, and preferences.";
+
+    // 2. Budget / cost
+    if (msg.includes('cost') || msg.includes('price') || msg.includes('budget'))
+        return "💰 Travel cost depends on destination, duration, and hotel type.";
+
+    // 3. Packages
+    if (msg.includes('package'))
+        return "📦 We offer customized packages including hotel, transport & sightseeing.";
+
+    // 4. Booking process
+    if (msg.includes('book') || msg.includes('booking'))
+        return "📝 Booking is simple: choose a package, fill details, and confirm payment.";
+
+    // 5. Cancellation / refund
+    if (msg.includes('cancel') || msg.includes('refund'))
+        return "❌ Cancellation policies vary. Refund depends on timing and package type.";
+
+    // 6. Best time to travel
+    if (msg.includes('best time'))
+        return "📅 The best time depends on the type of trip—summer, winter, or monsoon preferences.";
+
+    // 7. Safety
+    if (msg.includes('safe') || msg.includes('safety'))
+        return "✅ Travel safely by keeping documents secure and using trusted services.";
+
+    // 8. Transport options
+    if (msg.includes('transport') || msg.includes('travel mode'))
+        return "🚗 We provide flights, trains, buses, and private vehicles.";
+
+    // 9. Hotel / accommodation
+    if (msg.includes('hotel') || msg.includes('stay'))
+        return "🏨 Options range from budget to luxury hotels as per your choice.";
+
+    // 10. Trip duration
+    if (msg.includes('how many days') || msg.includes('duration'))
+        return "⏳ Trip duration depends on destination and travel plan, usually 3–7 days.";
+
+    return "✨ Ask about packages, booking, cost, safety, or travel plans!";
+}
+
+/* =========================================================
+   SCROLL FADE-IN ANIMATION
+   ========================================================= */
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+/* =========================================================
+   NAVBAR SCROLL EFFECT
+   ========================================================= */
+window.addEventListener('scroll', () => {
+    const navbar = document.querySelector('.navbar');
+    if (!navbar) return;
+
+    navbar.style.background =
+        window.scrollY > 100 ? 'rgba(15,32,39,0.98)' : 'rgba(15,32,39,0.95)';
+});
+
+/* =========================================================
+   SMOOTH SCROLL
+   ========================================================= */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(anchor.getAttribute('href'))?.scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+});
+</script>
+</body>
+</html>

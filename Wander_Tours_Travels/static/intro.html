@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderTours - Project Introduction</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* PROJECT INFO */
+        .project-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .project-title {
+            font-size: clamp(36px, 8vw, 64px);
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .project-subtitle {
+            font-size: 20px;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* CONTENT SECTIONS */
+        .content-section {
+            padding: 60px 40px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            display: inline-block;
+        }
+
+        /* PROJECT DETAILS */
+        .project-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .detail-card {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 16px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .detail-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .detail-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 10px;
+        }
+
+        .detail-text {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        /* CREATORS */
+        .creators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .creator-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .creator-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+        }
+
+        .creator-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+        }
+
+        .creator-name {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 10px;
+        }
+
+        .creator-role {
+            font-size: 16px;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* COLLEGE INFO */
+        .college-section {
+            background: #f8fafc;
+            text-align: center;
+            padding: 50px 40px;
+        }
+
+        .college-logo {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .college-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 15px;
+        }
+
+        .college-details {
+            color: #64748b;
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* CTA */
+        .cta-section {
+            text-align: center;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        /* FLASH MESSAGES */
+        #flash-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+            max-width: 400px;
+        }
+
+        .flash-message {
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: slideIn 0.4s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .content-section {
+                padding: 40px 25px;
+            }
+            .project-header {
+                padding: 40px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- FLASH MESSAGES -->
+    <div id="flash-container"></div>
+
+    <div class="container">
+        <!-- PROJECT INFO -->
+        <section class="project-header">
+            <h1 class="project-title">WanderTours & Travels</h1>
+            <p class="project-subtitle">
+                Complete Travel Booking Platform<br>
+                TYBSc(IT) Final Year Project 2025-26
+            </p>
+        </section>
+
+        <!-- PROJECT DETAILS -->
+        <section class="content-section">
+            <h2 class="section-title">Project Overview</h2>
+            <div class="project-details">
+                <div class="detail-card"> 
+                    <div class="detail-icon">✈️</div> 
+                    <div class="detail-title">Full Booking System</div> 
+                    <div class="detail-text">Flights, hotels, trains with real-time availability & payment integration</div>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-icon">⚡</div>
+                    <div class="detail-title">High Performance</div>
+                    <div class="detail-text">Optimized backend and caching for fast load times and smooth user experience</div>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-icon">📊</div>
+                    <div class="detail-title">Admin Dashboard</div>
+                    <div class="detail-text">Powerful admin panel to manage bookings, users, analytics, and reports</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CREATORS -->
+        <section class="content-section">
+            <h2 class="section-title">Project Creators</h2>
+            <div class="creators-grid">
+                <div class="creator-card">
+                    <div class="creator-avatar">👩‍💻</div>
+                    <h3 class="creator-name">Sakshi Borlepwar</h3>
+                </div>
+                <div class="creator-card">
+                    <div class="creator-avatar">👩‍💻</div>
+                    <h3 class="creator-name">Pratiksha Sable</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- COLLEGE INFO -->
+        <section class="college-section">
+            <div class="college-logo">🎓</div>
+            <h3 class="college-name">MKSSS's K.B. Joshi Institute of Information Technology, Pune</h3>
+            <div class="college-details">
+                <br>
+                Final Year B.Sc(IT) • Academic Year 2025-26<br>
+                Pune, Maharashtra, India
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <h2 style="font-size: 36px; font-weight: 700; margin-bottom: 20px;">Ready to Experience?</h2>
+            <p style="font-size: 18px; opacity: 0.95; max-width: 500px; margin: 0 auto 30px;">
+                Launch the complete live demo of our production-ready travel platform.
+            </p>
+            <a href="/welcome" class="cta-button">Launch Live Demo →</a>
+        </section>
+    </div>
+
+    <!-- FLASH MESSAGE HANDLER -->
+    <script>
+        // Check URL params for flash messages (Flask redirects with ?next=)
+        const urlParams = new URLSearchParams(window.location.search);
+        const successMsg = urlParams.get('success');
+        const errorMsg = urlParams.get('error');
+
+        if (successMsg) {
+            showFlash(successMsg, 'success');
+        } else if (errorMsg) {
+            showFlash(errorMsg, 'error');
+        }
+
+        function showFlash(message, type) {
+            const flashDiv = document.createElement('div');
+            flashDiv.className = 'flash-message';
+            flashDiv.style.background = type === 'success' ? 
+                'rgba(34, 197, 94, 0.95)' : 'rgba(239, 68, 68, 0.95)';
+            flashDiv.textContent = message;
+            document.getElementById('flash-container').appendChild(flashDiv);
+            
+            setTimeout(() => {
+                flashDiv.style.animation = 'slideOut 0.4s ease forwards';
+                setTimeout(() => flashDiv.remove(), 400);
+            }, 4000);
+        }
+    </script>
+
+    <style>
+        @keyframes slideOut {
+            to { transform: translateX(100%); opacity: 0; }
+        }
+    </style>
+</body>
+</html>

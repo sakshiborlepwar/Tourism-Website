@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Packages | WanderTours</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family:'Poppins',sans-serif; margin:0; background:#f4f4f9; color:#333; scroll-behavior:smooth;}
+  a{text-decoration:none;color:inherit;}
+  .page-header{position:sticky;top:0;z-index:999;text-align:center;padding:25px 20px;background:linear-gradient(135deg,#ff5722,#ff8a50);color:white;box-shadow:0 0 0 rgba(0,0,0,0);transition:box-shadow 0.3s;}
+  .page-header.scrolled{box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+  .page-header h1{font-size:40px;margin-bottom:10px;}
+  .back-btn{display:inline-block;padding:10px 20px;background:white;color:#ff5722;font-weight:bold;border-radius:25px;transition:0.3s;}
+  .back-btn:hover{background:#ffe6dc;transform:scale(1.05);}
+  .intro-text{max-width:1200px;margin:30px auto;text-align:center;font-size:20px;line-height:1.8;padding:0 20px;color:#555;}
+  .intro-text .highlight{font-weight:600;color:#ff5722;font-size:22px;}
+  .filters{text-align:center;margin:20px 0;display:flex;flex-wrap:wrap;justify-content:center;gap:15px;}
+  .filters select,.filters input{padding:10px 15px;border-radius:8px;border:1px solid #ccc;font-size:14px;}
+
+   /* Packages */
+  .packages{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;padding:20px 40px;}
+  .package-card{position:relative;background:#fff;border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,0.1);padding:20px;overflow:hidden;transition: transform 0.3s, box-shadow 0.3s;}
+  .package-card:hover{transform:translateY(-8px);box-shadow:0 15px 35px rgba(0,0,0,0.2);}
+
+  /* Image fix: full, clear, no hard cut */
+  .package-card img{
+    width:100%;
+    height:220px;
+    object-fit:contain;          /* show full image */
+    object-position:center center;
+    background:#f8f8f8;          /* soft background if image is small */
+    border-radius:12px;
+    border:1px solid #eee;       /* slight border to see edges */
+    transition:transform 0.3s;
+  }
+  .package-card img:hover{transform:scale(1.05);}
+
+  .package-card h3{margin-top:15px;font-size:22px;text-align:center;}
+  .package-card ul{padding-left:20px;font-size:14px;margin:10px 0;}
+  .price{font-weight:bold;color:#e53935;font-size:18px;margin:10px 0;}
+  .package-card button{width:100%;padding:12px;border:none;border-radius:8px;cursor:pointer;font-weight:bold;font-size:16px;transition:0.3s;margin:5px 0;}
+  .package-card button:hover{transform:scale(1.05);}
+  .book-now-btn{background:linear-gradient(135deg,#ff5722,#ff8a50);color:#fff;}
+  .book-now-btn:hover{background:linear-gradient(135deg,#e64a19,#ff6e40);}
+  .add-to-cart-btn{background:linear-gradient(135deg,#4caf50,#66bb6a);color:#fff;}
+  .add-to-cart-btn:hover{background:linear-gradient(135deg,#45a049,#57a55a);}
+  .offer-badge{position:absolute;top:15px;left:-10px;background:#ff3d00;color:white;font-size:14px;font-weight:bold;padding:5px 12px;border-radius:0 5px 5px 0;box-shadow:0 2px 6px rgba(0,0,0,0.2);}
+  .package-card label{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:14px;}
+
+
+  /* Cart Button */
+  #cartBtn{position:fixed;top:20px;right:20px;background:#4caf50;color:white;border:none;padding:12px 16px;border-radius:50%;font-size:20px;cursor:pointer;box-shadow:0 4px 12px rgba(76,175,80,0.4);z-index:1001;transition:0.3s;display:none;}
+  #cartBtn:hover{background:#45a049;transform:scale(1.1);}
+  #cartBtn .cart-count{position:absolute;top:-5px;right:-5px;background:#ff5722;color:white;border-radius:50%;width:24px;height:24px;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:bold;}
+
+
+  /* Booking Modal */
+  #bookingModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);justify-content:center;align-items:center;z-index:1000;padding:15px;}
+  #bookingModal .modal-content{
+    background:#fff;
+    border-radius:12px;
+    width:400px;
+    max-width:100%;
+    max-height:90vh;
+    overflow-y:auto;
+    padding:25px 30px;
+    text-align:center;
+    position:relative;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    animation:fadeIn 0.3s;
+  }
+  #bookingModal .close-btn{position:absolute;top:12px;right:12px;font-size:24px;font-weight:bold;color:#999;cursor:pointer;transition:0.3s;}
+  #bookingModal .close-btn:hover{color:#ff5722;}
+  #bookingModal h2{margin-bottom:15px;font-size:24px;color:#ff5722;}
+
+  /* Booking modal image also full (no cut) */
+  #bookingModal img{
+    width:100%;
+    height:200px;
+    object-fit:contain;
+    object-position:center center;
+    border-radius:8px;
+    margin-bottom:15px;
+  }
+
+  #bookingModal .modal-offer{color:#ff3d00;font-weight:bold;margin-bottom:10px;}
+  #bookingModal .modal-features{text-align:left;font-size:14px;line-height:1.6;margin-bottom:15px;}
+  #bookingModal input{width:100%;padding:12px;margin:8px 0;border-radius:6px;border:1px solid #ccc;font-size:14px;box-sizing:border-box;}
+  #bookingModal .price-display{font-weight:bold;color:#e53935;margin:12px 0;}
+  #bookingModal .submit-btn{width:100%;padding:12px;background:linear-gradient(135deg,#ff5722,#ff8a50);color:#fff;border:none;border-radius:8px;font-weight:bold;font-size:16px;cursor:pointer;transition:0.3s;}
+  #bookingModal .submit-btn:hover{background:linear-gradient(135deg,#e64a19,#ff6e40);}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+
+
+  /* Cart Modal */
+  #cartModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);justify-content:center;align-items:center;z-index:1002;padding:15px;}
+  #cartModal .modal-content{background:#fff;border-radius:12px;width:90%;max-width:650px;max-height:90vh;overflow-y:auto;padding:25px;position:relative;box-shadow:0 15px 35px rgba(0,0,0,0.3);animation:fadeIn 0.3s;}
+  .cart-item{padding:20px;border-bottom:1px solid #eee;display:flex;align-items:center;gap:15px;}
+  .cart-item:last-child{border-bottom:none;}
+  .cart-item img{width:70px;height:70px;object-fit:cover;border-radius:8px;}
+  .cart-item-details{flex:1;}
+  .cart-item h4{margin:0 0 5px 0;font-size:18px;}
+  .cart-item p{margin:0 0 10px;font-size:14px;color:#666;}
+  .quantity-controls{display:flex;align-items:center;gap:10px;background:#f8f9fa;padding:8px;border-radius:25px;}
+  .quantity-btn{width:35px;height:35px;border:none;border-radius:50%;font-size:18px;font-weight:bold;cursor:pointer;transition:0.3s;display:flex;align-items:center;justify-content:center;}
+  .quantity-btn:hover{background:#e0e0e0;}
+  .quantity-btn:disabled{background:#ccc;cursor:not-allowed;}
+  .quantity-input{width:50px;height:35px;border:1px solid #ddd;border-radius:8px;text-align:center;font-weight:bold;background:#fff;}
+  .cart-item-price{font-weight:bold;color:#e53935;font-size:18px;}
+  .remove-item{cursor:pointer;color:#ff5722;font-weight:bold;background:none;border:none;font-size:20px;padding:5px;}
+  .cart-total{text-align:center;padding:25px;font-size:28px;font-weight:bold;color:#e53935;border-top:3px solid #eee;margin-top:20px;}
+  .cart-actions{display:flex;gap:15px;justify-content:center;margin-top:20px;}
+  .cart-actions button{padding:15px 30px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;transition:0.3s;flex:1;font-size:16px;}
+  .continue-shopping{background:linear-gradient(135deg,#ff5722,#ff8a50);color:white;}
+  .continue-shopping:hover{background:linear-gradient(135deg,#e64a19,#ff6e40);}
+  .checkout-btn{background:linear-gradient(135deg,#4caf50,#66bb6a);color:white;}
+  .checkout-btn:hover{background:linear-gradient(135deg,#45a049,#57a55a);}
+
+
+  /* Payment Modal */
+  #paymentModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);justify-content:center;align-items:center;z-index:1003;padding:15px;}
+  #paymentModal .modal-content{background:#fff;border-radius:12px;width:90%;max-width:500px;max-height:90vh;overflow-y:auto;padding:30px;position:relative;box-shadow:0 15px 35px rgba(0,0,0,0.3);animation:fadeIn 0.3s;text-align:center;}
+  #paymentModal h2{color:#4caf50;font-size:24px;margin-bottom:20px;}
+  #paymentModal .payment-options{display:flex;flex-direction:column;gap:15px;margin-bottom:25px;}
+  #paymentModal .payment-option{padding:15px;border:2px solid #eee;border-radius:10px;cursor:pointer;transition:0.3s;display:flex;align-items:center;gap:15px;}
+  #paymentModal .payment-option:hover{border-color:#4caf50;background:#f0f8f0;}
+  #paymentModal .payment-option.selected{border-color:#4caf50;background:#e8f5e8;}
+  #paymentModal .payment-icon{font-size:30px;}
+  .payment-details{margin-top:20px;}
+  .payment-details input{width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:6px;font-size:14px;}
+  .payment-details label{display:block;margin:10px 0 5px 0;font-weight:600;color:#333;}
+  #payNowBtn{width:100%;padding:15px;background:linear-gradient(135deg,#4caf50,#66bb6a);color:white;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;transition:0.3s;margin-top:20px;}
+  #payNowBtn:hover{background:linear-gradient(135deg,#45a049,#57a55a);transform:scale(1.02);}
+  #payNowBtn:disabled{background:#ccc;cursor:not-allowed;transform:none;}
+
+
+  /* Receipt Modal */
+  #receiptModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);justify-content:center;align-items:center;z-index:1004;padding:15px;}
+  #receiptModal .modal-content{background:linear-gradient(135deg,#fff,#f8f9fa);border-radius:12px;width:90%;max-width:500px;max-height:90vh;overflow-y:auto;padding:30px;position:relative;box-shadow:0 20px 40px rgba(0,0,0,0.4);animation:fadeIn 0.4s;text-align:center;}
+  #receiptModal .receipt-header{background:linear-gradient(135deg,#ff5722,#ff8a50);color:white;padding:20px;border-radius:10px;margin:-30px -30px 20px -30px;}
+  #receiptModal .close-receipt{position:absolute;top:15px;right:20px;font-size:28px;font-weight:bold;color:#999;cursor:pointer;transition:0.3s;}
+  #receiptModal .close-receipt:hover{color:#ff5722;}
+  .receipt-details{padding:20px;background:#f8f9fa;border-radius:10px;margin:15px 0;}
+  .receipt-row{display:flex;justify-content:space-between;padding:12px 0;font-size:16px;}
+  .receipt-row.total{font-size:20px;font-weight:bold;color:#e53935;border-top:2px solid #ddd;padding-top:15px;}
+  .receipt-id{font-size:12px;color:#666;margin-top:15px;}
+  .download-btn{width:100%;padding:15px;background:linear-gradient(135deg,#28a745,#20c997);color:white;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;transition:0.3s;margin-top:20px;}
+  .download-btn:hover{background:linear-gradient(135deg,#218838,#1ea085);transform:scale(1.02);}
+
+
+  /* Compare Button & Modal */
+  #compareBtn{position:fixed;bottom:20px;right:20px;background:#ff5722;color:white;border:none;padding:14px 22px;border-radius:30px;font-weight:600;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,0.3);display:none;z-index:1000;}
+  #compareBtn:hover{background:#e64a19;}
+  #compareModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);justify-content:center;align-items:center;z-index:2000;}
+  #compareModal .modal-content{background:#fff;padding:25px;border-radius:12px;width:90%;max-width:900px;max-height:90vh;overflow:auto;}
+
+
+  /* Responsive */
+  @media(max-width:768px){.packages{padding:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}}
+  @media(max-width:480px){#bookingModal .modal-content{padding:20px;} #bookingModal img{height:180px;} #bookingModal h2{font-size:20px;}}
+
+
+  /* Reviews Carousel - FIXED */
+  .reviews { padding:40px;background:#f9f9f9;text-align:center; }
+  .reviews h2 { font-size:32px;margin-bottom:30px; }
+  .review-carousel { 
+    position:relative; 
+    max-width:700px; 
+    margin:0 auto; 
+    overflow:hidden;
+    border-radius:12px;
+  }
+  .review-track { 
+    display:flex; 
+    transition:transform 0.5s ease; 
+    gap:20px;
+    padding: 10px;
+  }
+  .review-card { 
+    flex:0 0 calc(100% - 40px);
+    background:#fff;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .review-card strong { font-size:18px; }
+  .stars { color:#ffb400;margin-left:10px; }
+  .review-card p { 
+    font-size:16px; 
+    color:#555; 
+    font-style:italic; 
+    margin:10px 0;
+    line-height: 1.5;
+    flex-grow: 1;
+  }
+  .review-card .author {
+    font-weight:600;
+    color:#ff5722;
+    text-align:center;
+    margin-top:12px;
+    font-size:15px;
+  }
+  .carousel-controls { margin-top:15px;display:flex;justify-content:center;gap:10px; }
+  .carousel-controls button { 
+    background:#ff5722;color:white;border:none;border-radius:50%;width:35px;height:35px;cursor:pointer;font-size:16px;transition:0.3s; 
+  }
+
+.carousel-controls button:hover { background:#e64a19; }
+
+/* Responsive - Prevents mobile cropping */
+@media (max-width: 768px) {
+  .review-carousel { max-width: 95%; padding: 10px; }
+  .review-card { flex: 0 0 calc(100% - 20px); padding: 20px; font-size: 14px; }
+  .review-track { padding: 10px; gap: 10px; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Our Travel Packages</h1>
+  <a href="index.html" class="back-btn">⬅ Back to Home</a>
+</header>
+
+<section class="intro-text">
+  <p>Whether you're dreaming of serene beaches, thrilling mountain adventures, or rich cultural explorations, <strong>WanderTours & Travels</strong> has curated travel packages to suit every type of traveler.</p>
+  <p class="highlight">Explore our handpicked travel deals below and let your dream vacation begin!</p>
+</section>
+
+<div class="filters">
+  <select id="filterLocation">
+    <option value="all">All Locations</option>
+    <option value="summer">Summer Bliss</option>
+    <option value="festive">Festive Magic</option>
+    <option value="family">Family Joy</option>
+    <option value="adventure">Adventure Rush</option>
+    <option value="pilgrimage">Divine Trails</option>
+    <option value="couple">Love Escape</option>
+    <option value="luxury">Elite Luxe</option>
+    <option value="wildlife">Safari Quest</option>
+  </select>
+  <select id="filterPrice">
+    <option value="all">All Prices</option>
+    <option value="10000-20000">₹10,000 - ₹20,000</option>
+    <option value="20001-35000">₹20,001 - ₹35,000</option>
+    <option value="35001-70000">₹35,001+</option>
+  </select>
+  <input type="text" id="searchInput" placeholder="Search Packages...">
+</div>
+
+<!-- Cart Button -->
+<button id="cartBtn" onclick="openCartModal()">
+  🛒
+  <span class="cart-count" id="cartCount">0</span>
+</button>
+
+<section class="packages" id="packagesContainer">
+
+  <!-- Summer Tour Package 1 -->
+<div class="package-card" data-location="summer" data-price="12000" data-offer="20% OFF" data-features="Beachside resort stay, Nightlife & beach clubs, Old Goa sightseeing, Sunset cruise with dinner" data-img="https://blog.hireavilla.in/wp-content/uploads/2024/05/beautiful-landscape-cityscape-hua-hin-city-around-sea-ocean-bay-scaled.jpg">
+  <div class="offer-badge">20% OFF</div>
+  <img src="https://blog.hireavilla.in/wp-content/uploads/2024/05/beautiful-landscape-cityscape-hua-hin-city-around-sea-ocean-bay-scaled.jpg">
+  <h3>☀️ Summer Bliss</h3>
+  <p>Perfect summer getaway with beaches, sun & fun activities.</p>
+  <ul>
+    <li>🏖️ Beachside resort stay</li>
+    <li>🕺 Nightlife & beach clubs</li>
+    <li>🏰 Beach sightseeing</li>
+    <li>⛵ Sunset cruise with dinner</li>
+  </ul>
+  <p class="price">₹10,000 – ₹15,000</p>
+  <label><input type="checkbox" class="compare-check"> Compare</label>
+  <button class="add-to-cart-btn" onclick="addPackageToCartQuick('Summer Bliss', this.parentElement, 12000)">🛒 Add to Cart</button>
+  <button class="book-now-btn" onclick="openBookingModal('Summer Bliss', this.parentElement)">Book Now</button>
+</div>
+
+<!-- Festive Tour Package 2 -->
+<div class="package-card" data-location="festive" data-price="24000" data-offer="Best Seller" data-features="Mountain-view hotel stay, Festival celebrations, Bonfire with music, Cultural sightseeing" data-img="https://www.retail4growth.com/public/uploads/editor/2025-12-01/1764582005.jpg">
+  <div class="offer-badge">Best Seller</div>
+  <img src="https://www.retail4growth.com/public/uploads/editor/2025-12-01/1764582005.jpg">
+  <h3>🎉 Festive Magic</h3>
+  <p>Festival celebrations with cultural experiences & traditions.</p>
+  <ul>
+    <li>🏨 Mountain-view hotel stay</li>
+    <li>🎊 Festival celebrations</li>
+    <li>🔥 Bonfire with music</li>
+    <li>🚐 Cultural sightseeing</li>
+  </ul>
+  <p class="price">₹18,000 – ₹30,000</p>
+  <label><input type="checkbox" class="compare-check"> Compare</label>
+  <button class="add-to-cart-btn" onclick="addPackageToCartQuick('Festive Magic', this.parentElement, 24000)">🛒 Add to Cart</button>
+  <button class="book-now-btn" onclick="openBookingModal('Festive Magic', this.parentElement)">Book Now</button>
+</div>
+
+<!-- Family Tour Package 3 -->
+<div class="package-card" data-location="family" data-price="27500" data-offer="Popular" data-features="Family resort stay, Kid-friendly activities, Backwater cruise, Family dining" data-img="https://img.freepik.com/premium-photo/love-happy-family-playing-park-laugh-relax-while-having-fun-together-freedom-kids-caring-parents-embracing-enjoying-quality-time-with-fun-game-outdoors-cheerful-positive_590464-89188.jpg?w=360">
+  <div class="offer-badge">Popular</div>
+  <img src="https://img.freepik.com/premium-photo/love-happy-family-playing-park-laugh-relax-while-having-fun-together-freedom-kids-caring-parents-embracing-enjoying-quality-time-with-fun-game-outdoors-cheerful-positive_590464-89188.jpg?w=360">
+  <h3>👨‍👩‍👧‍👦 Family Joy</h3>
+  <p>Memorable family vacation with kid-friendly activities.</p>
+  <ul>
+    <li>🏨 Family resort stay</li>
+    <li>🎠 Kid-friendly activities</li>
+    <li>🚤 Backwater cruise</li>
+    <li>🍽️ Family dining experience</li>
+  </ul>
+  <p class="price">₹25,000 – ₹30,000</p>
+  <label><input type="checkbox" class="compare-check"> Compare</label>
+  <button class="add-to-cart-btn" onclick="addPackageToCartQuick('Family Joy', this.parentElement, 27500)">🛒 Add to Cart</button>
+  <button class="book-now-btn" onclick="openBookingModal('Family Joy', this.parentElement)">Book Now</button>
+</div>
+
+<!-- Adventure Tour Package 4 -->
+<div class="package-card" data-location="adventure" data-price="28500" data-offer="Adventure" data-features="Adventure camp stay, Desert safari, Trekking trails, Wildlife spotting" data-img="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/02/40/a1/ae/adrenaline-rush-zip-line.jpg?w=1200&h=-1&s=1">
+  <div class="offer-badge">Adventure</div>
+  <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/02/40/a1/ae/adrenaline-rush-zip-line.jpg?w=1200&h=-1&s=1">
+  <h3>🧗‍♂️ Adventure Rush</h3>
+  <p>Thrilling adventures with trekking & wildlife experiences.</p>
+  <ul>
+    <li>🏕️ Adventure camp stay</li>
+    <li>🐪 Desert safari</li>
+    <li>🥾 Trekking trails</li>
+    <li>🐘 Wildlife spotting</li>
+  </ul>
+  <p class="price">₹28,000 – ₹32,000</p>
+  <label><input type="checkbox" class="compare-check"> Compare</label>
+  <button class="add-to-cart-btn" onclick="addPackageToCartQuick('Adventure Rush', this.parentElement, 28500)">🛒 Add to Cart</button>
+  <button class="book-now-btn" onclick="openBookingModal('Adventure Rush', this.parentElement)">Book Now</button>
+</div>
+
+<!-- Pilgrimage Tour Package 5 -->
+<div class="package-card" data-location="pilgrimage" data-price="40000" data-offer="Spiritual" data-features="Temple stays, Sacred site visits, Spiritual discourses, Vegetarian meals" data-img="https://divineindiatrails.com/assets/hero-vrindavan-DF62vnQB.jpg">
+  <div class="offer-badge">Spiritual</div>
+  <img src="https://divineindiatrails.com/assets/hero-vrindavan-DF62vnQB.jpg">
+  <h3>🛕 Divine Trails</h3>
+  <p>Divine journey to sacred temples & spiritual destinations.</p>
+  <ul>
+    <li>🏨 Temple stays</li>
+    <li>🛕 Sacred site visits</li>
+    <li>🙏 Spiritual discourses</li>
+    <li>🥗 Vegetarian meals</li>
+  </ul>
+  <p class="price">₹40,000 – ₹45,000</p>
+  <label><input type="checkbox" class="compare-check"> Compare</label>
+  <button class="add-to-cart-btn" onclick="addPackageToCartQuick('Divine Trails', this.parentElement, 40000)">🛒 Add to Cart</button>
+  <button class="book-now-btn" onclick="openBookingModal('Divine Trails', this.parentElement)">Book Now</button>
+</div>
+
+<!-- Couple Tour Package 6 -->
+<div class="package-card" data-location="couple" data-price="52500" data-offer="Romantic" data-features="Private villa stay, Candlelight dinners, Desert romance, Couples spa" data-img="https://nmescaperoom.com/dark/wp-content/uploads/2021/02/nmer-lang-love-1024x573.jpg">
+  <div class="offer-badge">Romantic</div>
+  <img src="https://nmescaperoom.com/dark/wp-content/uploads/2021/02/nmer-lang-love-1024x573.jpg" alt="Couple Tour">
+  <h3>💕 Love Escape</h3>
+  <p>Romantic getaway for couples with private experiences.</p>
+  <ul>
+    <li>🏨 Private villa stay</li>
+    <li>🕯️ Candlelight dinners</li>
+    <li>🌅 Desert romance</li>
+    <li>💆 Couples spa</li>
+  </ul>
+  <p class="price">₹52,500 – ₹56,000</p>
+  <label><input type="checkbox" class="compare-check"> Compare</label>
+  <button class="add-to-cart-btn" onclick="addPackageToCartQuick('Love Escape', this.parentElement, 52500)">🛒 Add to Cart</button>
+  <button class="book-now-btn" onclick="openBookingModal('Love Escape', this.parentElement)">Book Now</button>
+</div>
+
+<!-- Luxury Exotic Tour Package 7 -->
+<div class="package-card" data-location="luxury" data-price="36500" data-offer="Luxury" data-features="5-star luxury resorts, Private tours, Fine dining, Helicopter rides" data-img="https://images.trvl-media.com/lodging/106000000/105850000/105846800/105846712/24446102.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill">
+  <div class="offer-badge">Luxury</div>
+  <img src="https://images.trvl-media.com/lodging/106000000/105850000/105846800/105846712/24446102.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill">
+  <h3>✨ Elite Luxe</h3>
+  <p>Ultimate luxury experience with 5-star amenities worldwide.</p>
+  <ul>
+    <li>🏨 5-star luxury resorts</li>
+    <li>🚁 Private helicopter tours</li>
+    <li>🍽️ Fine dining experiences</li>
+    <li>🛍️ Personal shopping guides</li>
+  </ul>
+  <p class="price">₹36,500 – ₹38,000</p>
+  <label><input type="checkbox" class="compare-check"> Compare</label>
+  <button class="add-to-cart-btn" onclick="addPackageToCartQuick('Elite Luxe', this.parentElement, 36500)">🛒 Add to Cart</button>
+  <button class="book-now-btn" onclick="openBookingModal('Elite Luxe', this.parentElement)">Book Now</button>
+</div>
+
+<!-- Wildlife Tour Package 8 -->
+<div class="package-card" data-location="wildlife" data-price="32500" data-offer="Exclusive" data-features="Jungle safari, Wildlife resort, Nature walks, Bird watching" data-img="https://www.karnataka.com/wp-content/uploads/2023/03/tree-g6b9655f9e_640.jpg">
+  <div class="offer-badge">Exclusive</div>
+  <img src="https://www.karnataka.com/wp-content/uploads/2023/03/tree-g6b9655f9e_640.jpg">
+  <h3>🦒 Safari Quest</h3>
+  <p>Close encounters with wildlife in national parks & sanctuaries.</p>
+  <ul>
+    <li>🏕️ Jungle safari stays</li>
+    <li>🐘 Wildlife safaris</li>
+    <li>🌿 Nature walks</li>
+    <li>🐦 Bird watching tours</li>
+  </ul>
+  <p class="price">₹32,500 – ₹35,000</p>
+  <label><input type="checkbox" class="compare-check"> Compare</label>
+  <button class="add-to-cart-btn" onclick="addPackageToCartQuick('Safari Quest', this.parentElement, 32500)">🛒 Add to Cart</button>
+  <button class="book-now-btn" onclick="openBookingModal('Safari Quest', this.parentElement)">Book Now</button>
+</div>
+</section>
+
+<!-- Booking Modal (Original booking form) -->
+<div id="bookingModal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeBookingModal()">×</span>
+    <h2 id="modalTitle">Book Package</h2>
+    <img id="modalImg" src="" alt="Package Image">
+    <p id="modalOffer" class="modal-offer"></p>
+    <div class="modal-features" id="modalFeatures"></div>
+    <form id="bookingForm">
+      <input type="text" id="name" placeholder="👤 Full Name" required>
+      <input type="email" id="email" placeholder="📧 Email Address" required>
+      <input type="tel" id="phone" placeholder="📱 Phone Number" required>
+      <input type="number" id="people" placeholder="👥 Number of People" required min="1">
+      <p id="priceDisplay" class="price-display">Per Person: ₹0 | Total: ₹0</p>
+      <button type="submit" class="submit-btn">✅ Confirm Booking & Add to Cart</button>
+    </form>
+  </div>
+</div>
+
+<!-- Cart Modal -->
+<div id="cartModal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeCartModal()">×</span>
+    <h2>🛒 Shopping Cart</h2>
+    <div id="cartItems"></div>
+    <div id="cartTotal" class="cart-total" style="display:none;">Total: ₹0</div>
+    <div class="cart-actions">
+  <button class="checkout-btn" id="checkoutBtn" onclick="closeCartModal()">Continue Shopping</button>
+  <button class="clear-cart-btn" onclick="clearEntireCart()" style="background:linear-gradient(135deg,#f44336,#ef5350);color:white;">🗑️ Clear All Cart</button>
+</div>
+</div>
+</div>
+
+<!-- Compare Modal & Button -->
+<div id="compareModal">
+  <div class="modal-content">
+    <h2 style="text-align:center;margin-bottom:20px;">📊 Package Comparison</h2>
+    <table border="1" width="100%" cellpadding="10" style="border-collapse:collapse;text-align:center;">
+      <thead style="background:#ff5722;color:white;">
+        <tr>
+          <th>Feature</th>
+          <th id="col1"></th>
+          <th id="col2"></th>
+          <th id="col3"></th>
+        </tr>
+      </thead>
+      <tbody id="compareTableBody"></tbody>
+    </table>
+    <button onclick="closeCompareModal()" style="margin-top:15px;padding:10px 20px;border:none;background:#ccc;border-radius:8px;cursor:pointer;">Close</button>
+  </div>
+</div>
+<button id="compareBtn" onclick="openCompareModal()">Compare Selected</button>
+
+<!-- Reviews Carousel -->
+<section class="reviews">
+  <h2>Traveler Reviews</h2>
+  <div class="review-carousel">
+    <div class="review-track">
+      <div class="review-card">
+        <strong>Summer Bliss</strong><span class="stars">★★★★</span>
+        <p>"The Summer Bliss package was amazing! Sunset cruise was unforgettable."</p>
+        <p class="author">– Priya S.</p>
+      </div>
+      <div class="review-card">
+        <strong>Festive Magic</strong><span class="stars">★★★★★</span>
+        <p>"Snow activities and cozy bonfire nights were perfect."</p>
+        <p class="author">– Rohan K.</p>
+      </div>
+      <div class="review-card">
+        <strong>Elite Luxe</strong><span class="stars">★★★★★</span>
+        <p>"Houseboat stay and Ayurvedic massage were refreshing."</p>
+        <p class="author">– Ananya M.</p>
+      </div>
+      <div class="review-card">
+        <strong>Divine Trails</strong><span class="stars">★★★★☆</span>
+        <p>"Shikara ride and peaceful views were rejuvenating."</p>
+        <p class="author">– Neha P.</p>
+      </div>
+    </div>
+    <div class="carousel-controls">
+      <button onclick="prevReview()">‹</button>
+      <button onclick="nextReview()">›</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Cart system
+  let cart = JSON.parse(localStorage.getItem('wanderToursCart')) || [];
+  let selectedPayment = '';
+
+  // Update cart count
+  function updateCartCount() {
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const cartBtn = document.getElementById('cartBtn');
+    const cartCount = document.getElementById('cartCount');
+    cartCount.textContent = count;
+    cartBtn.style.display = count > 0 ? 'block' : 'none';
+  }
+
+  // Quick add to cart (1 person, no customer details)
+  function addPackageToCartQuick(packageName, card, pricePerPerson) {
+    const existingItem = cart.find(item => item.name === packageName);
+    if (existingItem) {
+      existingItem.quantity += 1;
+    } else {
+      cart.push({
+        id: Date.now(),
+        name: packageName,
+        pricePerPerson: pricePerPerson,
+        quantity: 1,
+        customerName: 'Quick Add',
+        customerEmail: 'N/A',
+        customerPhone: 'N/A',
+        packageData: {
+          img: card.getAttribute('data-img'),
+          offer: card.getAttribute('data-offer'),
+          features: card.getAttribute('data-features'),
+          location: card.getAttribute('data-location')
+        },
+        status: 'pending'
+      });
+    }
+    localStorage.setItem('wanderToursCart', JSON.stringify(cart));
+    updateCartCount();
+    alert('✅ Package added to cart!');
+  }
+
+  // Add to cart with customer details
+  function addToCart(packageName, pricePerPerson, people, customerDetails, packageData) {
+    const existingItem = cart.find(item => item.name === packageName);
+    if (existingItem) {
+      existingItem.quantity += parseInt(people);
+    } else {
+      cart.push({
+        id: Date.now(),
+        name: packageName,
+        pricePerPerson: pricePerPerson,
+        quantity: parseInt(people),
+        customerName: customerDetails.name,
+        customerEmail: customerDetails.email,
+        customerPhone: customerDetails.phone,
+        packageData: packageData,
+        status: 'pending'
+      });
+    }
+    localStorage.setItem('wanderToursCart', JSON.stringify(cart));
+    updateCartCount();
+  }
+
+  // Clear entire cart
+  function clearEntireCart() {
+    if (confirm('🗑️ Are you sure you want to CLEAR ALL items from cart? This cannot be undone.')) {
+      cart = [];
+      localStorage.setItem('wanderToursCart', JSON.stringify(cart));
+      updateCartCount();
+      renderCart();
+      alert('✅ Cart cleared completely!');
+    }
+  }
+
+  // Clear only unpaid items
+  function clearUnpaidItems() {
+    if (confirm('🗑️ Clear only UNPAID items? PAID items will remain.')) {
+      cart = cart.filter(item => item.status === 'paid');
+      localStorage.setItem('wanderToursCart', JSON.stringify(cart));
+      updateCartCount();
+      renderCart();
+      alert('✅ Unpaid items cleared! PAID items remain.');
+    }
+  }
+
+  // Sticky header
+  window.addEventListener('scroll',()=>document.querySelector('.page-header').classList.toggle('scrolled', window.scrollY>50));
+
+  // Packages filtering
+  const packages = document.querySelectorAll('.package-card');
+  document.getElementById('filterLocation').addEventListener('change',filterPackages);
+  document.getElementById('filterPrice').addEventListener('change',filterPackages);
+  document.getElementById('searchInput').addEventListener('input',filterPackages);
+
+  function filterPackages(){
+    const location = document.getElementById('filterLocation').value;
+    const price = document.getElementById('filterPrice').value;
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    packages.forEach(card=>{
+      const cardLocation = card.getAttribute('data-location');
+      const cardPrice = parseInt(card.getAttribute('data-price'));
+      const cardName = card.querySelector('h3').innerText.toLowerCase();
+      let show=true;
+      if(location!=='all' && cardLocation!==location) show=false;
+      if(price!=='all'){
+        const [min,max]=price.split('-').map(Number);
+        if(cardPrice<min || (max && cardPrice>max)) show=false;
+      }
+      if(search && !cardName.includes(search)) show=false;
+      card.style.display=show?'block':'none';
+    });
+  }
+
+  // ✅ FIXED: Dynamic "Best For" based on your actual packages
+  function getBestFor(location) {
+    const bestFor = {
+      'summer': 'Beach Lovers',
+      'festive': 'Festival Goers', 
+      'family': 'Families',
+      'adventure': 'Adventure Seekers',
+      'pilgrimage': 'Spiritual Travelers',
+      'couple': 'Romantic Couples',
+      'luxury': 'Luxury Travelers',
+      'wildlife': 'Wildlife Lovers'
+    };
+    return bestFor[location] || 'All Travelers';
+  }
+
+  // Package prices - Updated for your actual packages
+  const packagePrices = {
+    "Summer Bliss": 12000,
+    "Festive Magic": 24000,
+    "Family Joy": 27500,
+    "Adventure Rush": 28500,
+    "Divine Trails": 40000,
+    "Love Escape": 52500,
+    "Elite Luxe": 36500,
+    "Safari Quest": 32500
+  };
+
+  // Booking Modal
+  let selectedPackage="";
+  const peopleInput=document.getElementById('people');
+  const priceDisplay=document.getElementById('priceDisplay');
+
+  function openBookingModal(pkgName, card){
+    selectedPackage=pkgName;
+    document.getElementById('modalTitle').innerText=pkgName;
+    document.getElementById('modalImg').src=card.getAttribute('data-img');
+    document.getElementById('modalOffer').innerText=card.getAttribute('data-offer');
+    document.getElementById('modalFeatures').innerHTML=card.getAttribute('data-features').replace(/, /g,'<br>');
+    peopleInput.value=1;
+    updatePrice();
+    document.getElementById('bookingModal').style.display='flex';
+  }
+
+  function closeBookingModal(){document.getElementById('bookingModal').style.display='none';}
+
+  peopleInput.addEventListener('input',updatePrice);
+
+  function updatePrice(){
+    const ppl = Number(peopleInput.value||1);
+    const perPerson=packagePrices[selectedPackage]||0;
+    priceDisplay.innerText=`Per Person: ₹${perPerson.toLocaleString()} | Total: ₹${(perPerson*ppl).toLocaleString()}`;
+  }
+
+  // Handle booking form submission
+  document.getElementById('bookingForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const phone = document.getElementById('phone').value;
+    const people = document.getElementById('people').value;
+    const perPerson = packagePrices[selectedPackage] || 0;
+    
+    const card = Array.from(packages).find(c => c.querySelector('h3').innerText.includes(selectedPackage));
+    
+    addToCart(selectedPackage, perPerson, people, {name, email, phone}, {
+      img: card.getAttribute('data-img'),
+      offer: card.getAttribute('data-offer'),
+      features: card.getAttribute('data-features'),
+      location: card.getAttribute('data-location')
+    });
+    
+    alert('✅ Booking confirmed and added to cart!');
+    closeBookingModal();
+    this.reset();
+    peopleInput.value = 1;
+    updatePrice();
+  });
+
+  // Cart Modal Functions
+  function openCartModal() {
+    renderCart();
+    document.getElementById('cartModal').style.display = 'flex';
+  }
+
+  function closeCartModal() {
+    document.getElementById('cartModal').style.display = 'none';
+  }
+
+  function renderCart() {
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    
+    if (cart.length === 0) {
+      cartItems.innerHTML = '<p style="text-align:center;color:#666;padding:40px 20px;">Your cart is empty</p>';
+      cartTotal.style.display = 'none';
+      checkoutBtn.style.display = 'none';
+      return;
+    }
+    
+    cartItems.innerHTML = cart.map((item) => `
+      <div class="cart-item" style="position:relative;">
+        <input type="checkbox" class="payment-checkbox" ${item.status === 'paid' ? 'disabled checked' : 'checked'} data-id="${item.id}" style="width:20px;height:20px;margin:5px 10px 0 0;cursor:pointer;transform:scale(1.2);position:absolute;top:20px;left:20px;z-index:10;">
+        <img src="${item.packageData.img}" alt="${item.name}" style="margin-left:35px;">
+        <div class="cart-item-details" style="margin-left:35px;">
+          <h4>${item.name}</h4>
+          <p>${item.customerName} - ${item.packageData.location || 'N/A'} 
+          </p>
+        </div>
+        <div class="quantity-controls">
+          ${item.status !== 'paid' ? `
+            <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">−</button>
+            <input type="number" class="quantity-input" value="${item.quantity}" min="1" onchange="updateQuantity(${item.id}, this.value)">
+            <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+          ` : '<span style="color:#4caf50;font-weight:bold;">PAID</span>'}
+        </div>
+        <div class="cart-item-price">₹${(item.pricePerPerson * item.quantity).toLocaleString()}</div>
+        ${item.status !== 'paid' ? 
+          `<button class="remove-item" onclick="removeFromCart(${item.id})">×</button>` : 
+          ''
+        }
+      </div>
+    `).join('');
+    
+    const total = cart.reduce((sum, item) => sum + (item.pricePerPerson * item.quantity), 0);
+    cartTotal.innerHTML = `Total Cart: ₹${total.toLocaleString()}`;
+    cartTotal.style.display = 'block';
+    checkoutBtn.style.display = 'block';
+    
+    setTimeout(() => {
+      document.querySelectorAll('.payment-checkbox').forEach(cb => {
+        cb.removeEventListener('change', updatePaymentTotal);
+        cb.addEventListener('change', updatePaymentTotal);
+      });
+    }, 100);
+  }
+
+  function updatePaymentTotal() {
+    const checkboxes = document.querySelectorAll('.payment-checkbox:not([disabled])');
+    const selectedItems = Array.from(checkboxes).filter(cb => cb.checked)
+      .map(cb => cart.find(item => item.id == cb.dataset.id))
+      .filter(Boolean);
+    
+    const paymentTotal = selectedItems.reduce((sum, item) => sum + (item.pricePerPerson * item.quantity), 0);
+    const payBtn = document.getElementById('payNowBtn');
+    if (selectedItems.length > 0) {
+      payBtn.textContent = `Pay Now - ₹${paymentTotal.toLocaleString()} (${selectedItems.length} items)`;
+      payBtn.disabled = false;
+    } else {
+      payBtn.textContent = 'Select items to pay';
+      payBtn.disabled = true;
+    }
+  }
+
+  function updateQuantity(id, change) {
+    const item = cart.find(item => item.id === id);
+    if (!item || item.status === 'paid') return;
+    
+    if (typeof change === 'number') {
+      if (change < 0 && item.quantity <= 1) return;
+      item.quantity = Math.max(1, item.quantity + change);
+    } else {
+      item.quantity = Math.max(1, parseInt(change));
+    }
+    
+    localStorage.setItem('wanderToursCart', JSON.stringify(cart));
+    updateCartCount();
+    renderCart();
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter(item => item.id !== id);
+    localStorage.setItem('wanderToursCart', JSON.stringify(cart));
+    updateCartCount();
+    renderCart();
+  }
+
+  // Payment Modal Functions
+  function openPaymentModal() {
+    closeCartModal();
+    updatePaymentTotal();
+    document.getElementById('paymentModal').style.display = 'flex';
+  }
+
+  function closePaymentModal() {
+    document.getElementById('paymentModal').style.display = 'none';
+    selectedPayment = '';
+    document.getElementById('paymentDetails').style.display = 'none';
+    document.getElementById('payNowBtn').disabled = true;
+    document.getElementById('payNowBtn').textContent = 'Pay Now - ₹0';
+  }
+
+  function selectPayment(method) {
+    selectedPayment = method;
+    document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('selected'));
+    event.target.closest('.payment-option').classList.add('selected');
+    
+    document.getElementById('paymentDetails').style.display = 'block';
+    
+    const input = document.getElementById('paymentInput');
+    if (method === 'card') {
+      input.placeholder = 'Enter card number (1234 5678 9012 3456)';
+      document.getElementById('cvvInput').style.display = 'block';
+    } else {
+      input.placeholder = method === 'upi' ? 'yourname@paytm' : 'Select your bank';
+      document.getElementById('cvvInput').style.display = 'none';
+    }
+  }
+
+  function processPayment() {
+    if (!selectedPayment) return;
+    
+    const paymentDetails = document.getElementById('paymentInput').value;
+    if (!paymentDetails) {
+      alert('Please enter payment details');
+      return;
+    }
+    
+    const checkboxes = document.querySelectorAll('.payment-checkbox:not([disabled]):checked');
+    const selectedItems = Array.from(checkboxes).map(cb => 
+      cart.find(item => item.id == cb.dataset.id)
+    ).filter(Boolean);
+    
+    if (selectedItems.length === 0) {
+      alert('Please select items to pay for');
+      return;
+    }
+    
+    document.getElementById('payNowBtn').innerHTML = 'Processing...';
+    document.getElementById('payNowBtn').disabled = true;
+    
+    setTimeout(() => {
+      selectedItems.forEach(item => {
+        item.status = 'paid';
+      });
+      
+      generateReceipt(selectedItems);
+      closePaymentModal();
+      
+      localStorage.setItem('wanderToursCart', JSON.stringify(cart));
+      updateCartCount();
+      renderCart();
+      
+      alert(`✅ Payment successful for ${selectedItems.length} item(s)! Unpaid items remain in cart.`);
+    }, 2000);
+  }
+
+  function generateReceipt(selectedItems) {
+    const total = selectedItems.reduce((sum, item) => sum + (item.pricePerPerson * item.quantity), 0);
+    const receiptId = 'WT' + Date.now();
+    
+    const receiptContent = `
+      <div class="receipt-details">
+        <div class="receipt-row">
+          <span>Receipt ID:</span>
+          <strong>${receiptId}</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Date:</span>
+          <span>${new Date().toLocaleDateString()}</span>
+        </div>
+        ${selectedItems.map(item => `
+          <div class="receipt-row">
+            <span>${item.name} (${item.quantity} people)</span>
+            <strong>₹${(item.pricePerPerson * item.quantity).toLocaleString()}</strong>
+          </div>
+        `).join('')}
+        <div class="receipt-row total">
+          <span>Total Amount (Selected Items)</span>
+          <strong>₹${total.toLocaleString()}</strong>
+        </div>
+      </div>
+      <p class="receipt-id">✅ Payment confirmed for selected items only! Other cart items remain unpaid.</p>
+    `;
+    
+    document.getElementById('receiptContent').innerHTML = receiptContent;
+    document.getElementById('receiptModal').style.display = 'flex';
+  }
+
+  function closeReceiptModal() {
+    document.getElementById('receiptModal').style.display = 'none';
+  }
+
+  function downloadReceipt() {
+    const selectedItems = cart.filter(item => item.status === 'paid');
+    const receiptId = 'WT' + Date.now();
+    const receipt = `
+WanderTours Receipt #${receiptId}
+Date: ${new Date().toLocaleDateString()}
+
+${selectedItems.map(item => `${item.name} (${item.quantity} people) - ₹${(item.pricePerPerson * item.quantity).toLocaleString()}`).join('\n')}
+Total Paid: ₹${selectedItems.reduce((sum, item) => sum + (item.pricePerPerson * item.quantity), 0).toLocaleString()}
+    `;
+    
+    const blob = new Blob([receipt], {type: 'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `WanderTours_Receipt_${receiptId}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // ✅ FIXED Compare functionality - Dynamic "Best For"
+  let compareList = [];
+  document.querySelectorAll('.compare-check').forEach(checkbox => {
+    checkbox.addEventListener('change', function() {
+      const card = this.closest('.package-card');
+      const pkgName = card.querySelector('h3').innerText;
+      const pkgData = {
+        name: pkgName,
+        location: card.getAttribute('data-location'),
+        price: card.getAttribute('data-price'),
+        offer: card.getAttribute('data-offer'),
+        features: card.getAttribute('data-features'),
+        img: card.getAttribute('data-img')
+      };
+      
+      if (this.checked) {
+        if (compareList.length < 3) {
+          compareList.push(pkgData);
+        } else {
+          this.checked = false;
+          alert('Maximum 3 packages for comparison');
+          return;
+        }
+      } else {
+        compareList = compareList.filter(item => item.name !== pkgName);
+      }
+      
+      updateCompareBtn();
+    });
+  });
+
+  function updateCompareBtn() {
+    const btn = document.getElementById('compareBtn');
+    btn.style.display = compareList.length > 1 ? 'block' : 'none';
+    btn.textContent = `Compare ${compareList.length}`;
+  }
+
+  // ✅ FIXED: Compare modal with DYNAMIC "Best For"
+  function openCompareModal() {
+    if (compareList.length < 2) return;
+    
+    // Set column headers
+    document.getElementById('col1').textContent = compareList[0]?.name || '';
+    document.getElementById('col2').textContent = compareList[1]?.name || '';
+    document.getElementById('col3').textContent = compareList[2]?.name || '---';
+    
+    // ✅ DYNAMIC table rows - NO HARDCODING
+    let tableBody = `
+      <tr><td><strong>Price (per person)</strong></td>
+      <td>₹${parseInt(compareList[0]?.price || 0).toLocaleString()}</td>
+      <td>₹${parseInt(compareList[1]?.price || 0).toLocaleString()}</td>
+      <td>${compareList[2] ? '₹' + parseInt(compareList[2].price).toLocaleString() : ''}</td></tr>
+      
+      <tr><td><strong>Location</strong></td>
+      <td>${compareList[0]?.location || '-'}</td>
+      <td>${compareList[1]?.location || '-'}</td>
+      <td>${compareList[2]?.location || ''}</td></tr>
+      
+      <tr><td><strong>Offer</strong></td>
+      <td>${compareList[0]?.offer || '-'}</td>
+      <td>${compareList[1]?.offer || '-'}</td>
+      <td>${compareList[2]?.offer || ''}</td></tr>
+      
+      <tr><td><strong>Duration</strong></td>
+      <td>4-6 Days</td>
+      <td>5-7 Days</td>
+      <td>${compareList[2] ? '6-8 Days' : ''}</td></tr>
+      
+      <tr><td><strong>Best For</strong></td>
+      <td>${getBestFor(compareList[0]?.location || '')}</td>
+      <td>${getBestFor(compareList[1]?.location || '')}</td>
+      <td>${compareList[2] ? getBestFor(compareList[2].location) : ''}</td></tr>
+      
+      <tr><td><strong>Main Features</strong></td>
+      <td>${compareList[0]?.features?.replace(/, /g, '<br>') || '-'}</td>
+      <td>${compareList[1]?.features?.replace(/, /g, '<br>') || '-'}</td>
+      <td>${compareList[2]?.features?.replace(/, /g, '<br>') || ''}</td></tr>
+    `;
+    
+    document.getElementById('compareTableBody').innerHTML = tableBody;
+    document.getElementById('compareModal').style.display = 'flex';
+  }
+
+  function closeCompareModal() {
+    document.getElementById('compareModal').style.display = 'none';
+  }
+
+  // Reviews Carousel
+  let currentReview = 0;
+  const reviews = document.querySelectorAll('.review-card');
+  const totalReviews = reviews.length;
+
+  function updateCarousel() {
+    const track = document.querySelector('.review-track');
+    track.style.transform = `translateX(-${currentReview * 100}%)`;
+  }
+
+  function nextReview() {
+    currentReview = (currentReview + 1) % totalReviews;
+    updateCarousel();
+  }
+
+  function prevReview() {
+    currentReview = (currentReview - 1 + totalReviews) % totalReviews;
+    updateCarousel();
+  }
+
+  // Initialize
+  updateCartCount();
+  updateCarousel();
+  setInterval(nextReview, 5000);
+</script>

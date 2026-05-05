@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderTours & Travels</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff6b35;
+            --primary-dark: #e55a2b;
+            --secondary: #2563eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --purple: #8b5cf6;
+            --danger: #ef4444;
+            --gradient-primary: linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #ffd23f 100%);
+            --gradient-secondary: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-sm);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .header-top {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.5rem 0;
+            font-size: 0.875rem;
+            text-align: center;
+        }
+
+        .header-main {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo-wrap {           /* NEW */
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* My bookings button (header) - NEW */
+        .my-bookings-btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--gradient-secondary);
+            color: #fff;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .my-bookings-btn i {
+            font-size: 1rem;
+        }
+        .my-bookings-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-search {
+            flex: 1;
+            max-width: 700px;
+            display: flex;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+
+        .search-tab {
+            padding: 1rem 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .search-inputs {
+            display: flex;
+            flex: 1;
+            gap: 0;
+        }
+
+        .search-group {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border-right: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        .search-group:last-child {
+            border-right: none;
+        }
+
+        .search-group i {
+            position: absolute;
+            left: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 0 0.75rem 2.5rem;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .search-btn {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        /* Hero */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(135deg, rgba(255,107,53,0.9), rgba(247,147,30,0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><rect fill="%23f8fafc" width="1920" height="1080"/><g opacity="0.3"><circle fill="%23ff6b35" cx="200" cy="200" r="80"/><circle fill="%23f7931e" cx="1600" cy="600" r="120"/><circle fill="%23ffd23f" cx="800" cy="300" r="60"/></g></svg>');
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            color: white;
+            text-align: center;
+            width: 100%;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        /* Advanced Hotel Cards */
+        .hotels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2rem;
+        }
+
+        .hotel-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid #f1f5f9;
+            position: relative;
+        }
+
+        .hotel-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hotel-image {
+            height: 240px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hotel-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .hotel-card:hover .hotel-image img {
+            transform: scale(1.05);
+        }
+
+        .hotel-tags {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: rgba(255,255,255,0.95);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .tag.premium { color: var(--purple); }
+        .tag.luxury { color: var(--primary); }
+        .tag.new { color: var(--success); }
+
+        .hotel-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .hotel-body {
+            padding: 1.75rem;
+        }
+
+        .hotel-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+            line-height: 1.3;
+        }
+
+        .hotel-location {
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .hotel-price-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .hotel-price {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .hotel-discount {
+            background: var(--success);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .hotel-amenities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .amenity {
+            background: #f1f5f9;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            color: #475569;
+        }
+
+        .hotel-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.75rem;
+            border-radius: 12px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+
+        /* Advanced Transport */
+        .transport-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+            scrollbar-width: none;
+        }
+
+        .transport-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .transport-tab {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+            position: relative;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .transport-tab.active {
+            color: var(--primary);
+            background: var(--glass-bg);
+        }
+
+        .transport-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .transport-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid #f1f5f9;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .transport-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .transport-icon {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 2.5rem;
+            opacity: 0.1;
+        }
+
+        .transport-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .transport-type {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .transport-time {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .route {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+
+        .route-stops {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .transport-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #475569;
+            padding: 0.75rem;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+
+        .price-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #f1f5f9;
+        }
+
+        .transport-price {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            padding: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.75rem;
+            cursor: pointer;
+            color: #94a3b8;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: #f1f5f9;
+            color: var(--primary);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .room-options {
+            margin-bottom: 2rem;
+        }
+
+        .room-card {
+            padding: 1.5rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .room-card:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+        }
+
+        .room-card.selected {
+            border-color: var(--secondary);
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        }
+
+        .room-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .room-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .room-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .room-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .room-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: #475569;
+        }
+
+        .price-summary {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* My Bookings Modal styles - NEW */
+        .bookings-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .bookings-tab {
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            border: 1px solid #e5e7eb;
+            background: #f9fafb;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #4b5563;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .bookings-tab.active {
+            background: var(--gradient-primary);
+            color: #fff;
+            border-color: transparent;
+        }
+        .bookings-subtabs {
+            display: flex;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .bookings-subtab {
+            padding: 0.3rem 0.8rem;
+            border-radius: 999px;
+            border: 1px solid #e5e7eb;
+            background: #f9fafb;
+            cursor: pointer;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #6b7280;
+        }
+        .bookings-subtab.active {
+            background: #1e40af;
+            color: #fff;
+            border-color: transparent;
+        }
+        .bookings-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            gap: 0.5rem;
+        }
+        .bookings-clear-btn {
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+        .bookings-count {
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+        .booking-card {
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: #ffffff;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 0.75rem;
+        }
+        .booking-meta {
+            font-size: 0.82rem;
+            color: #6b7280;
+        }
+        .booking-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #111827;
+        }
+        .booking-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            border-radius: 999px;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.7rem;
+            background: #eff6ff;
+            color: #1d4ed8;
+            margin-right: 0.3rem;
+        }
+        .booking-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+        .booking-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+        .booking-btn-sm {
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.35rem 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            justify-content: center;
+        }
+        .booking-btn-edit {
+            background: #ecfdf5;
+            color: #047857;
+        }
+        .booking-btn-delete {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        /* Button */
+        .demo-button {
+          background: #1e3a8a;
+          color: white;
+          border: none;
+          padding: 1rem 2.5rem;
+          border-radius: 12px;
+          font-size: 1rem;
+          font-weight: 600;
+          cursor: pointer;
+          transition: 0.3s ease;
+        }
+
+        .demo-button:hover {
+          background: #1d4ed8;
+        }
+
+        /* Centering wrapper */
+        .action-section {
+          width: 100%;
+          display: flex;
+          justify-content: center;
+          margin: 3rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-main {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .header-search {
+                max-width: 100%;
+                order: -1;
+            }
+            
+            .hotels-grid, .transport-results {
+                grid-template-columns: 1fr;
+            }
+
+            .transport-tabs {
+                justify-content: flex-start;
+            }
+
+            .transport-card {
+                padding: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .section {
+                padding: 3rem 0;
+            }
+
+            .modal-content {
+                margin: 1rem;
+                max-height: 95vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <span>🛫 25% OFF First Booking | Free Cancellation | 24×7 Support | COVID Safe</span>
+            </div>
+        </div>
+        <div class="header-main">
+            <div class="logo-wrap">
+                <div class="logo">WanderTours</div>
+                <!-- NEW My Bookings button -->
+                <button class="my-bookings-btn" onclick="openBookingsModal()">
+                    <i class="fas fa-suitcase-rolling"></i>
+                    My Bookings
+                </button>
+            </div>
+            <div class="header-search">
+                <div class="search-tab active">FLIGHTS</div>
+                <div class="search-tab">HOTELS</div>
+                <div class="search-tab">TRAINS</div>
+                <div class="search-tab">BUSES</div>
+                <div class="search-tab">CABS</div>
+                <div class="search-inputs">
+                    <div class="search-group">
+                        <i class="fas fa-plane"></i>
+                        <input type="text" class="search-input" placeholder="From City" id="fromCity">
+                    </div>
+                    <div class="search-group">
+                        <i class="fas fa-plane"></i>
+                        <input type="text" class="search-input" placeholder="To City" id="toCity">
+                    </div>
+                    <div class="search-group">
+                        <i class="fas fa-calendar"></i>
+                        <input type="date" class="search-input" id="travelDate">
+                    </div>
+                    <div class="search-group">
+                        <i class="fas fa-users"></i>
+                        <input type="number" class="search-input" placeholder="Guests" min="1" value="1">
+                    </div>
+                </div>
+                <button class="search-btn">SEARCH</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Book Hotels, Flights & More</h1>
+            <p style="font-size: 1.25rem; margin-bottom: 2rem;">Trusted by 5M+ travelers | Upto 50% OFF + Free Cancellation + Meals Included</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-primary" onclick="scrollToHotels()">🏨 Hotels</button>
+                <button class="btn btn-primary" onclick="scrollToTransport()">✈️ Flights & More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hotels Section -->
+    <section class="section" id="hotels-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Premium Hotels</h2>
+                <p style="font-size: 1.2rem; color: #64748b;">Luxury to Budget | Free Breakfast + Meals + Airport Transfer | 25K+ Properties</p>
+            </div>
+            <div class="hotels-grid" id="hotelsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Transport Section -->
+    <section class="section" id="transport-section" style="background: #f8fafc;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Live Transport Schedules</h2>
+                <p style="font-size: 1.2rem; color: #64748b;">Real-time availability | Instant booking | EMI Available | 10 Lakh+ Daily Schedules</p>
+            </div>
+            
+            <div class="transport-tabs">
+                <button class="transport-tab active" onclick="showTransport('flights')">✈️ Flights</button>
+                <button class="transport-tab" onclick="showTransport('trains')">🚂 Trains</button>
+                <button class="transport-tab" onclick="showTransport('buses')">🚌 Buses</button>
+                <button class="transport-tab" onclick="showTransport('cabs')">🚗 Cabs</button>
+            </div>
+            
+            <div id="transportResults" class="transport-results"></div>
+        </div>
+    </section>
+
+    <!-- Hotel Booking Modal -->
+    <div id="hotelModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalHotelName">Select Your Perfect Stay</h3>
+                <button class="modal-close" onclick="closeModal('hotelModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="room-options" id="roomOptions"></div>
+                <div class="price-summary">
+                    <h4>💰 Price Breakdown (1 Night)</h4>
+                    <div style="display: flex; justify-content: space-between; margin: 1rem 0; font-size: 1.1rem;">
+                        <span>Room Rate × 1 Night</span>
+                        <span>₹<span id="roomRate">0</span></span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin: 0.5rem 0; font-size: 0.95rem; color: #64748b;">
+                        <span>Taxes & Fees</span>
+                        <span>+ ₹<span id="taxes">0</span></span>
+                    </div>
+                    <hr style="margin: 1rem 0;">
+                    <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.5rem; color: var(--primary);">
+                        <span>Total Amount</span>
+                        <span>₹<span id="finalTotal">0</span></span>
+                    </div>
+                    <div style="font-size: 0.875rem; color: var(--success); margin-top: 0.5rem;">
+                        ✅ Includes Free Breakfast + WiFi + Free Cancellation
+                    </div>
+                </div>
+                <form id="hotelBookingForm">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="hotelNameInput" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone</label>
+                        <input type="tel" class="form-control" id="hotelPhoneInput" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="hotelEmailInput" required>
+                    </div>
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem;">
+                            <input type="checkbox" checked> Free Airport Pickup
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem;">
+                            <input type="checkbox" checked> Add Breakfast
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;">🛎️ Book Now & Pay Securely</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transport Modal -->
+    <div id="transportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="transportModalTitle">Confirm Your Booking</h3>
+                <button class="modal-close" onclick="closeModal('transportModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="transportDetails" style="margin-bottom: 1.5rem;"></div>
+                <form id="transportBookingForm">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="transportNameInput" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone</label>
+                        <input type="tel" class="form-control" id="transportPhoneInput" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Seat/Class Preference</label>
+                        <select class="form-control" id="seatClass" required>
+                            <option value="">Select Class</option>
+                        </select>
+                    </div>
+                    <div class="price-summary">
+                        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.5rem; color: var(--primary);">
+                            <span>Total Amount</span>
+                            <span id="transportPrice">₹0</span>
+                        </div>
+                        <div style="font-size: 0.875rem; color: var(--success); margin-top: 0.5rem;">
+                            ✅ Instant Confirmation | Free Cancellation | Live Tracking
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">✅ Confirm & Pay Now</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Bookings Modal - NEW -->
+    <div id="bookingsModal" class="modal">
+        <div class="modal-content" style="max-width: 720px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-suitcase-rolling" style="margin-right:8px;color:#f97316;"></i>My Bookings</h3>
+                <button class="modal-close" onclick="closeModal('bookingsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="bookings-tabs">
+                    <button class="bookings-tab active" id="tab-hotel" onclick="switchBookingsMainTab('hotel')">
+                        <i class="fas fa-bed"></i> Hotels
+                    </button>
+                    <button class="bookings-tab" id="tab-transport" onclick="switchBookingsMainTab('transport')">
+                        <i class="fas fa-bus"></i> Transport
+                    </button>
+                </div>
+
+                <div id="transportSubTabs" class="bookings-subtabs" style="display:none;">
+                    <button class="bookings-subtab active" id="subtab-flights" onclick="switchTransportSubTab('flights')">Flights</button>
+                    <button class="bookings-subtab" id="subtab-trains" onclick="switchTransportSubTab('trains')">Trains</button>
+                    <button class="bookings-subtab" id="subtab-buses" onclick="switchTransportSubTab('buses')">Buses</button>
+                    <button class="bookings-subtab" id="subtab-cabs" onclick="switchTransportSubTab('cabs')">Cabs</button>
+                </div>
+
+                <div class="bookings-actions">
+                    <div class="bookings-count" id="bookingsCount">No bookings yet.</div>
+                    <button class="bookings-clear-btn" onclick="clearAllBookings()">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                </div>
+
+                <div id="bookingsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Button FIXED - NOW WORKS -->
+      <div class="action-section">
+        <button class="demo-button" onclick="window.location.href='travelplanner.html'">
+          <i class="fas fa-plane-departure"></i> Please Go Through →
+        </button>
+      </div>
+
+    <script>
+        // Advanced Hotel Database with Rooms, Meals, Services
+        const hotels = [
+        {
+                id: 1,
+                name: "ITC Grand Chola ⭐⭐⭐⭐⭐",
+                city: "Chennai, Tamil Nadu",
+                rating: 4.8,
+                image: "https://cache.marriott.com/content/dam/marriott-renditions/MAALC/maalc-cheroot-3911-hor-feat.jpg?output-quality=70&interpolation=progressive-bilinear&downsize=1920px:*",
+                category: "luxury",
+                price: 12500,
+                amenities: ["Free Breakfast", "Infinity Pool", "Spa & Wellness", "24/7 Room Service", "Gym", "Airport Shuttle"],
+                rooms: [
+                    {
+                        type: "Deluxe King Room", 
+                        price: 12500, 
+                        beds: 1,
+                        size: "36m²",
+                        view: "City View",
+                        meals: "Breakfast Included",
+                        services: ["Free WiFi", "Minibar", "Coffee Maker", "Smart TV"]
+                    },
+                    {
+                        type: "Executive Suite", 
+                        price: 18500, 
+                        beds: 1,
+                        size: "55m²",
+                        view: "Garden View", 
+                        meals: "Breakfast + Dinner",
+                        services: ["Free WiFi", "Butler Service", "Nespresso Machine", "42\" LED TV"]
+                    },
+                    {
+                        type: "Presidential Suite", 
+                        price: 38500, 
+                        beds: 2,
+                        size: "120m²",
+                        view: "Panoramic View",
+                        meals: "All Meals Included",
+                        services: ["Private Butler", "Private Pool", "Dedicated Lounge", "In-Room Dining"]
+                    }
+                ]
+            },
+            {
+                id: 2,
+                name: "Taj Lands End ⭐⭐⭐⭐⭐", 
+                city: "Mumbai, Bandra Kurla",
+                rating: 4.7,
+                image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/64/12/ff/house-of-nomad.jpg?w=700&h=-1&s=1",
+                category: "luxury",
+                price: 14500,
+                amenities: ["Sea View Pool", "Spa", "Fitness Center", "Free Airport Transfer", "Multi-Cuisine Restaurant"],
+                rooms: [
+                    {type: "Sea View Deluxe", price: 14500, beds: 1, size: "42m²", view: "Arabian Sea", meals: "Breakfast", services: ["Free WiFi", "Bathtub", "Room Service"]},
+                    {type: "Club Suite", price: 22500, beds: 1, size: "68m²", view: "Sea View", meals: "All Meals", services: ["Club Lounge Access", "Private Check-in", "Executive Desk"]}
+                ]
+            },
+            {
+                id: 3,
+                name: "Lemon Tree Premier ⭐⭐⭐⭐",
+                city: "Mumbai, Juhu Beach",
+                rating: 4.6,
+                image: "https://gos3.ibcdn.com/af4234987a1011ec90790a58a9feac02.jpg",
+                category: "premium",
+                price: 8500,
+                amenities: ["Rooftop Pool", "Multi-Cuisine", "Spa", "Free WiFi", "Airport Pickup"],
+                rooms: [
+                    {type: "Superior King", price: 8500, beds: 1, size: "32m²", view: "Garden", meals: "Breakfast", services: ["Free WiFi", "Coffee/Tea", "Minibar"]},
+                    {type: "Premium Club", price: 11500, beds: 1, size: "45m²", view: "Partial Sea", meals: "Breakfast + Dinner", services: ["Club Lounge", "Happy Hours"]}
+                ]
+            },
+            {
+                id: 4,
+                name: "Novotel Hyderabad ⭐⭐⭐⭐",
+                city: "Hyderabad, Gachibowli",
+                rating: 4.5,
+                image: "https://media.admiddleeast.com/photos/668af52e1a7e6363be7c2c21/master/w_1600%2Cc_limit/Lena%25203.png",
+                category: "premium",
+                price: 7200,
+                amenities: ["Infinity Pool", "Fitness Center", "Buffet Restaurant", "Free Parking", "Business Center"],
+                rooms: [
+                    {type: "Superior Room", price: 7200, beds: 1, size: "28m²", view: "City", meals: "Breakfast", services: ["Free WiFi", "Safe", "Tea Maker"]},
+                    {type: "Family Suite", price: 10500, beds: 2, size: "52m²", view: "Garden", meals: "Breakfast", services: ["2 TVs", "Microwave", "Extra Bed"]}
+                ]
+            },
+            {
+                id: 5,
+                name: "Fab Hotel Airport ⭐⭐⭐",
+                city: "Delhi, Aerocity",
+                rating: 4.3,
+                image: "https://img.freepik.com/free-photo/restaurant-interior_1127-3392.jpg?semt=ais_hybrid&w=740&q=80",
+                category: "mid-range",
+                price: 4200,
+                amenities: ["Free Breakfast", "Free WiFi", "Airport Shuttle", "24/7 Service", "Restaurant"],
+                rooms: [
+                    {type: "Deluxe Double", price: 4200, beds: 1, size: "24m²", view: "Airport", meals: "Breakfast", services: ["Free WiFi", "AC", "TV"]}
+                ]
+            },
+            {
+                id: 6,
+                name: "OYO Premium Residency ⭐⭐⭐",
+                city: "Bangalore, Whitefield",
+                rating: 4.1,
+                image: "https://www.rajhans.co.in/Upload/BlogImages/Enjoy_Restaurant.jpg",
+                category: "mid-range",
+                price: 3200,
+                amenities: ["Free WiFi", "Room Service", "AC Rooms", "CCTV Security", "Power Backup"],
+                rooms: [
+                    {type: "Executive Room", price: 3200, beds: 1, size: "20m²", view: "City", meals: "Breakfast", services: ["Free WiFi", "Hot Water", "TV"]}
+                ]
+            }
+        ];
+
+
+        // Advanced Transport Database
+        const transportData = {
+            flights: [
+                {
+                    id: 1,
+                    type: "Flight ✈️",
+                    flightNo: "6E-2345",
+                    airline: "IndiGo",
+                    from: "Delhi (DEL)",
+                    to: "Mumbai (BOM)",
+                    departure: "14:25",
+                    arrival: "16:40",
+                    duration: "2h 15m",
+                    stops: "Non-stop",
+                    price: 4500,
+                    seats: "180/200",
+                    baggage: "15kg",
+                    classes: ["Economy", "Premium Economy"],
+                    meals: "Snacks included"
+                },
+                {
+                    id: 2,
+                    type: "Flight ✈️",
+                    flightNo: "AI-567",
+                    airline: "Air India",
+                    from: "Mumbai (BOM)",
+                    to: "Goa (GOI)",
+                    departure: "09:30",
+                    arrival: "10:45",
+                    duration: "1h 15m",
+                    stops: "Non-stop",
+                    price: 2800,
+                    seats: "150/180",
+                    baggage: "15kg",
+                    classes: ["Economy", "Business"],
+                    meals: "Breakfast included"
+                },
+                {
+                id: 3,
+    type: "Flight ✈️",
+    flightNo: "AK-911",
+    airline: "Akasa Air",
+    from: "Ahmedabad (AMD)",
+    to: "Pune (PNQ)",
+    departure: "07:45",
+    arrival: "09:05",
+    duration: "1h 20m",
+    stops: "Non-stop",
+    price: 3100,
+    seats: "120/189",
+    baggage: "15kg",
+    classes: ["Economy"],
+    meals: "Buy on board"
+},
+{
+    id: 4,
+    type: "Flight ✈️",
+    flightNo: "SG-404",
+    airline: "SpiceJet",
+    from: "Lucknow (LKO)",
+    to: "Patna (PAT)",
+    departure: "16:55",
+    arrival: "18:10",
+    duration: "1h 15m",
+    stops: "Non-stop",
+    price: 2600,
+    seats: "98/160",
+    baggage: "15kg",
+    classes: ["Economy"],
+    meals: "No meal included"
+},
+{
+    id: 5,
+    type: "Flight ✈️",
+    flightNo: "6E-7721",
+    airline: "IndiGo",
+    from: "Hyderabad (HYD)",
+    to: "Jaipur (JAI)",
+    departure: "11:15",
+    arrival: "13:05",
+    duration: "1h 50m",
+    stops: "Non-stop",
+    price: 4200,
+    seats: "145/180",
+    baggage: "15kg",
+    classes: ["Economy", "Premium Economy"],
+    meals: "Snack included"
+},
+{
+    id: 6,
+    type: "Flight ✈️",
+    flightNo: "UK-708",
+    airline: "Vistara",
+    from: "Kochi (COK)",
+    to: "Bengaluru (BLR)",
+    departure: "05:50",
+    arrival: "07:05",
+    duration: "1h 15m",
+    stops: "Non-stop",
+    price: 3900,
+    seats: "132/158",
+    baggage: "20kg",
+    classes: ["Economy", "Premium Economy", "Business"],
+    meals: "Hot breakfast included"
+}
+   ],
+            trains: [
+                {
+                    id: 3,
+                    type: "Vande Bharat Express 🚂",
+                    trainNo: "20124",
+                    from: "Mumbai CSMT",
+                    to: "Ahmedabad",
+                    departure: "05:15",
+                    arrival: "11:25",
+                    duration: "6h 10m",
+                    stops: "4 stops",
+                    price: 1850,
+                    seats: "45/72",
+                    classes: ["AC Chair Car", "Executive Class"],
+                    meals: "Meals included"
+                },
+                {
+                    id: 4,
+                    type: "Rajdhani Express 🚂",
+                    trainNo: "12951",
+                    from: "Mumbai Central",
+                    to: "Delhi",
+                    departure: "16:25",
+                    arrival: "11:05 +1",
+                    duration: "18h 40m",
+                    stops: "8 stops",
+                    price: 2850,
+                    seats: "120/150",
+                    classes: ["3A", "2A", "1A"],
+                    meals: "All meals included"
+                },
+                {
+        id: 5,
+        type: "Shatabdi Express 🚂",
+        trainNo: "12028",
+        from: "Bengaluru",
+        to: "Chennai",
+        departure: "06:00",
+        arrival: "10:50",
+        duration: "4h 50m",
+        stops: "5 stops",
+        price: 1450,
+        seats: "60/90",
+        classes: ["AC Chair Car", "Executive Chair Car"],
+        meals: "Breakfast included"
+    },
+    {
+        id: 6,
+        type: "Duronto Express 🚂",
+        trainNo: "12259",
+        from: "Sealdah",
+        to: "New Delhi",
+        departure: "20:15",
+        arrival: "10:30 +1",
+        duration: "14h 15m",
+        stops: "3 stops",
+        price: 2550,
+        seats: "95/130",
+        classes: ["3A", "2A", "1A"],
+        meals: "Dinner included"
+    },
+    {
+        id: 7,
+        type: "Garib Rath Express 🚂",
+        trainNo: "12909",
+        from: "Bandra Terminus",
+        to: "Nizamuddin",
+        departure: "16:35",
+        arrival: "08:10 +1",
+        duration: "15h 35m",
+        stops: "7 stops",
+        price: 980,
+        seats: "180/240",
+        classes: ["3A"],
+        meals: "No meals included"
+    },
+    {
+        id: 8,
+        type: "Tejas Express 🚂",
+        trainNo: "22119",
+        from: "Mumbai CSMT",
+        to: "Madgaon (Goa)",
+        departure: "05:50",
+        arrival: "14:15",
+        duration: "8h 25m",
+        stops: "6 stops",
+        price: 2150,
+        seats: "55/78",
+        classes: ["AC Chair Car", "Executive Chair Car"],
+        meals: "Premium meals included"
+    }
+            ],
+            buses: [
+                {
+                    id: 5,
+                    type: "Volvo AC Sleeper 🚌",
+                    busNo: "RSRTC-VS-1234",
+                    operator: "RSRTC",
+                    from: "Pune",
+                    to: "Mumbai",
+                    departure: "22:30",
+                    arrival: "05:15 +1",
+                    duration: "6h 45m",
+                    stops: "2 stops",
+                    price: 850,
+                    seats: "22/36",
+                    classes: ["Sleeper", "Semi-Sleeper"],
+                    amenities: "AC, Blanket, Water Bottle"
+                },
+                {
+                    id: 6,
+                    type: "Mercedes Benz AC 🚌",
+                    busNo: "SRS-5678",
+                    operator: "SRS Travels",
+                    from: "Bangalore",
+                    to: "Chennai",
+                    departure: "21:00",
+                    arrival: "05:30 +1",
+                    duration: "8h 30m",
+                    stops: "3 stops",
+                    price: 1200,
+                    seats: "18/24",
+                    classes: ["Sleeper", "Seater"],
+                    amenities: "Live Tracking, Charging Point"
+                },
+                {
+        id: 7,
+        type: "Volvo AC Multi-Axle 🚌",
+        busNo: "VRL-9021",
+        operator: "VRL Travels",
+        from: "Hyderabad",
+        to: "Vijayawada",
+        departure: "23:15",
+        arrival: "06:00 +1",
+        duration: "6h 45m",
+        stops: "2 stops",
+        price: 950,
+        seats: "20/40",
+        classes: ["Sleeper", "Seater"],
+        amenities: "AC, Charging Point, Water Bottle"
+    },
+    {
+        id: 8,
+        type: "Scania AC Sleeper 🚌",
+        busNo: "KPN-3344",
+        operator: "KPN Travels",
+        from: "Madurai",
+        to: "Coimbatore",
+        departure: "22:45",
+        arrival: "04:30 +1",
+        duration: "5h 45m",
+        stops: "1 stop",
+        price: 780,
+        seats: "16/30",
+        classes: ["Sleeper"],
+        amenities: "AC, Blanket, Reading Light"
+    },
+    {
+        id: 9,
+        type: "Volvo AC Semi-Sleeper 🚌",
+        busNo: "ABT-7789",
+        operator: "ABT Travels",
+        from: "Salem",
+        to: "Trichy",
+        departure: "05:30",
+        arrival: "10:15",
+        duration: "4h 45m",
+        stops: "3 stops",
+        price: 620,
+        seats: "28/45",
+        classes: ["Semi-Sleeper"],
+        amenities: "AC, Mobile Charging, Live Tracking"
+    },
+    {
+        id: 10,
+        type: "Non-AC Sleeper 🚌",
+        busNo: "UPSRTC-5566",
+        operator: "UPSRTC",
+        from: "Varanasi",
+        to: "Prayagraj",
+        departure: "21:10",
+        arrival: "02:00 +1",
+        duration: "4h 50m",
+        stops: "2 stops",
+        price: 480,
+        seats: "30/42",
+        classes: ["Sleeper"],
+        amenities: "Blanket, Emergency Exit"
+    }
+            ],
+            cabs: [
+                {
+                    id: 7,
+                    type: "Sedan Cab 🚗",
+                    vehicle: "Honda City",
+                    from: "Mumbai Airport",
+                    to: "South Mumbai",
+                    duration: "1h 10m",
+                    distance: "28 km",
+                    price: 950,
+                    seats: "4/4",
+                    driver: "Rajesh K. (4.9⭐)",
+                    features: ["AC", "Music System", "Water Bottles"]
+                },
+                {
+                    id: 8,
+                    type: "SUV Innova 🚙",
+                    vehicle: "Toyota Innova",
+                    from: "Delhi Airport",
+                    to: "Dwarka",
+                    duration: "45 min",
+                    distance: "22 km",
+                    price: 1250,
+                    seats: "6/7",
+                    driver: "Sunil S. (4.8⭐)",
+                    features: ["AC", "Luggage Space", "WiFi"]
+                },
+                {
+        id: 9,
+        type: "Hatchback Cab 🚗",
+        vehicle: "Maruti Swift",
+        from: "Pune Railway Station",
+        to: "Hinjewadi IT Park",
+        duration: "55 min",
+        distance: "20 km",
+        price: 680,
+        seats: "3/4",
+        driver: "Amit P. (4.7⭐)",
+        features: ["AC", "Phone Charger", "Music System"]
+    },
+    {
+        id: 10,
+        type: "SUV Cab 🚙",
+        vehicle: "Mahindra XUV500",
+        from: "Bangalore Airport",
+        to: "Whitefield",
+        duration: "1h 25m",
+        distance: "42 km",
+        price: 1650,
+        seats: "6/7",
+        driver: "Ravi M. (4.9⭐)",
+        features: ["AC", "Extra Luggage Space", "GPS Navigation"]
+    },
+    {
+        id: 11,
+        type: "Luxury Sedan 🚘",
+        vehicle: "Skoda Superb",
+        from: "Chennai Airport",
+        to: "T. Nagar",
+        duration: "50 min",
+        distance: "18 km",
+        price: 1850,
+        seats: "4/4",
+        driver: "Karthik R. (5.0⭐)",
+        features: ["Leather Seats", "AC", "Bottled Water", "Music System"]
+    },
+    {
+        id: 12,
+        type: "Tempo Traveller 🚐",
+        vehicle: "Force Traveller",
+        from: "Jaipur",
+        to: "Ajmer",
+        duration: "2h 30m",
+        distance: "135 km",
+        price: 4200,
+        seats: "12/14",
+        driver: "Mahesh L. (4.6⭐)",
+        features: ["AC", "Reclining Seats", "Large Luggage Space"]
+    }
+            ]
+
+        };
+
+        let currentHotel = null;
+        let selectedRoom = null;
+        let currentTransport = null;
+
+        // NEW: LocalStorage booking helpers
+        const BOOKINGS_KEY = 'wanderBookingsV1';
+
+        function loadBookings() {
+            try {
+                const raw = localStorage.getItem(BOOKINGS_KEY);
+                return raw ? JSON.parse(raw) : { hotel: [], transport: [] };
+            } catch (e) {
+                return { hotel: [], transport: [] };
+            }
+        }
+
+        function saveBookings(data) {
+            localStorage.setItem(BOOKINGS_KEY, JSON.stringify(data));
+        }
+
+        function addBooking(type, booking) {
+            const data = loadBookings();
+            if (type === 'hotel') {
+                data.hotel.push(booking);
+            } else if (type === 'transport') {
+                data.transport.push(booking);
+            }
+            saveBookings(data);
+        }
+
+        function updateBooking(type, id, payload) {
+            const data = loadBookings();
+            const list = data[type] || [];
+            const idx = list.findIndex(b => b.id === id);
+            if (idx !== -1) {
+                list[idx] = { ...list[idx], ...payload };
+                saveBookings(data);
+            }
+        }
+
+        function deleteBooking(type, id) {
+            const data = loadBookings();
+            data[type] = (data[type] || []).filter(b => b.id !== id);
+            saveBookings(data);
+            renderBookingsList(); // refresh
+        }
+
+        function clearAllBookings() {
+            if (!confirm('Clear all bookings from this device?')) return;
+            localStorage.removeItem(BOOKINGS_KEY);
+            renderBookingsList();
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHotels();
+            renderTransport('flights');
+            setDefaultDate();
+        });
+
+        function setDefaultDate() {
+            const today = new Date();
+            document.getElementById('travelDate').value = today.toISOString().split('T')[0];
+        }
+
+        function renderHotels() {
+            const grid = document.getElementById('hotelsGrid');
+            grid.innerHTML = hotels.map(hotel => `
+                <div class="hotel-card" onclick="openHotelModal(${hotel.id})">
+                    <div class="hotel-image">
+                        <img src="${hotel.image}" alt="${hotel.name}" onerror="this.src='https://images.unsplash.com/photo-1573633989604-2c14f4e66397?w=380&h=240&fit=crop'">
+                        <div class="hotel-tags">
+                            <div class="tag ${hotel.category}">${hotel.category.toUpperCase()}</div>
+                            <div class="tag new">NEW LISTING</div>
+                        </div>
+                        <div class="hotel-badge">${hotel.rating}⭐ | 2K+ Reviews</div>
+                    </div>
+                    <div class="hotel-body">
+                        <h3 class="hotel-name">${hotel.name}</h3>
+                        <div class="hotel-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            ${hotel.city}
+                        </div>
+                        <div class="hotel-price-section">
+                            <div class="hotel-price">₹${hotel.price.toLocaleString()}<span style="font-size: 0.8em; font-weight: 400;">/night</span></div>
+                            <div class="hotel-discount">SAVE 25% OFF</div>
+                        </div>
+                        <div class="hotel-amenities">
+                            ${hotel.amenities.slice(0,4).map(a => `<span class="amenity">${a}</span>`).join('')}
+                            ${hotel.amenities.length > 4 ? '<span class="amenity">+more</span>' : ''}
+                        </div>
+                        <div class="hotel-actions">
+                            <button class="btn btn-outline">DETAILS</button>
+                            <button class="btn btn-primary">BOOK NOW</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderTransport(type) {
+            const results = document.getElementById('transportResults');
+            const data = transportData[type];
+            
+            results.innerHTML = data.map(transport => {
+                const icon = type === 'flights' ? 'fas fa-plane' : 
+                           type === 'trains' ? 'fas fa-train' : 
+                           type === 'buses' ? 'fas fa-bus' : 'fas fa-car';
+                
+                return `
+                <div class="transport-card" onclick="openTransportModal(${transport.id}, '${type}')">
+                    <i class="${icon} transport-icon"></i>
+                    <div class="transport-header">
+                        <div class="transport-type">${transport.type}</div>
+                        <div class="transport-time">${transport.departure}</div>
+                    </div>
+                    <div class="route">${transport.from} → ${transport.to}</div>
+                    <div class="route-stops">${transport.stops} | ${transport.duration}</div>
+                    <div class="transport-details">
+                        <div class="detail-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Arrival: ${transport.arrival}</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-users"></i>
+                            <span>${transport.seats}</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-briefcase"></i>
+                            <span>${transport.baggage || transport.features || 'Included'}</span>
+                        </div>
+                    </div>
+                    <div class="price-section">
+                        <div class="transport-price">₹${transport.price.toLocaleString()}</div>
+                        <button class="btn btn-primary">BOOK NOW</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // Hotel Modal
+        function openHotelModal(hotelId) {
+            currentHotel = hotels.find(h => h.id === hotelId);
+            document.getElementById('modalHotelName').textContent = currentHotel.name;
+            
+            const roomOptions = document.getElementById('roomOptions');
+            roomOptions.innerHTML = currentHotel.rooms.map((room, index) => `
+                <div class="room-card ${index === 0 ? 'selected' : ''}" onclick="selectRoom(this, ${JSON.stringify(room).split('"').join('&quot;')})">
+                    <div class="room-header">
+                        <div>
+                            <h4 class="room-title">${room.type}</h4>
+                            <div style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                                ${room.beds} King Bed${room.beds > 1 ? 's' : ''} | ${room.size} | ${room.view}
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div class="room-price">₹${room.price.toLocaleString()}</div>
+                            <div style="font-size: 0.8rem; color: var(--success);">incl. taxes + ${room.meals}</div>
+                        </div>
+                    </div>
+                    <div class="room-details">
+                        ${room.services.map(service => `
+                            <div class="room-detail">
+                                <i class="fas fa-check" style="color: var(--success); font-size: 0.75rem;"></i>
+                                ${service}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            selectedRoom = currentHotel.rooms[0];
+            updateHotelPricing();
+            
+            document.getElementById('hotelModal').style.display = 'flex';
+        }
+
+        function selectRoom(element, room) {
+            selectedRoom = room;
+            document.querySelectorAll('.room-card').forEach(el => {
+                el.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            updateHotelPricing();
+        }
+
+        function updateHotelPricing() {
+            const taxes = Math.round(selectedRoom.price * 0.18);
+            const total = selectedRoom.price + taxes;
+            
+            document.getElementById('roomRate').textContent = selectedRoom.price.toLocaleString();
+            document.getElementById('taxes').textContent = taxes.toLocaleString();
+            document.getElementById('finalTotal').textContent = total.toLocaleString();
+        }
+
+        // Transport Modal
+        function openTransportModal(transportId, type) {
+            // remember type for localStorage categorisation
+            currentTransport = Object.values(transportData).flat().find(t => t.id === transportId);
+            currentTransport._category = type || detectTransportCategory(transportId);
+
+            document.getElementById('transportModalTitle').textContent = `${currentTransport.type} - ${currentTransport.flightNo || currentTransport.trainNo || currentTransport.busNo || currentTransport.vehicle}`;
+            
+            const details = document.getElementById('transportDetails');
+            details.innerHTML = `
+                <div style="background: #f8fafc; padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem;">
+                    <div style="font-weight: 600; margin-bottom: 0.5rem;">${currentTransport.from} → ${currentTransport.to}</div>
+                    <div style="color: #64748b; font-size: 0.9rem;">${currentTransport.stops} | ${currentTransport.duration} | ${currentTransport.seats}</div>
+                </div>
+            `;
+            
+            document.getElementById('transportPrice').textContent = currentTransport.price.toLocaleString();
+            
+            const select = document.getElementById('seatClass');
+            select.innerHTML = currentTransport.classes ?
+                currentTransport.classes.map(cls => `<option value="${cls}">${cls}</option>`).join('') :
+                '<option value="Standard">Standard</option>';
+                
+            document.getElementById('transportModal').style.display = 'flex';
+        }
+
+        function detectTransportCategory(id) {
+            for (const key of Object.keys(transportData)) {
+                if (transportData[key].some(t => t.id === id)) return key;
+            }
+            return 'flights';
+        }
+
+        // Event Listeners
+        document.getElementById('hotelBookingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!selectedRoom) return alert('Please select a room first!');
+            
+            const name = document.getElementById('hotelNameInput').value.trim();
+            const phone = document.getElementById('hotelPhoneInput').value.trim();
+            const email = document.getElementById('hotelEmailInput').value.trim();
+            const bookingId = 'TSHOTEL' + Date.now().toString().slice(-8);
+            const total = parseInt(document.getElementById('finalTotal').textContent.replace(/,/g, ''));
+
+            // Save booking to localStorage - NEW
+            addBooking('hotel', {
+                id: bookingId,
+                customerName: name,
+                phone,
+                email,
+                hotelName: currentHotel.name,
+                city: currentHotel.city,
+                roomType: selectedRoom.type,
+                basePrice: selectedRoom.price,
+                totalAmount: total,
+                createdAt: new Date().toISOString()
+            });
+
+            alert(`✅ Luxury Booking Confirmed!\n\n📍 Hotel: ${currentHotel.name}\n🛏️ Room: ${selectedRoom.type}\n💰 Total: ₹${total.toLocaleString()}\n🆔 Booking ID: ${bookingId}\n\n✅ Check WhatsApp/Email for voucher & hotel contact details!\n✨ Welcome Drink + Free Upgrade if available`);
+            closeModal('hotelModal');
+        });
+
+        document.getElementById('transportBookingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('transportNameInput').value.trim();
+            const phone = document.getElementById('transportPhoneInput').value.trim();
+            const seatClass = document.getElementById('seatClass').value;
+            const bookingId = 'TSTRANS' + Date.now().toString().slice(-8);
+
+            // Save booking to localStorage - NEW
+            addBooking('transport', {
+                id: bookingId,
+                customerName: name,
+                phone,
+                category: currentTransport._category || detectTransportCategory(currentTransport.id),
+                typeLabel: currentTransport.type,
+                from: currentTransport.from,
+                to: currentTransport.to,
+                departure: currentTransport.departure,
+                arrival: currentTransport.arrival,
+                seatClass,
+                price: currentTransport.price,
+                createdAt: new Date().toISOString()
+            });
+
+            alert(`✅ Instant Booking Confirmed!\n\n${currentTransport.type}\n🆔 PNR/Booking ID: ${bookingId}\n💰 ₹${currentTransport.price.toLocaleString()}\n\n✅ Ticket sent to WhatsApp & Email\n📱 Live tracking activated\n🛡️ Free cancellation available`);
+            closeModal('transportModal');
+        });
+
+        // Transport Tab Switching
+        window.showTransport = function(type) {
+            document.querySelectorAll('.transport-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            renderTransport(type);
+        };
+
+        window.scrollToHotels = () => document.getElementById('hotels-section').scrollIntoView({behavior: 'smooth'});
+        window.scrollToTransport = () => document.getElementById('transport-section').scrollIntoView({behavior: 'smooth'});
+
+        window.closeModal = function(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        };
+
+        // Close modals on outside click
+        window.onclick = (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        };
+
+        // My Bookings modal logic - NEW
+        let bookingsMainTab = 'hotel';
+        let bookingsTransportSubtype = 'flights';
+
+        function openBookingsModal() {
+            renderBookingsList();
+            document.getElementById('bookingsModal').style.display = 'flex';
+        }
+
+        function switchBookingsMainTab(tab) {
+            bookingsMainTab = tab;
+            document.getElementById('tab-hotel').classList.toggle('active', tab === 'hotel');
+            document.getElementById('tab-transport').classList.toggle('active', tab === 'transport');
+
+            const st = document.getElementById('transportSubTabs');
+            st.style.display = tab === 'transport' ? 'flex' : 'none';
+
+            renderBookingsList();
+        }
+
+        function switchTransportSubTab(sub) {
+            bookingsTransportSubtype = sub;
+            ['flights','trains','buses','cabs'].forEach(k => {
+                document.getElementById('subtab-' + k).classList.toggle('active', k === sub);
+            });
+            renderBookingsList();
+        }
+
+        function renderBookingsList() {
+            const container = document.getElementById('bookingsList');
+            const countEl = document.getElementById('bookingsCount');
+            const data = loadBookings();
+
+            let list = [];
+            if (bookingsMainTab === 'hotel') {
+                list = data.hotel || [];
+            } else {
+                list = (data.transport || []).filter(b => b.category === bookingsTransportSubtype);
+            }
+
+            if (!list.length) {
+                container.innerHTML = `
+                    <div style="text-align:center; padding:1.5rem; color:#6b7280; font-size:0.9rem;">
+                        <i class="fas fa-moon" style="font-size:1.8rem; margin-bottom:0.5rem; color:#c4b5fd;"></i>
+                        <div>No ${bookingsMainTab === 'hotel' ? 'hotel' : bookingsTransportSubtype} bookings yet.</div>
+                        <div>Start exploring and your bookings will appear here.</div>
+                    </div>
+                `;
+                countEl.textContent = 'No bookings yet.';
+                return;
+            }
+
+            countEl.textContent = `${list.length} booking${list.length > 1 ? 's' : ''} found`;
+
+            container.innerHTML = list.map(b => {
+                if (bookingsMainTab === 'hotel') {
+                    return `
+                        <div class="booking-card">
+                            <div>
+                                <div class="booking-title">${b.hotelName}</div>
+                                <div class="booking-meta">
+                                    <span class="booking-chip"><i class="fas fa-bed"></i> ${b.roomType}</span>
+                                    <span class="booking-chip"><i class="fas fa-city"></i> ${b.city}</span>
+                                </div>
+                                <div class="booking-meta" style="margin-top:0.25rem;">
+                                    <strong>Name:</strong> ${b.customerName || '-'}<br>
+                                    <strong>Booking ID:</strong> ${b.id}
+                                </div>
+                            </div>
+                            <div class="booking-actions">
+                                <div class="booking-price">₹${(b.totalAmount || b.basePrice || 0).toLocaleString()}</div>
+                                <button class="booking-btn-sm booking-btn-edit" onclick="editHotelBooking('${b.id}')">
+                                    <i class="fas fa-pen"></i> Edit
+                                </button>
+                                <button class="booking-btn-sm booking-btn-delete" onclick="deleteBooking('hotel','${b.id}')">
+                                    <i class="fas fa-trash-alt"></i> Delete
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="booking-card">
+                            <div>
+                                <div class="booking-title">${b.typeLabel || 'Transport'}</div>
+                                <div class="booking-meta">
+                                    <span class="booking-chip"><i class="fas fa-route"></i> ${b.from} → ${b.to}</span>
+                                    <span class="booking-chip"><i class="fas fa-chair"></i> ${b.seatClass || '-'}</span>
+                                </div>
+                                <div class="booking-meta" style="margin-top:0.25rem;">
+                                    <strong>Name:</strong> ${b.customerName || '-'}<br>
+                                    <strong>Booking ID:</strong> ${b.id}<br>
+                                    <strong>Departure:</strong> ${b.departure || '-'} | <strong>Arrival:</strong> ${b.arrival || '-'}
+                                </div>
+                            </div>
+                            <div class="booking-actions">
+                                <div class="booking-price">₹${(b.price || 0).toLocaleString()}</div>
+                                <button class="booking-btn-sm booking-btn-edit" onclick="editTransportBooking('${b.id}')">
+                                    <i class="fas fa-pen"></i> Edit
+                                </button>
+                                <button class="booking-btn-sm booking-btn-delete" onclick="deleteBooking('transport','${b.id}')">
+                                    <i class="fas fa-trash-alt"></i> Delete
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        function editHotelBooking(id) {
+            const data = loadBookings();
+            const booking = (data.hotel || []).find(b => b.id === id);
+            if (!booking) return;
+
+            const newName = prompt('Update guest name:', booking.customerName || '');
+            if (newName === null) return;
+            const newPhone = prompt('Update phone:', booking.phone || '');
+            if (newPhone === null) return;
+
+            updateBooking('hotel', id, { customerName: newName.trim(), phone: newPhone.trim() });
+            renderBookingsList();
+        }
+
+        function editTransportBooking(id) {
+            const data = loadBookings();
+            const booking = (data.transport || []).find(b => b.id === id);
+            if (!booking) return;
+
+            const newName = prompt('Update guest name:', booking.customerName || '');
+            if (newName === null) return;
+            const newPhone = prompt('Update phone:', booking.phone || '');
+            if (newPhone === null) return;
+            const newSeat = prompt('Update seat/class:', booking.seatClass || '');
+            if (newSeat === null) return;
+
+            updateBooking('transport', id, {
+                customerName: newName.trim(),
+                phone: newPhone.trim(),
+                seatClass: newSeat.trim()
+            });
+            renderBookingsList();
+        }
+
+        // expose for inline handlers
+        window.openBookingsModal = openBookingsModal;
+        window.switchBookingsMainTab = switchBookingsMainTab;
+        window.switchTransportSubTab = switchTransportSubTab;
+        window.editHotelBooking = editHotelBooking;
+        window.editTransportBooking = editTransportBooking;
+        window.deleteBooking = deleteBooking;
+        window.clearAllBookings = clearAllBookings;
+    </script>
+</body>
+</html>

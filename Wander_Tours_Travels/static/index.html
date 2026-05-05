@@ -1,0 +1,2463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WanderTours & Travels | Premium Travel Agency Since 2010</title>
+  <meta name="description" content="WanderTours & Travels - IATA Certified, ISO 9001, Govt Registered. 10+ Years, 5000+ Happy Travelers, 100+ Destinations. Custom packages, 24/7 support.">
+  
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+  
+  <style>
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: #333;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .section {
+      padding: 80px 0;
+    }
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      text-align: center;
+      color: #1e3d59;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #64748b;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ===== PRELOADER ===== */
+    .preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1e3d59 0%, #00bcd4 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease;
+    }
+    .loader {
+      text-align: center;
+      color: white;
+    }
+    .loader i {
+      font-size: 4rem;
+      animation: spin 2s linear infinite;
+      display: block;
+      margin-bottom: 1rem;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px);
+      z-index: 1000;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    }
+    .header-scrolled {
+      background: rgba(255,255,255,0.98);
+      box-shadow: 0 5px 30px rgba(0,0,0,0.15);
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+    .nav-logo a {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #1e3d59;
+      text-decoration: none;
+    }
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: #1e3d59;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .nav-link:hover {
+      color: #00bcd4;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #00bcd4;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .user-name {
+      font-weight: 600;
+      color: #1e3d59;
+    }
+    .logout-btn {
+      background: linear-gradient(135deg, #ff4757, #ff3838);
+      color: white;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    .logout-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255,71,87,0.4);
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 4px;
+    }
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: #1e3d59;
+      transition: 0.3s;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+
+    }
+    .hero-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    .hero-video video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+   .hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(rgba(30,61,89,0.5), rgba(0,188,212,0.3)),
+    url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4') no-repeat center center;
+  background-size: cover;
+}
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .hero-title {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      color: white;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .hero-subtitle {
+      font-size: 1.4rem;
+      color: rgba(255,255,255,0.95);
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      display: inline-block;
+      border: 2px solid transparent;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #00bcd4, #1e3d59);
+      color: white;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0,188,212,0.4);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border-color: white;
+    }
+    .btn-secondary:hover {
+      background: white;
+      color: #1e3d59;
+    }
+    .hero-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .stat {
+      text-align: center;
+      color: white;
+    }
+    .stat h3 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #ffd700, #ffed4e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat p {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    /* ===== ABOUT ===== */
+    
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-image {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    .about-image img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .about-image:hover img {
+      transform: scale(1.05);
+    }
+    .image-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(30,61,89,0.9), rgba(0,188,212,0.8));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .about-image:hover .image-overlay {
+      opacity: 1;
+    }
+    .about-content h3 {
+      font-size: 2rem;
+      color: #1e3d59;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+    }
+    .about-content p {
+      font-size: 1.1rem;
+      color: #64748b;
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+    .features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: #1e3d59;
+    }
+    .feature-item i {
+      color: #00bcd4;
+      font-size: 1.2rem;
+    }
+
+    /* ===== SERVICES ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+    .service-card {
+      background: white;
+      padding: 2.5rem 2rem;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #00bcd4, #1e3d59, #ffd700);
+    }
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+    }
+    .service-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #00bcd4, #1e3d59);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2rem;
+      color: white;
+      box-shadow: 0 10px 30px rgba(0,188,212,0.3);
+    }
+    .service-card h3 {
+      font-size: 1.5rem;
+      color: #1e3d59;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .service-card p {
+      color: #64748b;
+      margin-bottom: 1.5rem;
+    }
+    .service-link {
+      color: #00bcd4;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    .service-link:hover {
+      color: #1e3d59;
+    }
+
+    /* ===== CERTIFICATIONS ===== */
+.certifications {
+  background: linear-gradient(135deg, #1e3d59 0%, #00bcd4 100%);
+  color: white;
+  padding: 6rem 0;
+}
+
+.certifications-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.cert-card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  padding: 2rem;
+  border-radius: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.cert-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,0.2);
+}
+
+.cert-card img {
+  width: 100%;
+  max-width: 120px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 1rem;
+  /* Removed the filter to show images correctly */
+}
+
+.cert-card h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+
+/* ===== REVIEWS ===== */
+    .reviews {
+  background: linear-gradient(135deg, #1e3d59 0%, #00bcd4 100%);
+
+    }
+    .reviews-slider {
+      max-width: 800px;
+      margin: 4rem auto 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .review-card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateX(100%);
+      transition: all 0.6s ease;
+      position: absolute;
+      width: 100%;
+    }
+    .review-card.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .review-avatar img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .review-header h4 {
+      color: #1e3d59;
+      font-weight: 600;
+    }
+    .stars {
+      color: #ffd700;
+      font-size: 1.2rem;
+    }
+    .review-card p {
+      color: #64748b;
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+
+    /* ===== CTA ===== */
+    .cta {
+  background: linear-gradient(135deg, #1e3d59 0%, #00bcd4 100%);
+      color: white;
+      text-align: center;
+    }
+    .cta-content h2 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .cta-content p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+    }
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    /* Button Styles */
+.btn-large {
+  padding: 1.2rem 3rem;
+  font-size: 1.1rem;
+  border-radius: 5px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-outline {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+  transition: all 0.3s ease; /* smooth hover effect */
+}
+
+.btn-outline:hover {
+  background: linear-gradient(135deg, #1e3d59 0%, #00bcd4 100%);
+  color: white;
+  border-color: white;
+  transform: translateY(-2px); /* subtle lift effect */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2); /* soft shadow */
+}
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #1a1a2e;
+      color: #e2e8f0;
+      padding: 4rem 0 1rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .footer-brand h3 {
+      color: white;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    .footer-brand p {
+      margin-bottom: 1.5rem;
+      opacity: 0.8;
+    }
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+    .social-links a {
+      width: 45px;
+      height: 45px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .social-links a:hover {
+      background: #00bcd4;
+      transform: translateY(-3px);
+    }
+    .footer-col h4 {
+      color: white;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col ul li {
+      margin-bottom: 0.8rem;
+      opacity: 0.9;
+    }
+    .footer-col a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .footer-col a:hover {
+      color: #00bcd4;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.5rem;
+      text-align: center;
+      opacity: 0.7;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+      .nav-menu {
+        position: fixed;
+        top: 100%;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 100%);
+        background: white;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 2rem;
+        transition: left 0.3s ease;
+      }
+      .nav-menu.active {
+        left: 0;
+      }
+      .user-profile {
+        display: none;
+      }
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    [data-aos="fade-up"] {
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    /* ===== REVIEWS (FIXED) ===== */
+.reviews {
+  background: linear-gradient(135deg, #1e3d59 0%, #00bcd4 100%);
+
+}
+
+.reviews-slider {
+  max-width: 800px;
+  margin: 4rem auto 0;
+  position: relative;
+  min-height: 320px;   /* ✅ FIX: gives height */
+}
+
+.review-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+  opacity: 0;
+  transition: opacity 0.25s ease-in-out; /* faster */
+  position: absolute;
+  width: 100%;
+}
+
+.review-card.active {
+  opacity: 1;
+  position: relative; /* ✅ FIX: visible */
+}
+
+.review-card img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.review-header h4 {
+  color: #1e3d59;
+  font-weight: 600;
+}
+
+.stars {
+  color: #ffd700;
+  font-size: 1.2rem;
+}
+
+.review-card p {
+  color: #64748b;
+  font-style: italic;
+  line-height: 1.7;
+}
+/* Section title */
+.reviews .section-title {
+  color: white; /* make title white */
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 3rem;
+}
+
+/* WHATSAPP FLOAT */
+        .whatsapp-float { 
+            position: fixed; 
+            bottom: 20px; 
+            right: 20px; 
+            background: linear-gradient(135deg, #25D366, #128C7E); 
+            width: 60px; 
+            height: 60px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: white; 
+            font-size: 2rem; 
+            box-shadow: 0 4px 20px rgba(37,211,102,0.4); 
+            z-index: 1000; 
+            transition: all 0.3s; 
+            text-decoration: none;
+        }
+        .whatsapp-float:hover { 
+            transform: scale(1.1) rotate(10deg); 
+            box-shadow: 0 8px 30px rgba(37,211,102,0.6); 
+        }
+
+        
+/* ===== MISSION & VISION - NO UNDERLINE VERSION ===== */
+.mission-vision-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 4rem;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 80px 0;
+    position: relative;
+}
+
+.mission-card, .vision-card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(248,250,252,0.9) 100%);
+    backdrop-filter: blur(20px);
+    padding: 3.5rem 3rem;
+    border-radius: 28px;
+    box-shadow: 
+        0 30px 60px rgba(0,0,0,0.15),
+        0 0 0 1px rgba(255,255,255,0.9) inset,
+        inset 0 10px 30px rgba(0,188,212,0.1);
+    margin-bottom: 2rem;
+    transform: translateY(40px) scale(0.96);
+    opacity: 0;
+    animation: premiumSlideUp 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+    min-width: 320px;
+    max-width: 520px;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mission-card {
+    animation-delay: 0.3s;
+}
+
+.mission-card:hover {
+    transform: translateY(-15px) scale(1.03) rotateX(5deg);
+    box-shadow: 
+        0 40px 80px rgba(0,0,0,0.22),
+        0 0 0 1px rgba(255,255,255,1) inset,
+        inset 0 15px 40px rgba(0,188,212,0.2),
+        0 0 40px rgba(0,188,212,0.3);
+}
+
+.vision-card {
+    animation-delay: 0.6s;
+}
+
+.vision-card:hover {
+    transform: translateY(-15px) scale(1.03) rotateX(5deg);
+    box-shadow: 
+        0 40px 80px rgba(0,0,0,0.22),
+        0 0 0 1px rgba(255,255,255,1) inset,
+        inset 0 15px 40px rgba(255,215,0,0.2),
+        0 0 40px rgba(255,215,0,0.3);
+}
+
+.mission-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, #00bcd4 0%, #1e3d59 50%, #ffd700 100%);
+    box-shadow: 0 0 25px rgba(0,188,212,0.6);
+    z-index: 2;
+}
+
+.vision-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, #ffd700 0%, #ff6b35 50%, #1e3d59 100%);
+    box-shadow: 0 0 25px rgba(255,215,0,0.6);
+    z-index: 2;
+}
+
+.mission-card::after,
+.vision-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent);
+    animation: shimmerGlow 4s infinite;
+}
+
+@keyframes shimmerGlow {
+    0% { transform: translateX(-100%) scaleX(0.8); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateX(100%) scaleX(1.2); opacity: 0; }
+}
+
+.mission-vision-icon {
+    font-size: 5rem;
+    margin-bottom: 1.8rem;
+    text-align: center;
+    filter: drop-shadow(0 12px 25px rgba(0,188,212,0.4));
+    animation: iconPulseFloat 4s ease-in-out infinite;
+    position: relative;
+    z-index: 3;
+}
+
+.mission-vision-icon.mission-icon {
+    filter: drop-shadow(0 12px 25px rgba(0,188,212,0.5));
+    background: linear-gradient(135deg, #00bcd4, #1e3d59);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.mission-vision-icon.vision-icon {
+    filter: drop-shadow(0 12px 25px rgba(255,215,0,0.5));
+    background: linear-gradient(135deg, #ffd700, #ff6b35);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@keyframes iconPulseFloat {
+    0%, 100% { 
+        transform: translateY(0px) scale(1); 
+        filter: drop-shadow(0 12px 25px rgba(0,188,212,0.4));
+    }
+    33% { 
+        transform: translateY(-10px) scale(1.05) rotate(2deg); 
+    }
+    66% { 
+        transform: translateY(-5px) scale(1.02) rotate(-2deg); 
+    }
+}
+
+/* NO UNDERLINE - Clean headings */
+.mission-card h2, 
+.vision-card h2 {
+    color: #1e3d59;
+    font-size: 2.6rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-weight: 800;
+    position: relative;
+    letter-spacing: -0.02em;
+    text-shadow: 0 4px 15px rgba(30,61,89,0.15);
+    z-index: 3;
+    /* NO UNDERLINE */
+}
+
+.mission-card p, .vision-card p {
+    font-size: 1.2rem;
+    line-height: 1.9;
+    color: #4b5563;
+    text-align: center;
+    position: relative;
+    z-index: 3;
+    font-weight: 400;
+}
+
+/* Premium Animation */
+@keyframes premiumSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9) rotateX(-10deg);
+    }
+    50% {
+        opacity: 0.7;
+        transform: translateY(15px) scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotateX(0deg);
+    }
+}
+
+/* Perfect Mobile */
+@media (max-width: 768px) {
+    .mission-vision-container {
+        flex-direction: column;
+        gap: 3rem;
+        padding: 60px 20px;
+    }
+    
+    .mission-card, .vision-card {
+        padding: 3rem 2.5rem;
+        min-width: 100%;
+        max-width: 100%;
+        margin-bottom: 1.5rem;
+    }
+    
+    .mission-vision-icon {
+        font-size: 4.5rem;
+    }
+    
+    .mission-card h2, .vision-card h2 {
+        font-size: 2.2rem;
+    }
+    
+    .mission-card p, .vision-card p {
+        font-size: 1.15rem;
+    }
+}
+
+/* Premium Team Section Styles - WanderTours */
+.team-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: #1e3d59;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 1rem;
+  background: linear-gradient(#1e3d59 );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.team-subtitle {
+  font-size: 1.3rem;
+  color: #64748b;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 4rem;
+  line-height: 1.7;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+
+.team-card {
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(20px);
+  padding: 2.5rem 2rem;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.12);
+  position: relative;
+  overflow: hidden;
+  transform: translateY(40px);
+  opacity: 0;
+  animation: teamSlideUp 1s ease forwards;
+  transition: all 0.5s ease;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.team-card:nth-child(1) { animation-delay: 0.2s; }
+.team-card:nth-child(2) { animation-delay: 0.4s; }
+.team-card:nth-child(3) { animation-delay: 0.6s; }
+.team-card:nth-child(4) { animation-delay: 0.8s; }
+
+.team-card:hover {
+  transform: translateY(-20px) scale(1.05);
+  box-shadow: 0 45px 100px rgba(0,0,0,0.2), 0 0 40px rgba(0,188,212,0.3);
+}
+
+.team-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #00bcd4, #1e3d59, #ffd700);
+}
+
+.team-avatar {
+  position: relative;
+  margin-bottom: 2rem;
+  border-radius: 25px;
+  overflow: hidden;
+  height: 220px;
+}
+
+.team-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.5s ease;
+}
+
+.team-card:hover .team-avatar img {
+  transform: scale(1.1);
+}
+
+.team-avatar-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0,188,212,0.8), rgba(30,61,89,0.7));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.team-card:hover .team-avatar-overlay {
+  opacity: 1;
+}
+
+.team-name {
+  font-size: 1.6rem;
+  color: #1e3d59;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.team-role {
+  font-size: 1rem;
+  color: #00bcd4;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+}
+
+.team-bio {
+  color: #64748b;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.team-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.skill-tag {
+  background: linear-gradient(135deg, #00bcd4, #1e3d59);
+  color: white;
+  padding: 0.3rem 1rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.team-contact {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.contact-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1e3d59;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.contact-icon:hover {
+  background: linear-gradient(135deg, #00bcd4, #1e3d59);
+  color: white;
+  transform: translateY(-3px);
+}
+
+@keyframes teamSlideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* ===== NEW UNIQUE BEST SELLERS - CAROUSEL HORIZONTAL SCROLL STYLE ===== */
+    .bestsellers-unique {
+      background: linear-gradient(135deg, #1e3d59 0%, #00bcd4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .bestsellers-unique::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    }
+    .bestsellers-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .stat-circle {
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+    .stat-circle h3 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffd700, #ffed4e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.3rem;
+    }
+    .stat-circle p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .stat-circle::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      backdrop-filter: blur(10px);
+    }
+
+
+    .bestsellers-scroller {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 1.5rem;
+      padding: 1rem 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .bestsellers-scroller::-webkit-scrollbar { display: none; }
+
+
+    .bestseller-item {
+      flex: 0 0 380px;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 25px;
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      scroll-snap-align: start;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    .bestseller-item:hover {
+      transform: translateY(-15px) scale(1.03);
+      box-shadow: 0 40px 100px rgba(0,0,0,0.25);
+    }
+    .bestseller-icon {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 1.5rem;
+      background: linear-gradient(135deg, #ffd700, #ffed4e);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      box-shadow: 0 15px 40px rgba(255,215,0,0.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .bestseller-icon::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: left 0.6s;
+    }
+    .bestseller-item:hover .bestseller-icon::before { left: 100%; }
+    .bestseller-title {
+      font-size: 1.6rem;
+      color: #1e3d59;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+    .bestseller-why {
+      color: #64748b;
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .bestseller-why::before {
+      content: '✨';
+      position: absolute;
+      left: -1.5rem;
+      font-size: 1.2rem;
+      animation: sparkle 2s infinite;
+    }
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    .bestseller-stats-bar {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .stat-bar {
+      flex: 1;
+      height: 8px;
+      background: linear-gradient(90deg, #e2e8f0, #cbd5e1);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .stat-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ffd700, #ff6b35);
+      border-radius: 4px;
+      transition: width 1.5s ease;
+      width: 0;
+    }
+    .bestseller-item:hover .stat-fill { width: 85%; }
+    .stat-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-bottom: 1rem;
+    }
+    .bestseller-demand {
+      background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(255,107,53,0.1));
+      border: 1px solid rgba(255,215,0,0.3);
+      padding: 0.8rem 1.2rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1e3d59;
+    }
+
+
+    /* ===== WHAT MAKES US DIFFERENT SECTION ===== */
+.what-makes-us { background: white; }
+.difference-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; margin-top: 3rem; }
+.difference-card { text-align: center; padding: 2.5rem 2rem; border-radius: 20px; background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(248,250,252,0.8)); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.5); transition: all 0.4s ease; position: relative; overflow: hidden; }
+.difference-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, #00bcd4, #ffd700, #1e3d59); }
+.difference-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 25px 60px rgba(0,0,0,0.15); }
+.difference-icon { font-size: 4rem; background: linear-gradient(135deg, #00bcd4, #ffd700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 1.5rem; }
+.difference-card h3 { font-size: 1.5rem; color: #1e3d59; margin-bottom: 1rem; font-weight: 700; }
+.difference-card p { color: #64748b; line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="preloader">
+    <div class="loader">
+      <i class="fas fa-plane"></i>
+      <p>Loading your journey...</p>
+    </div>
+  </div>
+
+  <!-- Header with ALL original navigation -->
+  <header class="header" id="header">
+    <nav class="navbar container">
+      <div class="nav-logo">
+        <a href="#home">WanderTours & Travels✈️🌍</a>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <!-- Original User Profile -->
+      <div class="user-profile">
+        <span id="user-name-display" class="user-name"></span>
+        <button class="logout-btn" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section with ALL original content -->
+  <section id="home" class="hero">
+    <div class="hero-video">
+      <video autoplay muted loop playsinline>
+        <source src="https://pixabay.com/videos/ocean-sea-water-nature-travel-132864/" type="video/mp4">
+      </video>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content container">
+      <div class="hero-text">
+        <h1 class="hero-title">Millions Of Experiences...!</h1>
+        <p class="hero-subtitle">Find what makes you happy anytime, anywhere</p>
+        <div class="hero-buttons">
+          <a href="#packages" class="btn btn-primary" onclick="window.location.href='packages.html'">View Packages</a>
+          <a href="#destinations" class="btn btn-secondary" onclick="window.location.href='destinations.html'">View Destinations</a>
+        </div>
+      </div>
+      <!-- Original Stats -->
+      <div class="hero-stats">
+        <div class="stat">
+          <h3>10+</h3>
+          <p>Years of Experience</p>
+        </div>
+        <div class="stat">
+          <h3>5000+</h3>
+          <p>Happy Travelers</p>
+        </div>
+        <div class="stat">
+          <h3>100+</h3>
+          <p>Destinations Worldwide</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company Story & ALL Original Milestones -->
+  <section class="company-story-milestones section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="image-column about-image">
+          <img src="https://cdn.vectorstock.com/i/1000v/12/49/travel-journey-icons-vector-19141249.jpg" alt="Travel Adventure">
+        </div>
+        <div class="about-content">
+          <h2 style="font-size:2.5rem; color:#1e3d59; margin-bottom:20px;">Our Journey</h2>
+          <p style="font-size:1.2rem; line-height:1.8; color:#333;">
+            Since 2010, <strong>WanderTours & Travels</strong> has been transforming travel dreams into reality. Our dedicated team of travel enthusiasts curates unforgettable journeys tailored to every traveler.
+          </p>
+          <p style="font-size:1.2rem; line-height:1.8; color:#555;">
+            Travel is not just about visiting destinations—it's about stories, experiences, and connections. From pristine beaches to snow-capped mountains, we bring every adventure to life with care and passion.
+          </p>
+          <p style="font-size:1.1rem; font-weight:bold; margin-top:20px; color:#1e3d59;">
+            "Creating unforgettable journeys, one trip at a time."
+          </p>
+          <button onclick="window.location.href='journey.html'" class="btn btn-primary" style="margin-bottom: 3px;">Learn More</button>
+
+        </div>
+      </div>
+
+      <!-- ALL Original Milestones -->
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:40px; margin-top:60px;">
+        <div style="flex:1 1 200px; text-align:center; background:linear-gradient(135deg,#1e3d59,#00bcd4); color:white; padding:30px; border-radius:15px; box-shadow:0 5px 20px rgba(0,0,0,0.1);">
+          <i class="fas fa-calendar-alt" style="font-size:2rem; margin-bottom:10px;"></i>
+          <h3 style="font-size:2rem; margin:0;">10+</h3>
+          <p style="margin:5px 0 0;">Years of Experience</p>
+        </div>
+        <div style="flex:1 1 200px; text-align:center; background:linear-gradient(135deg,#ff5722,#ff9800); color:white; padding:30px; border-radius:15px; box-shadow:0 5px 20px rgba(0,0,0,0.1);">
+          <i class="fas fa-smile" style="font-size:2rem; margin-bottom:10px;"></i>
+          <h3 style="font-size:2rem; margin:0;">5000+</h3>
+          <p style="margin:5px 0 0;">Happy Travelers</p>
+        </div>
+        <div style="flex:1 1 200px; text-align:center; background:linear-gradient(135deg,#00bcd4,#4caf50); color:white; padding:30px; border-radius:15px; box-shadow:0 5px 20px rgba(0,0,0,0.1);">
+          <i class="fas fa-map-marked-alt" style="font-size:2rem; margin-bottom:10px;"></i>
+          <h3 style="font-size:2rem; margin:0;">100+</h3>
+          <p style="margin:5px 0 0;">Destinations Worldwide</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL Original About Section -->
+  <section id="about" class="about section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="https://coreldrawdesign.com/resources/previews/preview-travel-agency-poster-and-banner-design-download-for-free-1684239170.webp" alt="Travel">
+        </div>
+        <div class="about-content">
+          <h2 style="font-size: 2.2rem; margin-bottom: 20px; color: #1e3d59;">About WanderTours & Travels</h2>
+          <p style="font-size: 1.1rem; line-height: 1.8; color: #555;">
+            At WanderTours & Travels, we create unforgettable journeys tailored to your desires. From custom tour packages to 24/7 support and expert travel guides, your dream trip starts here!
+          </p>
+          <ul style="list-style: none; padding: 0; margin-top: 20px; font-size: 1rem; color: #333;">
+            <li style="margin-bottom: 10px;"><span style="font-size: 1.2rem;">✈️</span> Custom Tour Packages</li>
+            <li style="margin-bottom: 10px;"><span style="font-size: 1.2rem;">🏨</span> Hotel Bookings</li>
+            <li style="margin-bottom: 10px;"><span style="font-size: 1.2rem;">🚗</span> Cab Rentals</li>
+            <li style="margin-bottom: 10px;"><span style="font-size: 1.2rem;">📞</span> 24x7 Support</li>
+            <li style="margin-bottom: 10px;"><span style="font-size: 1.2rem;">🌍</span> 5000+ Happy Travelers</li>
+          </ul>
+          <button onclick="window.location.href='about.html'" class="btn btn-primary" style="margin-top: 20px;">Learn More</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <section class="team section">
+  <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+    <h2 class="team-title">Meet Our Expert Team</h2>
+    <p class="team-subtitle">With over 50+ years of combined experience, our passionate travel professionals craft unforgettable journeys tailored to your dreams.</p>
+
+    <div class="team-grid">
+      <!-- Anjali Mehta -->
+      <div class="team-card">
+        <div class="team-avatar">
+          <img src="https://media.istockphoto.com/id/1124239071/photo/happy-businesswoman-stock-image.jpg?s=612x612&w=0&k=20&c=TVIsFxFyKbQlsyLMeBTt7G3ctQJvNzn9L0Ev3ReauNg=" alt="Anjali Mehta">
+          <div class="team-avatar-overlay">
+            <i class="fas fa-users" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+            <span style="font-weight: 600;">15+ Years Experience</span>
+          </div>
+        </div>
+        <h4 class="team-name">Anjali Mehta</h4>
+        <p class="team-role">Founder & CEO</p>
+        <p class="team-bio">Visionary leader with 15+ years in luxury travel. IATA certified expert specializing in bespoke international itineraries.</p>
+        <div class="team-skills">
+          <span class="skill-tag">IATA Certified</span>
+          <span class="skill-tag">Luxury Travel</span>
+          <span class="skill-tag">Europe Expert</span>
+        </div>
+        <div class="team-contact">
+          <a href="mailto:anjali@wander.tours" class="contact-icon"><i class="fas fa-envelope"></i></a>
+          <a href="tel:+919876543210" class="contact-icon"><i class="fas fa-phone"></i></a>
+        </div>
+      </div>
+
+      <!-- Rahul Sharma -->
+      <div class="team-card">
+        <div class="team-avatar">
+          <img src="https://t4.ftcdn.net/jpg/00/83/64/79/360_F_83647975_GNli3Pd73tocyzjSJCDVXv1fMf5cUaqa.jpg" alt="Rahul Sharma">
+          <div class="team-avatar-overlay">
+            <i class="fas fa-plane" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+            <span style="font-weight: 600;">500+ Trips Planned</span>
+          </div>
+        </div>
+        <h4 class="team-name">Rahul Sharma</h4>
+        <p class="team-role">Senior Travel Consultant</p>
+        <p class="team-bio">Adventure travel specialist with deep knowledge of Asia & Middle East. Creates personalized multi-destination packages.</p>
+        <div class="team-skills">
+          <span class="skill-tag">Asia Expert</span>
+          <span class="skill-tag">Adventure</span>
+          <span class="skill-tag">Groups</span>
+        </div>
+        <div class="team-contact">
+          <a href="mailto:rahul@wander.tours" class="contact-icon"><i class="fas fa-envelope"></i></a>
+          <a href="tel:+919812345678" class="contact-icon"><i class="fas fa-phone"></i></a>
+        </div>
+      </div>
+
+      <!-- Priya Singh -->
+      <div class="team-card">
+        <div class="team-avatar">
+          <img src="https://img.freepik.com/premium-photo/woman-suit-stands-front-building-with-smile-her-face_909058-5531.jpg" alt="Priya Singh">
+          <div class="team-avatar-overlay">
+            <i class="fas fa-map-marked-alt" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+            <span style="font-weight: 600;">100+ Countries Visited</span>
+          </div>
+        </div>
+        <h4 class="team-name">Priya Singh</h4>
+        <p class="team-role">Tour Operations Manager</p>
+        <p class="team-bio">Logistics expert ensuring seamless travel experiences. Manages 50+ tours monthly across 5 continents flawlessly.</p>
+        <div class="team-skills">
+          <span class="skill-tag">Operations</span>
+          <span class="skill-tag">Logistics</span>
+          <span class="skill-tag">Visa Expert</span>
+        </div>
+        <div class="team-contact">
+          <a href="mailto:priya@wander.tours" class="contact-icon"><i class="fas fa-envelope"></i></a>
+          <a href="tel:+919823456789" class="contact-icon"><i class="fas fa-phone"></i></a>
+        </div>
+      </div>
+
+      <!-- Amit Kumar -->
+      <div class="team-card">
+        <div class="team-avatar">
+          <img src="https://img.freepik.com/free-photo/smiling-mid-adult-businessman-using-computer-while-working-office-desk_637285-6746.jpg?semt=ais_hybrid&w=740&q=80" alt="Amit Kumar">
+          <div class="team-avatar-overlay">
+            <i class="fas fa-headset" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+            <span style="font-weight: 600;">24/7 Support</span>
+          </div>
+        </div>
+        <h4 class="team-name">Amit Kumar</h4>
+        <p class="team-role">Customer Success Manager</p>
+        <p class="team-bio">24/7 support specialist resolving travel issues instantly. Ensures every traveler feels cared for throughout journey.</p>
+        <div class="team-skills">
+          <span class="skill-tag">24/7 Support</span>
+          <span class="skill-tag">Emergency</span>
+          <span class="skill-tag">Multilingual</span>
+        </div>
+        <div class="team-contact">
+          <a href="mailto:amit@wander.tours" class="contact-icon"><i class="fas fa-envelope"></i></a>
+          <a href="tel:+919834567890" class="contact-icon"><i class="fas fa-phone"></i></a>
+        </div>
+      </div>
+      <!-- Vikram Joshi -->
+<div class="team-card">
+  <div class="team-avatar">
+    <img src="https://img.freepik.com/premium-photo/front-view-male-worker-suit-holding-tickets-international-passport-plan-business-job-occupation-corporate-work-project-tourism_461922-14370.jpg" alt="Vikram Joshi">
+    <div class="team-avatar-overlay">
+      <i class="fas fa-map-marked-alt" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+      <span style="font-weight: 600;">40+ Countries Covered</span>
+    </div>
+  </div>
+  <h4 class="team-name">Vikram Joshi</h4>
+  <p class="team-role">International Tour Planner</p>
+  <p class="team-bio">Specializes in Europe, Australia, and long-haul itineraries with seamless connections and premium experiences.</p>
+  <div class="team-skills">
+    <span class="skill-tag">Europe</span>
+    <span class="skill-tag">Australia</span>
+    <span class="skill-tag">Luxury</span>
+  </div>
+  <div class="team-contact">
+    <a href="mailto:vikram@wander.tours" class="contact-icon"><i class="fas fa-envelope"></i></a>
+    <a href="tel:+919811223344" class="contact-icon"><i class="fas fa-phone"></i></a>
+  </div>
+</div>
+<!-- Pooja Kulkarni -->
+<div class="team-card">
+  <div class="team-avatar">
+    <img src="https://img.freepik.com/free-photo/front-view-woman-working-as-travel-agent_23-2150455565.jpg?semt=ais_hybrid&w=740&q=80" alt="Pooja Kulkarni">
+    <div class="team-avatar-overlay">
+      <i class="fas fa-file-alt" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+      <span style="font-weight: 600;">Visa Success 99%</span>
+    </div>
+  </div>
+  <h4 class="team-name">Pooja Kulkarni</h4>
+  <p class="team-role">Visa & Documentation Head</p>
+  <p class="team-bio">Handles tourist, business, and student visas with expert documentation and fast processing timelines.</p>
+  <div class="team-skills">
+    <span class="skill-tag">Visa</span>
+    <span class="skill-tag">Documentation</span>
+    <span class="skill-tag">Compliance</span>
+  </div>
+  <div class="team-contact">
+    <a href="mailto:pooja@wander.tours" class="contact-icon"><i class="fas fa-envelope"></i></a>
+    <a href="tel:+919822334455" class="contact-icon"><i class="fas fa-phone"></i></a>
+  </div>
+</div>
+    </div>
+  </div>
+</section>
+
+  <!-- ALL Original Timeline -->
+  <section class="timeline-section section" style="background:#f9f9f9;">
+    <div class="container">
+      <h2 class="section-title">Our Growth</h2>
+      <div class="timeline-wrapper">
+        <div class="timeline-card">
+          <div class="timeline-image">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Founded">
+            <div class="timeline-icon"><i class="fas fa-rocket"></i></div>
+          </div>
+          <div class="timeline-content">
+            <h3>2010</h3>
+            <p>WanderTours & Travels was founded with a mission to make travel easy and memorable.</p>
+          </div>
+        </div>
+        <div class="timeline-card reverse">
+          <div class="timeline-image">
+            <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=600&q=80" alt="Growth">
+            <div class="timeline-icon"><i class="fas fa-users"></i></div>
+          </div>
+          <div class="timeline-content">
+            <h3>2015</h3>
+            <p>Reached 1000+ happy travelers and expanded destinations worldwide.</p>
+          </div>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-image">
+            <img src="https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?auto=format&fit=crop&w=600&q=80" alt="Expansion">
+            <div class="timeline-icon"><i class="fas fa-globe"></i></div>
+          </div>
+          <div class="timeline-content">
+            <h3>2020</h3>
+            <p>Introduced personalized tour packages and online booking platform.</p>
+          </div>
+        </div>
+        <div class="timeline-card reverse">
+          <div class="timeline-image">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Milestone">
+            <div class="timeline-icon"><i class="fas fa-star"></i></div>
+          </div>
+          <div class="timeline-content">
+            <h3>2025</h3>
+            <p>Over 5000+ happy travelers, 100+ destinations worldwide, and counting!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- NEW UNIQUE BEST SELLERS SECTION - HORIZONTAL SCROLL CAROUSEL -->
+  <section id="bestsellers" class="bestsellers-unique section">
+    <div class="container">
+      <h2 class="section-title" style="color: white; margin-bottom: 1rem;">Our Best Sellers</h2>
+      <p class="section-subtitle" style="color: rgba(255,255,255,0.9); max-width: 700px;">
+        "These tours sold out 800+ times this month - discover WHY travelers love them"
+      </p>
+
+      <!-- Horizontal Scrollable Best Sellers -->
+      <div class="bestsellers-scroller">
+        <!-- Maldives -->
+        <div class="bestseller-item">
+          <div class="bestseller-icon">🏝️</div>
+          <h3 class="bestseller-title">Maldives Paradise</h3>
+          <p class="bestseller-why">
+            500+ couples chose this for its private overwater villas + direct speedboat transfers from airport. Zero hidden costs, 24/7 butler service included.
+          </p>
+          <div class="bestseller-stats-bar">
+            <div class="stat-bar"><div class="stat-fill" style="width: 92%"></div></div>
+          </div>
+          <div class="stat-labels">
+            <span>92% Preference</span>
+            <span>247+ Bookings</span>
+          </div>
+          <div class="bestseller-demand">Highest Couple Demand</div>
+        </div>
+
+        <!-- Dubai -->
+        <div class="bestseller-item">
+          <div class="bestseller-icon">🕌</div>
+          <h3 class="bestseller-title">Dubai Luxury</h3>
+          <p class="bestseller-why">
+            Families love our Burj Khalifa + Desert Safari combo with priority access. Includes complimentary shopping vouchers + private transfers.
+          </p>
+          <div class="bestseller-stats-bar">
+            <div class="stat-bar"><div class="stat-fill" style="width: 88%"></div></div>
+          </div>
+          <div class="stat-labels">
+            <span>88% Preference</span>
+            <span>198+ Bookings</span>
+          </div>
+          <div class="bestseller-demand">Family Favorite</div>
+        </div>
+
+        <!-- Goa -->
+        <div class="bestseller-item">
+          <div class="bestseller-icon">🌊</div>
+          <h3 class="bestseller-title">Summer Bliss</h3>
+          <p class="bestseller-why">
+            Perfect weekend getaway! Includes beach shack hopping + casino night + private cab from Pune airport. Most booked by working professionals.
+          </p>
+          <div class="bestseller-stats-bar">
+            <div class="stat-bar"><div class="stat-fill" style="width: 95%"></div></div>
+          </div>
+          <div class="stat-labels">
+            <span>95% Preference</span>
+            <span>312+ Bookings</span>
+          </div>
+          <div class="bestseller-demand">Weekend Warriors</div>
+        </div>
+
+  <!-- SAFARI QUEST -->
+<div class="bestseller-item">
+  <div class="bestseller-icon">🦁</div>
+  <h3 class="bestseller-title">Safari Quest</h3>
+  <p class="bestseller-why">
+    Thrilling jungle safari + wildlife spotting + guided nature trails. Includes jeep safari + forest stay + expert guide experience.
+  </p>
+  <div class="bestseller-stats-bar">
+    <div class="stat-bar"><div class="stat-fill" style="width: 92%"></div></div>
+  </div>
+  <div class="stat-labels">
+    <span>92% Preference</span>
+    <span>500+ Bookings</span>
+  </div>
+  <div class="bestseller-demand">Adventure Escape</div>
+</div>
+
+<!-- ROME HERITAGE -->
+<div class="bestseller-item">
+  <div class="bestseller-icon">🏛️</div>
+  <h3 class="bestseller-title">Rome Heritage</h3>
+  <p class="bestseller-why">
+    Explore Colosseum, Vatican City and ancient ruins with guided tours. Includes historic city walk + authentic Italian dining experience.
+  </p>
+  <div class="bestseller-stats-bar">
+    <div class="stat-bar"><div class="stat-fill" style="width: 90%"></div></div>
+  </div>
+  <div class="stat-labels">
+    <span>90% Preference</span>
+    <span>450+ Bookings</span>
+  </div>
+  <div class="bestseller-demand">Heritage Lovers</div>
+</div>
+
+<!-- FAMILY JOY -->
+<div class="bestseller-item">
+  <div class="bestseller-icon">👨‍👩‍👧‍👦</div>
+  <h3 class="bestseller-title">Family Getaway</h3>
+  <p class="bestseller-why">
+    Fun-filled family vacation with theme parks and relaxing stays. Includes kid-friendly activities + comfortable family accommodations.
+  </p>
+  <div class="bestseller-stats-bar">
+    <div class="stat-bar"><div class="stat-fill" style="width: 93%"></div></div>
+  </div>
+  <div class="stat-labels">
+    <span>93% Preference</span>
+    <span>700+ Bookings</span>
+  </div>
+  <div class="bestseller-demand">All-Age Adventure</div>
+</div>
+</section>
+       
+       
+  <!-- ALL Original Services -->
+  <section id="services" class="services section">
+    <div class="container">
+      <h2 class="section-title">Our Services</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <i class="fas fa-plane" style="font-size:2rem; color:#1e3d59;"></i>
+          <h3>Flight Bookings</h3>
+          <p>Book flights to any destination worldwide with ease and best rates.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-hotel" style="font-size:2rem; color:#1e3d59;"></i>
+          <h3>Hotel Reservations</h3>
+          <p>Stay at top hotels or cozy boutique accommodations.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-passport" style="font-size:2rem; color:#1e3d59;"></i>
+          <h3>Visa Assistance</h3>
+          <p>Get hassle-free visa support for international travel.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-map-marked-alt" style="font-size:2rem; color:#1e3d59;"></i>
+          <h3>Guided Tours</h3>
+          <p>Explore destinations with experienced local guides.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-car" style="font-size:2rem; color:#1e3d59;"></i>
+          <h3>Transportation</h3>
+          <p>Comfortable transfers and travel options within your destination.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-shield-alt" style="font-size:2rem; color:#1e3d59;"></i>
+          <h3>Travel Insurance</h3>
+          <p>Protect your journey with reliable travel insurance coverage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <h1 class="section-title">Our Mission & Vision</h1>
+    
+    <section class="mission-vision-container">
+        <div class="mission-card">
+            <div class="mission-vision-icon">🎯</div>
+            <h2>Our Mission</h2>
+            <p>To deliver exceptional travel experiences that create lasting memories, connecting people with extraordinary destinations through personalized service, sustainable practices, and unmatched expertise in the travel industry.</p>
+        </div>
+        
+        <div class="vision-card">
+            <div class="mission-vision-icon">🌟</div>
+            <h2>Our Vision</h2>
+            <p>To be the world's most trusted travel partner, inspiring adventure and cultural discovery while pioneering responsible tourism that benefits communities and preserves the beauty of our planet for future generations.</p>
+        </div>
+    </section>
+
+ </section>
+
+<!-- NEW ADVENTURE IDEAS SECTION - Unique Premium Design -->
+<section class="adventure-ideas" style="padding: 80px 0; background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); position: relative; overflow: hidden;">
+  <div class="container">
+    <h2 class="section-title" style="color: #1e3d59; font-size: clamp(2.5rem, 5vw, 3.5rem); text-align: center; margin-bottom: 1rem; font-weight: 800; background: linear-gradient(#1e3d59 ); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Popular Adventures</h2>
+    <p class="section-subtitle" style="text-align: center; font-size: 1.2rem; color: #64748b; max-width: 600px; margin: 0 auto 4rem; line-height: 1.7;">Push your limits with these handpicked adrenaline rushes from Himalayan treks to jungle rafting. Perfect for thrill seekers!</p>
+    
+    <div class="adventure-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2.5rem;">
+      
+      <!-- Adventure 1: Himalayan Trekking -->
+      <div class="adventure-card" style="background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); padding: 2.5rem; border-radius: 25px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.12); position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.4); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform: translateY(40px) scale(0.98); opacity: 0; animation: adventureSlideUp 1s ease forwards;">
+        <img src="https://5.imimg.com/data5/AK/MC/EJ/SELLER-48927985/trekking-expedition-all-over-india.jpeg" alt="Himalayan Trekking Adventure" style="width: 100%; height: 250px; object-fit: cover; border-radius: 18px; margin-bottom: 1.5rem; transition: transform 0.5s ease;">
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, #00bcd4, #1e3d59, #ffd700); box-shadow: 0 0 20px rgba(0,188,212,0.5);"></div>
+        <i class="fas fa-hiking" style="font-size: 4rem; color: #00bcd4; margin-bottom: 1.5rem; filter: drop-shadow(0 10px 20px rgba(0,188,212,0.3));"></i>
+        <h3 style="font-size: 1.8rem; color: #1e3d59; margin-bottom: 1rem; font-weight: 700;">Himalayan Treks</h3>
+        <p style="color: #64748b; font-size: 1.1rem; line-height: 1.7; margin-bottom: 1.5rem;">Conquer snow-capped peaks in Ladakh with guided treks, camping under stars, and stunning valley views.</p>
+      </div>
+
+      <!-- Adventure 2: River Rafting -->
+      <div class="adventure-card" style="background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); padding: 2.5rem; border-radius: 25px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.12); position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.4); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform: translateY(40px) scale(0.98); opacity: 0; animation: adventureSlideUp 1s 0.2s ease forwards;">
+        <img src="https://aquaterra.in/wp-content/uploads/2019/10/Brahmaputra-River-Rafting-Assam-31.jpg" alt="River Rafting Rapids" style="width: 100%; height: 250px; object-fit: cover; border-radius: 18px; margin-bottom: 1.5rem; transition: transform 0.5s ease;">
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, #ff6b35, #ffd700, #00bcd4); box-shadow: 0 0 20px rgba(255,107,53,0.5);"></div>
+        <i class="fas fa-ship" style="font-size: 4rem; color: #ff6b35; margin-bottom: 1.5rem; filter: drop-shadow(0 10px 20px rgba(255,107,53,0.3));"></i>
+        <h3 style="font-size: 1.8rem; color: #1e3d59; margin-bottom: 1rem; font-weight: 700;">White-Water Rafting</h3>
+        <p style="color: #64748b; font-size: 1.1rem; line-height: 1.7; margin-bottom: 1.5rem;">Tackle raging rapids thrills with safety gear and expert instructors for ultimate adrenaline.</p>
+      </div>
+
+      <!-- Adventure 3: Paragliding -->
+      <div class="adventure-card" style="background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); padding: 2.5rem; border-radius: 25px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.12); position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.4); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform: translateY(40px) scale(0.98); opacity: 0; animation: adventureSlideUp 1s 0.4s ease forwards;">
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/07/ee/ff/38/adventure-paragliding.jpg?w=1200&h=-1&s=1" alt="Paragliding over Hills" style="width: 100%; height: 250px; object-fit: cover; border-radius: 18px; margin-bottom: 1.5rem; transition: transform 0.5s ease;">
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, #ffd700, #00bcd4, #1e3d59); box-shadow: 0 0 20px rgba(255,215,0,0.5);"></div>
+        <i class="fas fa-parachute-box" style="font-size: 4rem; color: #ffd700; margin-bottom: 1.5rem; filter: drop-shadow(0 10px 20px rgba(255,215,0,0.3));"></i>
+        <h3 style="font-size: 1.8rem; color: #1e3d59; margin-bottom: 1rem; font-weight: 700;">Paragliding Thrills</h3>
+        <p style="color: #64748b; font-size: 1.1rem; line-height: 1.7; margin-bottom: 1.5rem;">Soar like an eagle over Bir-Billing or Manali valleys with tandem flights, 360° views, and certified pilots.</p>
+      </div>
+      
+<!-- Adventure 4: Jungle Safari -->
+      <div class="adventure-card" style="background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); padding: 2.5rem; border-radius: 25px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.12); position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.4); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform: translateY(40px) scale(0.98); opacity: 0; animation: adventureSlideUp 1s 0.2s ease forwards;">
+        <img src="https://res.klook.com/image/upload/w_750,h_469,c_fill,q_85/w_80,x_15,y_15,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/rx9bzfw7ddezlkz3h2bc.jpg" alt="River Rafting Rapids" style="width: 100%; height: 250px; object-fit: cover; border-radius: 18px; margin-bottom: 1.5rem; transition: transform 0.5s ease;">
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, #ff6b35, #ffd700, #00bcd4); box-shadow: 0 0 20px rgba(255,107,53,0.5);"></div>
+        <i class="fas fa-paw" style="font-size: 4rem; color: green; margin-bottom: 1.5rem;"></i>
+        <h3 style="font-size: 1.8rem; color: #1e3d59; margin-bottom: 1rem; font-weight: 700;">Jungle Safari</h3>
+        <p style="color: #64748b; font-size: 1.1rem; line-height: 1.7; margin-bottom: 1.5rem;">Spot tigers, elephants, and rare birds in Jim Corbett or Ranthambore with guided forest safaris and eco-stays.</p>
+      </div>
+
+<!-- Adventure 5: Glacier Walk -->
+<div class="adventure-card" style="background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); padding: 2.5rem; border-radius: 25px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.12); position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.4); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform: translateY(40px) scale(0.98); opacity: 0; animation: adventureSlideUp 1s 0.6s ease forwards;">
+  <img src="https://cdn.sanity.io/images/dws6q1nc/production/d3eb5c136fc1dd561f26b487635a16a3df8fff97-2500x1391.jpg?q=75&fit=max&auto=format&w=3840" alt="Glacier Walk" style="width: 100%; height: 250px; object-fit: cover; border-radius: 18px; margin-bottom: 1.5rem;">
+  <div style="position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, #ff6b35, #ffd700, #00bcd4);"></div>
+  <i class="fas fa-snowflake" style="font-size: 4rem; color: #00c6ff; margin-bottom: 1.5rem;"></i>
+  <h3 style="font-size: 1.8rem; color: #1e3d59; margin-bottom: 1rem; font-weight: 700;">Glacier Walk</h3>
+  <p style="color: #64748b; font-size: 1.1rem; line-height: 1.7;">Walk on real glaciers with expert guides, ice caves, safety gear and climate learning tours.</p>
+</div>
+
+<!-- Adventure 6: Underwater Scooter Riding -->
+<div class="adventure-card" style="background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); padding: 2.5rem; border-radius: 25px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.12); position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.4); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform: translateY(40px) scale(0.98); opacity: 0; animation: adventureSlideUp 1s 0.6s ease forwards;">
+  
+  <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1b/6d/37/b0/caption.jpg?w=1200&h=-1&s=1" 
+       alt="Underwater Scooter Riding" 
+       style="width: 100%; height: 250px; object-fit: cover; border-radius: 18px; margin-bottom: 1.5rem; transition: transform 0.5s ease;">
+  <div style="position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, #ff6b35, #ffd700, #00bcd4); box-shadow: 0 0 20px rgba(0,188,212,0.5);"></div>
+  <i class="fas fa-subway" style="font-size: 4rem; color: #ffd700; margin-bottom: 1.5rem; filter: drop-shadow(0 10px 20px rgba(0,188,212,0.3));"></i>
+  <h3 style="font-size: 1.8rem; color: #1e3d59; margin-bottom: 1rem; font-weight: 700;">Underwater Scooter Ride</h3>
+  <p style="color: #64748b; font-size: 1.1rem; line-height: 1.7; margin-bottom: 1.5rem;">
+    Glide effortlessly beneath the ocean underwater electric scooters — explore coral reefs, fish, and marine life safely.
+  </p>
+</div>
+    </div>
+  </div>
+</section>
+
+<style>
+@keyframes adventureSlideUp {
+  0% { opacity: 0; transform: translateY(50px) scale(0.9) rotateX(-10deg); }
+  50% { opacity: 0.7; transform: translateY(15px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotateX(0deg); }
+}
+.adventure-card:hover {
+  transform: translateY(-20px) scale(1.05) !important;
+  box-shadow: 0 45px 100px rgba(0,0,0,0.25), 0 0 40px rgba(0,188,212,0.4) !important;
+}
+.adventure-card:hover img {
+  transform: scale(1.1);
+}
+@media (max-width: 768px) {
+  .adventure-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+</style>
+
+<script>
+function scrollToContact() {
+  document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+}
+// Stagger animations on load
+document.querySelectorAll('.adventure-card').forEach((card, index) => {
+  card.style.animationDelay = `${index * 0.2}s`;
+});
+</script>
+
+    
+    <!-- ===== WHAT MAKES US DIFFERENT SECTION ===== -->
+<section class="what-makes-us" style="padding: 80px 0; background: white;">
+  <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+    <div style="text-align: center; margin-bottom: 60px;">
+      <h2 style="font-size: 2.9rem; font-weight: 700; color: #1e3d59; margin-bottom: 1rem;">What Makes Us Different ?</h2>
+      <p style="font-size: 1.2rem; color: #64748b; max-width: 600px; margin: 0 auto; line-height: 1.7;">Discover why thousands of travelers choose WanderTours for their dream vacations</p>
+    </div>
+    
+    <div class="difference-grid">
+      <div class="difference-card">
+        <div class="difference-icon">✈️</div>
+        <h3>250+ Destinations</h3>
+        <p>From Maldives beaches to Himalayan treks, we cover every corner of the globe with exclusive itineraries you won't find anywhere else.</p>
+      </div>
+      
+      <div class="difference-card">
+        <div class="difference-icon">⭐</div>
+        <h3>98% Satisfaction</h3>
+        <p>Our travelers rate us higher than any other agency. Your perfect trip is guaranteed or we make it right - no questions asked.</p>
+      </div>
+      
+      <div class="difference-card">
+        <div class="difference-icon">🛡️</div>
+        <h3>100% Secure Booking</h3>
+        <p>Bank-level encryption, 24/7 trip monitoring, and ₹10M travel insurance included in every package automatically.</p>
+      </div>
+      
+      <div class="difference-card">
+        <div class="difference-icon">⚡</div>
+        <h3>Lightning Fast Response</h3>
+        <p>Email replies within 2 hours, WhatsApp replies within 5 minutes, 24x7 emergency helpline - we're always there when you need us.</p>
+      </div>
+      
+      <div class="difference-card">
+        <div class="difference-icon">💰</div>
+        <h3>Price Beat Guarantee</h3>
+        <p>Find a better price anywhere? We'll beat it by 10% + give you ₹5000 bonus credit for your next trip.</p>
+      </div>
+      
+      <div class="difference-card">
+        <div class="difference-icon">🎯</div>
+        <h3>Personal Travel Concierge</h3>
+        <p>Dedicated expert assigned to you from booking till you return home. Your personal trip architect for perfect customization.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER SUCCESS STORIES - Emotional Carousel -->
+<section class="customer-stories" style="padding: 100px 0; background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, rgba(30,61,89,0.03) 100%); position: relative; overflow: hidden;">
+  <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+   
+    <!-- Header -->
+    <div style="text-align: center; margin-bottom: 5rem;">
+      <h2 class="section-title" style="font-size: clamp(2.5rem, 5vw, 3.5rem); color: #1e3d59; font-weight: 800; margin-bottom: 1rem; background: linear-gradient(135deg, #1e3d59 0%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Journey Snapshots</h2>
+      <p class="section-subtitle" style="font-size: 1.25rem; color: #64748b; max-width: 600px; margin: 0 auto 2rem; line-height: 1.7;">Real travelers celebrating their dream trips, awards won, and heartfelt gifts received</p>
+    </div>
+
+
+    <!-- Main Carousel -->
+    <div class="stories-carousel" style="position: relative; max-width: 900px; margin: 0 auto; height: 500px;">
+     
+      <!-- Story 1: Golden Wedding Anniversary Gift -->
+      <div class="story-card active" style="position: absolute; inset: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(25px); border-radius: 30px; padding: 3rem; text-align: center; box-shadow: 0 40px 100px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.5); transform: translateY(50px) scale(0.9); opacity: 0; transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); animation: storySlideIn 1s ease forwards;">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=85" alt="Golden Anniversary Couple" style="width: 180px; height: 180px; border-radius: 50%; object-fit: cover; margin: 0 auto 2rem; border: 6px solid rgba(255,215,0,0.3); box-shadow: 0 15px 40px rgba(255,215,0,0.3);">
+        <div style="position: absolute; top: 20px; left: 20px; background: linear-gradient(135deg, #ffd700, #ffed4e); padding: 0.8rem 1.5rem; border-radius: 25px; font-weight: 700; color: #1e3d59; font-size: 1.1rem; box-shadow: 0 10px 25px rgba(255,215,0,0.4);">❤️ Special Gift</div>
+        <h3 style="font-size: 2rem; color: #1e3d59; margin-bottom: 1rem; font-weight: 800;">Golden Anniversary Gift</h3>
+        <p style="color: #64748b; font-size: 1.15rem; line-height: 1.8; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">"For our 50th anniversary, WanderTours made Kashmir magical! So grateful, we gifted them this gold plaque as token of our love."</p>
+        <div style="display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 1rem;">
+          <i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i>
+          <i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i>
+          <i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i>
+          <i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i>
+          <i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i>
+        </div>
+      </div>
+
+
+      <!-- Story 2: Vietnam Airlines Top Agent Award -->
+      <div class="story-card" style="position: absolute; inset: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(25px); border-radius: 30px; padding: 3rem; text-align: center; box-shadow: 0 40px 100px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.5); transform: translateX(100%); opacity: 0; transition: all 0.8s ease;">
+      <img src="https://www.onboardhospitality.com/wp-content/uploads/2024/10/ANA-Award_resized.png" alt="Golden Anniversary Couple" style="width: 180px; height: 180px; border-radius: 50%; object-fit: cover; margin: 0 auto 2rem; border: 6px solid rgba(255,215,0,0.3); box-shadow: 0 15px 40px rgba(255,215,0,0.3);">
+        <div style="position: absolute; top: 20px; right: 20px; background: linear-gradient(135deg, #00bcd4, #1e3d59); padding: 0.8rem 1.5rem; border-radius: 25px; font-weight: 700; color: white; font-size: 1.1rem; box-shadow: 0 10px 25px rgba(0,188,212,0.4);">🏆 International Award</div>
+        <h3 style="font-size: 2rem; color: #1e3d59; margin-bottom: 1rem; font-weight: 800;">Vietnam Airlines Award</h3>
+        <p style="color: #64748b; font-size: 1.15rem; line-height: 1.8; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">"Proudly received 'Top Sales Agent India 2025' from Vietnam Airlines! Our team's hard work recognized globally."</p> 
+        <div style="display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 1rem;">
+          <i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i><i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i><i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i><i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i><i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i>
+        </div>
+      </div>
+
+
+      <!-- Story 3: Corporate Client Handmade Gift -->
+      <div class="story-card" style="position: absolute; inset: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(25px); border-radius: 30px; padding: 3rem; text-align: center; box-shadow: 0 40px 100px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.5); transform: translateX(100%); opacity: 0; transition: all 0.8s ease;">
+      <img src="https://thumbs.dreamstime.com/b/business-professional-expresses-gratitude-formal-attire-thank-you-message-corporate-setting-dark-suit-striped-tie-356660786.jpg" alt="Golden Anniversary Couple" style="width: 180px; height: 180px; border-radius: 50%; object-fit: cover; margin: 0 auto 2rem; border: 6px solid rgba(255,215,0,0.3); box-shadow: 0 15px 40px rgba(255,215,0,0.3);">
+        <div style="position: absolute; top: 20px; left: 20px; background: linear-gradient(135deg, #4caf50, #81c784); padding: 0.8rem 1.5rem; border-radius: 25px; font-weight: 700; color: white; font-size: 1.1rem; box-shadow: 0 10px 25px rgba(76,175,80,0.4);">🎁 Client Gift</div>
+        <h3 style="font-size: 2rem; color: #1e3d59; margin-bottom: 1rem; font-weight: 800;">Corporate Gratitude</h3>
+        <p style="color: #64748b; font-size: 1.15rem; line-height: 1.8; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">"TechCorp gifted us this custom crystal globe after flawless 50-employee Dubai trip! Their handwritten thank you note melted our hearts."</p>
+        <div style="display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 1rem;">
+          <i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i><i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i><i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i><i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i><i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i>
+        </div>
+      </div>
+
+
+<!-- Story 4: Family Reunion Handmade Quilt -->
+      <div class="story-card" style="position: absolute; inset: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(25px); border-radius: 30px; padding: 3rem; text-align: center; box-shadow: 0 40px 100px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.5); transform: translateX(100%); opacity: 0; transition: all 0.8s ease;">
+        <img src="https://karmahill.com/wp-content/uploads/2018/06/Maui-Family-Reunion-Portrait_0004.jpg" alt="Golden Anniversary Couple" style="width: 180px; height: 180px; border-radius: 50%; object-fit: cover; margin: 0 auto 2rem; border: 6px solid rgba(255,215,0,0.3); box-shadow: 0 15px 40px rgba(255,215,0,0.3);">
+        <div style="position: absolute; top: 20px; left: 20px; background: linear-gradient(35deg,#ffd700, #ffed4e); padding: 0.8rem 1.5rem; border-radius: 25px; font-weight: 700; color: white; font-size: 1.1rem; box-shadow: 0 10px 25px rgba(76,175,80,0.4);">🧵 Handmade Gift</div>
+        <h3 style="font-size: 2rem; color: #1e3d59; margin-bottom: 1rem; font-weight: 800;">Family Reunion Magic</h3>
+        <p style="color: #64748b; font-size: 1.15rem; line-height: 1.8; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">"Goa family reunion for 25 members! Grandma handmade quilt with everyone's name."</p>
+        <div style="display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 1rem;">
+          <i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i><i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i><i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i><i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i><i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i>
+        </div>
+      </div>
+
+
+<!-- Story 5: TripAdvisor Travelers' Choice -->
+      <div class="story-card" style="position: absolute; inset: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(25px); border-radius: 30px; padding: 3rem; text-align: center; box-shadow: 0 40px 100px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.5); transform: translateX(100%); opacity: 0; transition: all 0.8s ease;">
+        <img src="https://www.vedafive.com/wp-content/uploads/2025/04/Veda5-Tripadvisor-Travelers-Choice-Best-of-the-Best-2024-Veda5-Rishikesh-Kerala-Goa-Ayurveda-Yoga-Retreats-India.png" alt="Golden Anniversary Couple" style="width: 180px; height: 180px; border-radius: 50%; object-fit: cover; margin: 0 auto 2rem; border: 6px solid rgba(255,215,0,0.3); box-shadow: 0 15px 40px rgba(255,215,0,0.3);">
+        <div style="position: absolute; top: 20px; left: 20px; background: linear-gradient(135deg, #00bcd4, #1e3d59); padding: 0.8rem 1.5rem; border-radius: 25px; font-weight: 700; color: white; font-size: 1.1rem; box-shadow: 0 10px 25px rgba(76,175,80,0.4);">⭐ Travelers' Choice</div>
+        <h3 style="font-size: 2rem; color: #1e3d59; margin-bottom: 1rem; font-weight: 800;">TripAdvisor Top 10%</h3>
+        <p style="color: #64748b; font-size: 1.15rem; line-height: 1.8; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">"Ranked Top 10% worldwide by TripAdvisor Travelers' Choice 2024! 5000+ reviews."</p>
+        <div style="display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 1rem;">
+          <i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i><i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i><i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i><i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i><i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i>
+        </div>
+      </div>
+
+
+<!-- Story 6: School Group Custom Trophy -->
+      <div class="story-card" style="position: absolute; inset: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(25px); border-radius: 30px; padding: 3rem; text-align: center; box-shadow: 0 40px 100px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.5); transform: translateX(100%); opacity: 0; transition: all 0.8s ease;">
+        <img src="https://cititimes.com/wp-content/uploads/2026/01/criticschoicefeatured-001.jpg?w=1000" alt="Golden Anniversary Couple" style="width: 180px; height: 180px; border-radius: 50%; object-fit: cover; margin: 0 auto 2rem; border: 6px solid rgba(255,215,0,0.3); box-shadow: 0 15px 40px rgba(255,215,0,0.3);">
+        <div style="position: absolute; top: 20px; left: 20px; background: linear-gradient(135deg, #4caf50, #81c784); padding: 0.8rem 1.5rem; border-radius: 25px; font-weight: 700; color: white; font-size: 1.1rem; box-shadow: 0 10px 25px rgba(76,175,80,0.4);">🏆 Student Award</div>
+        <h3 style="font-size: 2rem; color: #1e3d59; margin-bottom: 1rem; font-weight: 800;">Students' Choice Award</h3>
+        <p style="color: #64748b; font-size: 1.15rem; line-height: 1.8; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">"100 students from Pune school made custom trophy: 'Best Tour Company Ever!"</p>
+        <div style="display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 1rem;">
+          <i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i><i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i><i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i><i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i><i class="fas fa-star" style="color: #ffd700; font-size: 1.4rem;"></i>
+        </div>
+        <div style="font-size: 1rem; color: #00bcd4; font-weight: 600;">St. Xavier's School | 2026</div>
+      </div>
+    </div>
+
+
+    <!-- Navigation Dots -->
+    <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 3rem;">
+      <div class="story-dot active" style="width: 14px; height: 14px; border-radius: 50%; background: #00bcd4; cursor: pointer; transition: all 0.3s ease;"></div>
+      <div class="story-dot" style="width: 14px; height: 14px; border-radius: 50%; background: rgba(0,188,212,0.3); cursor: pointer; transition: all 0.3s ease;"></div>
+      <div class="story-dot" style="width: 14px; height: 14px; border-radius: 50%; background: rgba(0,188,212,0.3); cursor: pointer; transition: all 0.3s ease;"></div>
+      <div class="story-dot" style="width: 14px; height: 14px; border-radius: 50%; background: rgba(0,188,212,0.3); cursor: pointer; transition: all 0.3s ease;"></div>
+      <div class="story-dot" style="width: 14px; height: 14px; border-radius: 50%; background: rgba(0,188,212,0.3); cursor: pointer; transition: all 0.3s ease;"></div>
+      <div class="story-dot" style="width: 14px; height: 14px; border-radius: 50%; background: rgba(0,188,212,0.3); cursor: pointer; transition: all 0.3s ease;"></div>
+    </div>
+  </div>
+</section>
+
+
+<style>
+@keyframes storySlideIn {
+  0% { opacity: 0; transform: translateY(50px) scale(0.9); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.story-card.active { transform: translateX(0) scale(1) !important; opacity: 1 !important; z-index: 2; }
+.story-card:not(.active) { transform: translateX(100%) scale(0.95); opacity: 0.7; }
+.story-dot.active { transform: scale(1.3); background: #ffd700 !important; box-shadow: 0 0 15px rgba(255,215,0,0.5); }
+@media (max-width: 768px) {
+  .stories-carousel { height: 450px; }
+  .story-card { padding: 2rem !important; }
+}
+</style>
+
+
+<script>
+let currentStory = 0;
+const stories = document.querySelectorAll('.story-card');
+const dots = document.querySelectorAll('.story-dot');
+
+
+function showStory(index) {
+  stories.forEach((story, i) => {
+    story.classList.toggle('active', i === index);
+  });
+  dots.forEach((dot, i) => {
+    dot.classList.toggle('active', i === index);
+  });
+  currentStory = index;
+}
+
+
+// Auto carousel
+setInterval(() => {
+  const next = (currentStory + 1) % 6;
+  showStory(next);
+}, 5000);
+
+
+// Dot navigation
+dots.forEach((dot, index) => {
+  dot.addEventListener('click', () => showStory(index));
+});
+</script>
+
+
+
+  <section id="reviews" class="reviews section">
+  <div class="container">
+    <h2 class="section-title">What Customers Say !</h2>
+
+    <div class="reviews-slider">
+
+      <div class="review-card active">
+        <img src="https://plus.unsplash.com/premium_photo-1689977968861-9c91dbb16049?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bWFsZSUyMHBpY3R1cmV8ZW58MHx8MHx8fDA%3D" alt="Rohit">
+        <div class="review-header">
+          <h4>Rohit S.</h4>
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+        </div>
+        <p>
+          “We were a group of 10, and WanderTours & Travels handled everything
+          smoothly—hotels, transportation, and guided tours. Loved it!”
+        </p>
+      </div>
+
+      <div class="review-card">
+        <img src="https://img.freepik.com/free-photo/young-woman-wearing-embroidered-shirt_23-2149394301.jpg" alt="Pooja">
+        <div class="review-header">
+          <h4>Pooja M.</h4>
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+        </div>
+        <p>
+          “WanderTours & Travels made my dream vacation come true!
+          Highly recommended!”
+        </p>
+      </div>
+
+      <div class="review-card">
+        <img src="https://t4.ftcdn.net/jpg/02/14/74/61/360_F_214746128_31JkeaP6rU0NzzzdFC4khGkmqc8noe6h.jpg" alt="Arjun">
+        <div class="review-header">
+          <h4>Arjun K.</h4>
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+        </div>
+        <p>
+          “From start to finish, everything was professionally handled.
+          Loved the personalized touch!”
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- ALL Original Features -->
+  <section id="features" class="section">
+    <div class="container">
+      <h2 class="section-title">Agency Features</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-award"></i></div>
+          <h3>Best Prices</h3>
+          <p>Guaranteed lowest rates across airlines & hotels</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-headset"></i></div>
+          <h3>24/7 Support</h3>
+          <p>Expert assistance available round the clock</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Secure Booking</h3>
+          <p>SSL protected transactions with instant confirmation</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>Mobile App</h3>
+          <p>Manage bookings on iOS & Android devices</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-clock"></i></div>
+          <h3>Instant Booking</h3>
+          <p>Confirmations within 60 seconds of payment</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-globe"></i></div>
+          <h3>Global Reach</h3>
+          <p>150+ countries, 500+ airlines, 1M+ hotels</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL Original Certifications -->
+  <section id="certifications" class="certifications section">
+    <div class="container">
+      <h2 class="section-title" style="color:white;">Our Certifications</h2>
+      <div class="certifications-grid">
+        <div class="cert-card">
+          <img src="https://3.imimg.com/data3/PP/SR/MY-1714802/iata-uftaa-travel-tourism-courses.jpg"  alt="IATA Certified">
+          <h4>Member of IATA</h4>
+        </div>
+        <div class="cert-card">
+          <img src="https://www.taxaj.com/files/Images/Sample%20SPC%209001.jpg" alt="ISO Certification">
+          <h4>ISO 9001:2015 Certified</h4>
+        </div>
+        <div class="cert-card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRY6YTs7kCPMicJBpzsiOpVA-R5AkVgXAZMwg&s" alt="Govt. Registered">
+          <h4>Govt. of India Registered</h4>
+        </div>
+        <div class="cert-card">
+          <img src="https://har-production-assets.s3.amazonaws.com/variants/USMexLKandQoUPH92RHBsPEh/bf15e1fa2ab7bef67faf07c8849cb6ba2ac42e07828cd811c90f37bb92a2e91e.png" alt="5-Star Rated">
+          <h4>5-star Rated on TravelAdvisor</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL Original Highlights -->
+  <section id="highlights" class="section" style="background:#f8f7fa;">
+    <div class="container">
+      <h2 class="section-title">Why Choose Us?</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Trusted Agency</h3>
+          <p>Years of experience and thousands of happy travelers worldwide.</p>
+        </div>
+        <div class="service-card">
+          <h3>Affordable Packages</h3>
+          <p>Best deals for premium experiences without breaking your budget.</p>
+        </div>
+        <div class="service-card">
+          <h3>Exclusive Destinations</h3>
+          <p>Access to unique and off-the-beaten-path destinations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL Original CTA -->
+  <div class="cta section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Ready to Start Your Adventure?</h2>
+        <p>Get your free personalized travel quote today.</p>
+        <div class="cta-buttons">
+          <a href="contact1.html" class="btn-outline btn-large">Let's Plan Your Trip</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALL Original Footer -->
+  <footer id="contact" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>WanderTours & Travels</h3>
+          <p>Your trusted partner for premium travel experiences worldwide.<br>+91 8446294067 | +91 9146116680</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html"><i class="fas fa-angle-right"></i> Home</a></li>
+            <li><a href="package.html"><i class="fas fa-angle-right"></i> Package</a></li>
+            <li><a href="destinations.html"><i class="fas fa-angle-right"></i> Destination</a></li>
+            <li><a href="about.html"><i class="fas fa-angle-right"></i> About</a></li>
+            <li><a href="services.html"><i class="fas fa-angle-right"></i> Services</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <ul>
+            <li><i class="fas fa-phone"></i> +91 8446294067</li>
+            <li><i class="fas fa-phone"></i> +91 9146116680</li>
+            <li><i class="fas fa-envelope"></i> info@wandertours.com</li>
+            <li><i class="fas fa-map"></i> Pune, Maharashtra, India - 411052</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Office Hours</h4>
+          <ul>
+            <li>Monday - Friday: 9AM - 8PM</li>
+            <li>Saturday: 10AM - 6PM</li>
+            <li>Sunday: 11AM - 5PM</li>
+            <li>24/7 Emergency Support</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Created by <span style="color:#00bcd4;">Sakshi Borlepwar & Pratiksha Sable</span> | All rights reserved! © 2026</p>
+      </div>
+    </div>
+  </footer>
+<!-- WhatsApp Float -->
+    <a href="https://wa.me/918446294067" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+<!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    // AOS Animation
+    AOS.init({ duration: 1000, once: true });
+
+
+    // Preloader
+    window.addEventListener('load', () => {
+      document.querySelector('.preloader').style.opacity = '0';
+      setTimeout(() => {
+        document.querySelector('.preloader').style.display = 'none';
+      }, 500);
+    });
+
+
+    // Original Authentication (ALL functions preserved)
+    if (localStorage.getItem("loggedIn") !== "true") {
+      alert("Please login first!");
+      window.location.href = "/signin";
+    }
+
+
+    window.onload = () => {
+      const name = localStorage.getItem("user");
+      if (name) {
+        document.getElementById("user-name-display").innerText = "👤 Hi, " + name;
+      }
+    }
+
+
+    function logout() {
+      alert("✅ You have been successfully logged out!");
+      localStorage.removeItem('loggedIn');
+      localStorage.removeItem('currentUser');
+      localStorage.removeItem('username');
+      localStorage.removeItem('user');
+      localStorage.removeItem('displayName');
+      window.location.href = "/signin";
+    }
+
+
+    // Header scroll effect
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      if (window.scrollY > 100) {
+        header.classList.add('header-scrolled');
+      } else {
+        header.classList.remove('header-scrolled');
+      }
+    });
+
+
+    // Mobile menu
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+
+
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+      });
+    });
+
+
+    // Review slider (ALL original reviews)
+    let currentReview = 0;
+    const reviews = document.querySelectorAll('.review-card');
+    setInterval(() => {
+      reviews[currentReview].classList.remove('active');
+      currentReview = (currentReview + 1) % reviews.length;
+      reviews[currentReview].classList.add('active');
+    }, 2000);
+
+
+    // Timeline animations (ALL original)
+    const timelineCards = document.querySelectorAll('.timeline-card');
+    const timelineStyle = `
+      .timeline-wrapper { display: flex; flex-direction: column; gap: 60px; max-width: 1000px; margin: auto; }
+      .timeline-card { display: flex; flex-direction: row; align-items: center; gap: 30px; }
+      .timeline-card.reverse { flex-direction: row-reverse; }
+      .timeline-image { position: relative; width: 300px; height: 180px; overflow: hidden; border-radius: 15px; flex-shrink: 0; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+      .timeline-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+      .timeline-image:hover img { transform: scale(1.05); }
+      .timeline-icon { position: absolute; bottom: 10px; right: 10px; background: #1e3d59; color: #fff; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; font-size: 18px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+      .timeline-content { background: #fff; padding: 20px 25px; border-radius: 15px; flex: 1; box-shadow: 0 5px 20px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+      .timeline-content h3 { color: #1e3d59; margin-top: 0; }
+      .timeline-content p { margin-top: 10px; }
+      .timeline-content:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+      @media (max-width: 768px) { .timeline-card, .timeline-card.reverse { flex-direction: column; } .timeline-image { width: 100%; height: 220px; } }
+    `;
+    const style = document.createElement('style');
+    style.textContent = timelineStyle;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

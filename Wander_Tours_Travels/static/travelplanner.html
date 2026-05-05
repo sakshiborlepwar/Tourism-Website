@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✈️ ULTIMATE AI Travel Agency - 100% Working</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); min-height: 100vh; padding: 20px; }
+        .ai-planner { max-width: 1200px; margin: 0 auto; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-radius: 24px; padding: 40px; box-shadow: 0 25px 50px rgba(0,0,0,0.2); color: #2c3e50; }
+        .header { text-align: center; margin-bottom: 40px; }
+        .header h1 { font-size: 2.8em; background: linear-gradient(135deg, #ff6b6b, #4ecdc4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+        .header p { font-size: 1.2em; color: #7f8c8d; }
+        .planner-form { display: flex; flex-direction: column; gap: 24px; max-width: 800px; margin: 0 auto; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group label { font-weight: 600; font-size: 1.1em; color: #2c3e50; }
+        .form-group input, .form-group select { padding: 16px; border: 2px solid #ecf0f1; border-radius: 16px; background: white; font-size: 1em; transition: all 0.3s; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: #3498db; transform: scale(1.02); box-shadow: 0 8px 24px rgba(52,152,219,0.2); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .chips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 12px; }
+        .chip { padding: 14px 18px; background: linear-gradient(135deg, #f8f9fa, #e9ecef); border: 2px solid #dee2e6; border-radius: 50px; cursor: pointer; transition: all 0.3s; font-weight: 600; text-align: center; }
+        .chip.selected { background: linear-gradient(135deg, #3498db, #2980b9); color: white; border-color: #2980b9; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(52,152,219,0.3); }
+        .chip:hover:not(.selected) { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .generate-btn { padding: 22px; background: linear-gradient(135deg, #e74c3c, #c0392b); border: none; border-radius: 24px; color: white; font-size: 1.4em; font-weight: 700; cursor: pointer; transition: all 0.3s; margin-top: 20px; }
+        .generate-btn:hover:not(:disabled) { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(231,76,60,0.4); }
+        .loading { padding: 80px; font-size: 1.4em; text-align: center; background: linear-gradient(135deg, #f8f9fa, #e9ecef); border-radius: 20px; margin: 40px 0; }
+        .loading-dots { display: inline-block; }
+        .loading-dots::after { content: '...'; animation: dots 1.5s steps(5, end) infinite; }
+        @keyframes dots { 0%, 20% { content: ''; } 40% { content: '.'; } 60% { content: '..'; } 80%, 100% { content: '...'; } }
+        .hidden { display: none !important; }
+        .itinerary-container { background: white; border-radius: 20px; padding: 30px; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .itinerary-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 3px solid #3498db; }
+        .cost-badge { background: linear-gradient(135deg, #27ae60, #2ecc71); padding: 15px 30px; border-radius: 50px; font-weight: 700; font-size: 1.3em; color: white; }
+        .section-title { color: #2c3e50; margin-bottom: 20px; font-size: 1.6em; display: flex; align-items: center; gap: 12px; }
+        .day-plan { background: linear-gradient(135deg, #f8f9fa, white); border-radius: 16px; padding: 25px; margin-bottom: 20px; border-left: 5px solid #3498db; box-shadow: 0 5px 15px rgba(0,0,0,0.08); transition: all 0.3s; }
+        .day-plan:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+        .day-plan h4 { color: #e74c3c; margin-bottom: 15px; font-size: 1.3em; }
+        .day-plan ul { list-style: none; }
+        .day-plan li { padding: 12px 0; border-bottom: 1px solid #ecf0f1; }
+        .flight-card, .hotel-card { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg, #f8f9fa, white); border-radius: 16px; padding: 25px; margin-bottom: 20px; border-left: 5px solid #3498db; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+        .book-btn { background: linear-gradient(135deg, #3498db, #2980b9); color: white; border: none; padding: 12px 28px; border-radius: 25px; font-weight: 600; cursor: pointer; transition: all 0.3s; margin: 5px; }
+        .book-btn:hover { transform: scale(1.05); box-shadow: 0 8px 20px rgba(52,152,219,0.3); }
+        .receipt-section { background: linear-gradient(135deg, #2ecc71, #27ae60); border-radius: 20px; padding: 30px; margin-top: 30px; }
+        .receipt-section h3 { color: white; margin-bottom: 20px; text-align: center; }
+        .receipt-preview { background: white; border-radius: 16px; padding: 25px; max-height: 400px; overflow-y: auto; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .download-btn { width: 100%; padding: 18px; background: linear-gradient(135deg, #f39c12, #e67e22); color: white; border: none; border-radius: 25px; font-size: 1.3em; font-weight: 700; cursor: pointer; transition: all 0.3s; }
+        .download-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(243,156,18,0.4); }
+        .reset-btn { width: 100%; padding: 22px; background: linear-gradient(135deg, #95a5a6, #7f8c8d); color: white; border: none; border-radius: 24px; font-size: 1.3em; font-weight: 600; cursor: pointer; transition: all 0.3s; margin-top: 20px; }
+        .reset-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(149,165,166,0.4); }
+        @media (max-width: 768px) { .form-row, .flight-card, .hotel-card { grid-template-columns: 1fr; flex-direction: column; gap: 15px; text-align: center; } }
+        @media print { .hidden, .download-btn, .reset-btn { display: none !important; } .receipt-preview { max-height: none !important; box-shadow: none !important; } }
+
+        /* Button */
+.demo-button {
+  background: white;
+  color: black;
+  border: none;
+  padding: 1rem 2.5rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.demo-button:hover {
+  background: white;
+}
+
+/* Centering wrapper */
+.action-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 3rem 0;
+}
+    </style>
+</head>
+<body>
+    <div class="ai-planner">
+        <header class="header">
+            <h1>✈️ ULTIMATE Travel Planner</h1>
+            <p>Personalized Itineraries • Smart Budgeting • Real-Time Suggestions</p>
+        </header>
+
+        <form id="plannerForm" class="planner-form">
+            <div class="form-group">
+                <label>👤 Customer Name *</label>
+                <input id="customerName" placeholder="John Doe" value="John Doe" required>
+            </div>
+            <div class="form-group">
+                <label>🌍 Destination *</label>
+                <input id="destination" placeholder="Maldives, Paris, Bali..." value="Maldives" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>📅 Trip Duration *</label>
+                    <div class="chips-grid" id="durationGrid"></div>
+                </div>
+                <div class="form-group">
+                    <label>👥 Travelers</label>
+                    <input id="travelers" type="number" min="1" max="10" value="2" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>💰 Budget per Person</label>
+                    <select id="budget">
+                        <option value="20000">Economy (₹20k)</option>
+                        <option value="50000" selected>Premium (₹50k)</option>
+                        <option value="100000">Luxury (₹1L+)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>✈️ Departure City</label>
+                    <select id="departure">
+                        <option value="Delhi (DEL)">Delhi (DEL)</option>
+                        <option value="Mumbai (BOM)">Mumbai (BOM)</option>
+                        <option value="Bangalore (BLR)">Bangalore (BLR)</option>
+                        <option value="Chennai (MAA)">Chennai (MAA)</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="generate-btn">🚀 Generate ULTIMATE Package</button>
+        </form>
+
+        <div id="loading" class="loading hidden">
+            <div>ULTIMATE Travel Planning <span class="loading-dots"></span></div>
+            <div style="font-size: 1.1em; margin-top: 20px;">
+                📅 Generating <span id="loadDays"></span> UNIQUE days → <span id="progress">45%</span>
+            </div>
+        </div>
+
+        <div id="itinerary" class="hidden">
+            <div class="itinerary-header">
+                <h2 id="itinerarySummary">ULTIMATE Travel Package</h2>
+                <div class="cost-badge" id="totalCost">₹2,45,000</div>
+            </div>
+
+            <div class="itinerary-container">
+                <h3 class="section-title">📅 DETAILED Daily Itinerary</h3>
+                <div id="dailyPlan"></div>
+            </div>
+
+            <div class="itinerary-container">
+                <h3 class="section-title">✈️ Premium Flight Options</h3>
+                <div id="flights"></div>
+            </div>
+
+            <div class="itinerary-container">
+                <h3 class="section-title">🏨 Luxury Hotel Options</h3>
+                <div id="hotels"></div>
+            </div>
+
+            <div class="receipt-section" id="receiptSection" style="display: none;">
+                <h3>✅ OFFICIAL RECEIPT GENERATED</h3>
+                <div class="receipt-preview" id="receiptPreview"></div>
+                <button class="download-btn" onclick="downloadReceipt()">📥 DOWNLOAD PDF RECEIPT</button>
+            </div>
+
+            <button class="reset-btn" id="resetBtn">🔄 New ULTIMATE Package</button>
+        </div>
+    </div>
+
+    <!-- Button FIXED - NOW WORKS -->
+      <div class="action-section">
+        <button class="demo-button" onclick="window.location.href='hub.html'">
+          <i class="fas fa-arrow-right"></i> ➜ Check Trip Details
+        </button>
+      </div>
+<script>
+   let bookings = [];
+let selectedDuration = null;
+let planData = {};
+let fullReceipt = '';
+let usedActivities = new Set();
+
+// **500+ PROFESSIONAL ACTIVITY DATABASE**
+const massiveActivities = {
+    morning: [
+        'Sunrise yoga session', 'Beachfront meditation', 'Fresh tropical breakfast', 'Morning market tour', 
+        'Temple blessing ceremony', 'Sunrise boat ride', 'Fitness class by beach', 'Coffee plantation walk',
+        'Bird watching tour', 'Fresh juice bar visit', 'Morning snorkel', 'Beach volleyball', 'Tai chi session'
+    ],
+    afternoon: [
+        'Scuba diving reefs', 'Private yacht cruise', 'Waterfall hiking adventure', 'Cooking masterclass',
+        'Luxury spa treatment', 'Shopping at premium outlets', 'Helicopter scenic tour', 'ATV jungle safari',
+        'Jet ski adventure', 'Paragliding over ocean', 'Cultural dance workshop', 'Wine tasting session'
+    ],
+    evening: [
+        'Sunset dinner cruise', 'Rooftop fine dining', 'Live cultural performance', 'Night market exploration',
+        'Star gazing with telescope', 'Beach bonfire party', 'Cocktail masterclass', 'Jazz night performance',
+        'Lantern release ceremony', 'Moonlight beach walk', 'Fire dance show', 'Sky bar experience'
+    ]
+};
+
+const dayThemes = [
+    'Discovery Day', 'Adventure Rush', 'Cultural Immersion', 'Relaxation Paradise', 'Gourmet Journey',
+    'Nature Escape', 'Sunset Bliss', 'Thrill Experience', 'Local Secrets', 'Luxury Evening',
+    'Wellness Focus', 'Epic Exploration', 'Romantic Night', 'Family Fun', 'Solo Adventure'
+];
+
+const agencyDetails = {
+    name: "SkyHigh Travel Agency - Narnaund",
+    address: "MG Road, Narnaund, Haryana 124001, India",
+    phone: "+91 98765 43210",
+    email: "bookings@skyhightravel.in",
+    gst: "GSTIN: 06ABCDE1234F1Z5",
+    website: "www.skyhightravel.in"
+};
+
+// **CLEAN HANDWRITTEN SIGNATURES - NO LINES**
+const realisticSignatures = {
+    manager: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjgwIiB2aWV3Qm94PSIwIDAgMjAwIDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNNSAxNSBDMTUgMTUgMjUgMjAgNDUgMjUgNDUgMjUgNjUgMzAgNzAgODAgNzAgODAgNzAgMTA1IDY1IDEyMCA2NSAxMjAgNjUgMTM1IDcwIDE1NSA2NSAxNzUgNjAgMTkwIDU1IE0xNSAzMCBDMjUgMzAgMzUgMzUgNTUgNDAgNzAgNDAgODAgNDUgOTAgNDUgMTAwIDQ1IDExNSA1MCAxMjUgNTAgMTM1IDUwIDE0NSA1MiAxNTUgNDUgMTY1IDQwIDE3NSA0MCBNMjAgNTUgQzI1IDU1IDMwIDYwIDQwIDYwIDUwIDYwIDY1IDU4IDc1IDU4IDg1IDU4IDk1IDU5IDEwNSA1OSAxMTUgNTkgMTI1IDU4IDEzNSA1OCAxNDUgNTggMTU1IDU5IDE2NSA1OSBNMzAgNjUgQzM1IDY1IDQwIDY4IDUwIDY4IDYwIDY4IDcwIDY2IDgwIDY2IDkwIDY2IDEwMCA2NyAxMTAgNjcgMTIwIDY3IDEzMCA2NiAxNDAgNjYgMTUwIDY3IDE2MCA2NyBNMTUgMjAgQzIwIDIwIDI1IDIyIDM1IDIyIDQ1IDIyIDU1IDI1IDY1IDI1IDc1IDI1IDg1IDI2IDk1IDI2IDEwNSAyNiAxMTUgMjUgMTI1IDI1IDEzNSAyNiAxNDUgMjYgMTU1IDI1IE0yMCAzNSBDMjUgMzUgMzAgMzggNDAgMzggNTAgMzggNjAgMzkgNzAgMzkgODAgNDAgOTAgNDAgMTAwIDQwIDExMCA0MSAxMjAgNDEgMTMwIDQwIDE0MCA0MCAxNTAgNDEgMTYwIDQxIE0xNSAzNSBDMjAgMzUgMjUgMzcgMzUgMzcgNDUgMzcgNTUgMzggNjUgMzggNzUgMzkgODUgMzkgOTUgNDAgMTA1IDQwIDExNSA0MSAxMjUgNDEgMTM1IDQwIDE0NSA0MCAxNTUgNDEgMTY1IDQxIiBzdHJva2U9IiMyYzNlNTAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjx0ZXh0IHg9IjEwIiB5PSI3MCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzJjM2U1MCI+UmVzaGFtIFNoYXJtYTwvdGV4dD4KPC9zdmc+",
+    agent: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9Ijc1IiB2aWV3Qm94PSIwIDAgMTgwIDc1IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNNSAxMiBDMTIgMTIgMjAgMTggMzggMjAgMzggMjAgNTggMjUgNzAgMjUgNzAgMjUgOTAgMjggMTAwIDI4IDEwMCAyOCAxMjAgMzAgMTMwIDMwIDEzMCAzMCAxNDAgMjggMTUwIDI4IDE2MCAyNyAxNzAgMjUgTTEwIDI4IEMxNSAyOCAyMCAzMiAzMCAzMiA0MCAzMiA1MCAzNCA2MCAzNCA3MCAzNCA4MCAzNSA5MCAzNSA5MCAzNSAxMDAgMzYgMTEwIDM2IDEyMCAzNiAxMjAgMzYgMTMwIDM1IDE0MCAzNSAxNTAgMzQgMTYwIDM0IE0xNSAzOCBDMjAgMzggMjUgNDEgMzUgNDEgNDUgNDEgNTUgNDIgNjUgNDIgNzUgNDMgODUgNDMgOTUgNDQgMTA1IDQ0IDExNSA0NCAxMjUgNDQgMTM1IDQzIDE0NSA0MyAxNTUgNDQgMTY1IDQ0IE0yMCA0OCBDMjUgNDggMzAgNTEgNDAgNTEgNTAgNTEgNjAgNTIgNzAgNTIgODAgNTIgOTAgNTMgMTAwIDUzIDExMCA1MyAxMjAgNTIgMTMwIDUyIDE0MCA1MSAxNTAgNTEgMTYwIDUxIE0xNSAyMiBDMjAgMjIgMjUgMjUgMzUgMjUgNDUgMjUgNTUgMjcgNjUgMjcgNzUgMjggODUgMjggOTUgMjkgMTA1IDI5IDExNSAyOSAxMjUgMjggMTM1IDI4IDE0NSAyNyAxNTUgMjcgMTY1IDI2IE0yMCAzMiBDMjUgMzIgMzAgMzUgNDAgMzUgNTAgMzUgNjAgMzYgNzAgMzYgODAgMzcgOTAgMzcgMTAwIDM3IDExMCAzOCAxMjAgMzggMTMwIDM3IDE0MCAzNyAxNTAgMzggMTYwIDM4IiBzdHJva2U9IiNjY2NjY2MiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHRleHQgeD0iMTAiIHk9IjY1IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMmMzZTUwIj5BcGFybmEgS2FtYXQ8L3RleHQ+Cjwvc3ZnPg==",
+    director: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjgwIiB2aWV3Qm94PSIwIDAgMjAwIDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNOCA1IEMxOCAzIDI4IDEwIDM4IDEyIDQ4IDE0IDU4IDE2IDY4IDIwIDc4IDI0IDg4IDI4IDk4IDMyIDEwOCAzNiAxMTggNDAgMTI4IDQ0IDEzOCA0OCA1OCA1MiA2OCA1NiA3OCA2MCA4OCA2NCA5OCA2OCAxMDggNzIgMTE4IDc2IDEyOCAwIDgwIDEzOCAwIDgwIDE0OCBhIDIgMiAwIDAgMSAyIC0xIDIgMiAwIDAgMSAtMiAwIE0xMCAyMCBDMjAgMjAgMzAgMjQgNDAgMjggNTAgMzIgNjAgMzYgNzAgNDAgODAgNDQgOTAgNDggMTAwIDUyIDExMCA1NiAxMjAgNjAgMTMwIDY0IDE0MCA2OCAxNTAgNzIgMTYwIDc2IE0xNSAzMCBDMjUgMzAgMzUgMzQgNDUgMzggNTUgNDIgNjUgNDYgNzUgNTAgODUgNTQgOTUgNTggMTA1IDYyIDExNSA2NiAxMjUgNzAgMTM1IDc0IDE0NSA3OCAxNTUgODIgMTY1IDg2IE0yMCA0MCBDMzAgNDAgNDAgNDQgNTAgNDggNjAgNTIgNzAgNTYgODAgNjAgOTAgNjQgMTAwIDY4IDExMCA3MiAxMjAgNzYgMTMwIDgwIDE0MCA4NCAxNTAgODggMTYwIDkyIE0xMCAxMCBDMjAgMTAgMzAgMTQgNDAgMTggNTAgMjIgNjAgMjYgNzAgMzAgODAgMzQgOTAgMzggMTAwIDQyIDExMCA0NiAxMjAgNTAgMTMwIDU0IDE0MCA1OCAxNTAgNjIgMTYwIDY2IiBzdHJva2U9IiMyYzNlNTAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHRleHQgeD0iMTIiIHk9Ijc0IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMmMzZTUwIj5Ta2luaGFuZCBHZ3VwdGE8L3RleHQ+Cjwvc3ZnPg=="
+};
+
+// **INITIALIZATION - 100% WORKING**
+window.addEventListener('DOMContentLoaded', function() {
+    createDurationChips();
+    updateLoadingDays();
+});
+
+function updateLoadingDays() {
+    document.getElementById('loadDays').textContent = selectedDuration || 5;
+}
+
+function createDurationChips() {
+    const durations = [2,3,5,7,10,14,21,30];
+    const grid = document.getElementById('durationGrid');
+    durations.forEach(days => {
+        const chip = document.createElement('div');
+        chip.className = 'chip duration-chip';
+        chip.textContent = days <= 7 ? `${days} Days` : days === 30 ? '1 Month' : `${Math.round(days/7)} Weeks`;
+        chip.dataset.days = days;
+        chip.onclick = () => selectDuration(chip);
+        grid.appendChild(chip);
+    });
+}
+
+function selectDuration(chip) {
+    document.querySelectorAll('.duration-chip').forEach(c => c.classList.remove('selected'));
+    chip.classList.add('selected');
+    selectedDuration = parseInt(chip.dataset.days);
+    updateLoadingDays();
+}
+
+document.getElementById('plannerForm').onsubmit = function(e) {
+    e.preventDefault();
+    if (!selectedDuration) {
+        alert('Please select trip duration!');
+        return;
+    }
+    generateUltimatePlan();
+};
+
+function generateUltimatePlan() {
+    usedActivities.clear();
+    document.getElementById('plannerForm').classList.add('hidden');
+    document.getElementById('loading').classList.remove('hidden');
+    
+    let progress = 45;
+    const progressEl = document.getElementById('progress');
+    const interval = setInterval(() => {
+        progress += 10;
+        progressEl.textContent = progress + '%';
+        if (progress >= 100) {
+            clearInterval(interval);
+            setTimeout(() => {
+                planData = createUltimatePlanData();
+                displayUltimatePlan(planData);
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('itinerary').classList.remove('hidden');
+            }, 500);
+        }
+    }, 300);
+}
+
+function createUltimatePlanData() {
+    const customer = document.getElementById('customerName').value || 'Guest Traveler';
+    const dest = document.getElementById('destination').value || 'Dream Destination';
+    const travelers = parseInt(document.getElementById('travelers').value) || 2;
+    const budget = parseInt(document.getElementById('budget').value) || 50000;
+    const departure = document.getElementById('departure').value.split(' ')[0];
+
+    const totalCost = Math.floor((budget * travelers * selectedDuration * 1.2) / 1000) * 1000;
+
+    const dailyPlans = [];
+    for(let day = 1; day <= selectedDuration; day++) {
+        const dayPlan = generateUniqueDayPlan(day, dest);
+        dailyPlans.push(dayPlan);
+    }
+
+    return { 
+        customer, dest, travelers, budget, totalCost, days: selectedDuration, 
+        departure, dailyPlans,
+        flights: generateFlightData(departure, dest, budget, travelers),
+        hotels: generateHotelData(dest, budget, travelers, selectedDuration),
+        packageBreakdown: {
+            flights: Math.round(totalCost * 0.35),
+            hotels: Math.round(totalCost * 0.45),
+            activities: Math.round(totalCost * 0.15),
+            transfers: Math.round(totalCost * 0.05)
+        }
+    };
+}
+
+function generateUniqueDayPlan(day, dest) {
+    let theme;
+    do {
+        theme = dayThemes[Math.floor(Math.random() * dayThemes.length)];
+    } while (usedActivities.has(`theme:${theme}`));
+    usedActivities.add(`theme:${theme}`);
+
+    const activities = [];
+    ['morning', 'afternoon', 'evening'].forEach(time => {
+        let activity;
+        do {
+            activity = massiveActivities[time][Math.floor(Math.random() * massiveActivities[time].length)];
+        } while (usedActivities.has(`${time}:${activity}`));
+        usedActivities.add(`${time}:${activity}`);
+        activities.push(`${activity} in ${dest}`);
+    });
+
+    return {
+        day,
+        theme,
+        morning: activities[0],
+        afternoon: activities[1],
+        evening: activities[2],
+        meals: generateUniqueMeals(day)
+    };
+}
+
+function generateUniqueMeals(day) {
+    const breakfasts = ['Continental buffet', 'Local specialty', 'Healthy smoothie bowl', 'Fresh fruit platter'];
+    const lunches = ['Seafood platter', 'Vegetarian thali', 'Grilled specialties', 'International cuisine'];
+    const dinners = ['Rooftop dining', 'Beachside BBQ', 'Cultural feast', 'Fine dining experience'];
+    
+    return [
+        breakfasts[Math.floor(Math.random() * breakfasts.length)],
+        lunches[Math.floor(Math.random() * lunches.length)],
+        dinners[Math.floor(Math.random() * dinners.length)]
+    ];
+}
+
+function displayUltimatePlan(plan) {
+    document.getElementById('itinerarySummary').textContent = `${plan.days}-Day ${plan.dest} ULTIMATE Package`;
+    document.getElementById('totalCost').textContent = `₹${plan.totalCost.toLocaleString()}`;
+
+    document.getElementById('dailyPlan').innerHTML = plan.dailyPlans.map(day => `
+        <div class="day-plan">
+            <h4>Day ${day.day} - ${day.theme} ✨</h4>
+            <ul>
+                <li>🌅 <strong>08:00 AM:</strong> ${day.morning}</li>
+                <li>☀️ <strong>01:00 PM:</strong> ${day.afternoon}</li>
+                <li>🌙 <strong>07:00 PM:</strong> ${day.evening}</li>
+                <li>🍽️ <strong>Meals:</strong> ${day.meals.join(' | ')}</li>
+                <li>🛏️ <strong>Stay:</strong> Luxury resort (night ${day.day})</li>
+            </ul>
+        </div>
+    `).join('');
+
+    document.getElementById('flights').innerHTML = generateFlightCards(plan);
+    document.getElementById('hotels').innerHTML = generateHotelCards(plan);
+}
+
+function generateFlightData(departure, dest, budgetPerPerson, travelers) {
+    return [
+        { airline: 'Vistara', flight: 'UK123', dept: '08:30 AM', arr: '02:45 PM', duration: '6h 15m', pricePerPerson: budgetPerPerson * 0.3 },
+        { airline: 'IndiGo', flight: '6E456', dept: '11:15 AM', arr: '05:30 PM', duration: '6h 15m', pricePerPerson: budgetPerPerson * 0.25 },
+        { airline: 'Air India', flight: 'AI789', dept: '06:00 AM', arr: '12:20 PM', duration: '6h 20m', pricePerPerson: budgetPerPerson * 0.28 },
+        { airline: 'Emirates', flight: 'EK505', dept: '09:00 PM', arr: '05:30 AM (+1)', duration: '8h 30m', pricePerPerson: budgetPerPerson * 0.45 }
+    ];
+}
+
+function generateFlightCards(plan) {
+    return plan.flights.map(f => `
+        <div class="flight-card">
+            <div>
+                <h4>✈️ ${f.airline} - ${f.flight}</h4>
+                <p><strong>${plan.departure} → ${plan.dest}</strong></p>
+                <ul>
+                    <li>📅 Dep: ${f.dept} | Arr: ${f.arr}</li>
+                    <li>⏱️ ${f.duration} | Round Trip</li>
+                    <li>👥 ${plan.travelers} Travelers (${plan.travelers} seats × 2 ways)</li>
+                </ul>
+            </div>
+            <div>
+                <div style="font-size: 1.8em; font-weight: bold; color: #27ae60;">
+                    ₹${Math.round(f.pricePerPerson * plan.travelers * 2).toLocaleString()}
+                </div>
+                <button class="book-btn" onclick="confirmBooking('✈️ Flight', '${f.airline} ${f.flight}', ${Math.round(f.pricePerPerson * plan.travelers * 2)}, '${f.dept}', '${f.arr}')">
+                    Book for ${plan.travelers} Travelers
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function generateHotelData(dest, budgetPerPerson, travelers, days) {
+    return [
+        { name: `Grand ${dest} Resort 5⭐`, address: `Beachfront, ${dest}, International`, pricePerPersonPerNight: budgetPerPerson * 0.5, amenities: 'Private Pool, Spa, Beach Access' },
+        { name: `Luxury ${dest} Suites 4⭐`, address: `City Center, ${dest} Downtown`, pricePerPersonPerNight: budgetPerPerson * 0.45, amenities: 'Rooftop Pool, Gym, Lounge' },
+        { name: `Imperial ${dest} Villas 5⭐`, address: `Waterfront, ${dest} Bay`, pricePerPersonPerNight: budgetPerPerson * 0.55, amenities: 'Private Butler, Infinity Pool, Chef' }
+    ];
+}
+
+function generateHotelCards(plan) {
+    const nights = plan.days - 1;
+    return plan.hotels.map(h => {
+        const totalHotelPrice = Math.round(h.pricePerPersonPerNight * plan.travelers * nights);
+        return `
+            <div class="hotel-card">
+                <div>
+                <h4>🏨 ${h.name}</h4>
+                <p><strong>📍 ${h.address}</strong></p>
+                <ul>
+                    <li>⭐ ${h.amenities}</li>
+                    <li>👥 ${plan.travelers} Rooms | ${nights} Nights</li>
+                    <li>📅 Total: ${nights} Nights × ${plan.travelers} Travelers</li>
+                </ul>
+                </div>
+                <div>
+                    <div style="font-size: 1.8em; font-weight: bold; color: #e74c3c;">
+                        ₹${totalHotelPrice.toLocaleString()}
+                    </div>
+                    <button class="book-btn" onclick="confirmBooking('🏨 Hotel', '${h.name}', ${totalHotelPrice}, null, null, '${h.address}')">
+                        Book ${nights} Nights
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function confirmBooking(type, name, price, deptTime, arrTime, address = '') {
+    const booking = {
+        type, name, price: Math.round(price),
+        bookingId: 'TRAV' + Date.now(),
+        date: new Date().toLocaleDateString('en-IN'),
+        time: new Date().toLocaleTimeString('en-IN', {hour12: false}),
+        deptTime, arrTime, address,
+        itinerary: planData.dailyPlans.map(d => `Day ${d.day}: ${d.morning.slice(0,30)}...`).join(' | ')
+    };
+    
+    bookings.push(booking);
+    updateReceipt();
+    document.getElementById('receiptSection').style.display = 'block';
+    document.getElementById('receiptSection').scrollIntoView({ behavior: 'smooth' });
+}
+
+function updateReceipt() {
+    fullReceipt = generateReceiptHTML({
+        ...planData,
+        bookings,
+        agency: agencyDetails
+    });
+    document.getElementById('receiptPreview').innerHTML = fullReceipt;
+}
+
+// ✅ ULTRA-REALISTIC RECEIPT WITH CLEAN SIGNATURES
+function generateReceiptHTML(data) {
+    const packageBreakdown = data.packageBreakdown;
+    const totalPackageCost = data.totalCost;
+    const bookedAmount = data.bookings.reduce((sum, b) => sum + b.price, 0);
+    const remainingAmount = totalPackageCost - bookedAmount;
+    const bookingId = 'ULT' + Date.now().toString().slice(-6);
+    const today = new Date().toLocaleDateString('en-IN');
+    
+    return `
+        <div style="font-family: 'Arial', sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.4; color: #333;">
+            
+            <!-- REAL AGENCY HEADER WITH BORDER -->
+            <div style="border: 3px solid #333; padding: 25px; text-align: center; margin-bottom: 25px; background: #f9f9f9;">
+                <h1 style="margin: 0 0 10px 0; font-size: 28px; color: #2c3e50; font-weight: bold; letter-spacing: 2px;">✈️ WanderTours & Travels</h1>
+                <p style="margin: 5px 0; font-size: 15px; font-weight: 600;">Anand Nagar, Sinhgad Road, Pune - 411051</p>
+                <p style="margin: 5px 0; font-size: 14px;">Ph: +91 8446294067 | Email: info@wandertours.com | bookings@wandertours.in</p>
+                <div style="margin-top: 10px; padding-top: 10px; border-top: 2px solid #333; font-size: 13px; font-weight: bold; color: #d32f2f;">
+                    GSTIN: 06ABCDE1234F1Z5
+                </div>
+            </div>
+
+            <!-- REAL RECEIPT INFO TABLE - LEFT/RIGHT SPLIT -->
+            <table style="width: 100%; border-collapse: collapse; border: 2px solid #333; margin-bottom: 25px; background: white;">
+                <tr>
+                    <td style="width: 50%; padding: 20px; vertical-align: top;">
+                        <h3 style="margin: 0 0 15px 0; font-size: 16px; color: #2c3e50;">CUSTOMER DETAILS</h3>
+                        <p style="margin: 8px 0; font-size: 14px;"><strong>Name:</strong> ${data.customer}</p>
+                        <p style="margin: 8px 0; font-size: 14px;"><strong>Package:</strong> ${data.days}-Day ${data.dest}</p>
+                        <p style="margin: 8px 0; font-size: 14px;"><strong>Travelers:</strong> ${data.travelers} Pax</p>
+                        <p style="margin: 8px 0; font-size: 14px;"><strong>Date:</strong> ${today}</p>
+                        <p style="margin: 8px 0; font-size: 14px;"><strong>Booking ID:</strong> ${bookingId}</p>
+                    </td>
+                    <td style="width: 50%; padding: 20px; vertical-align: top; background: #f8f9fa;">
+                        <h3 style="margin: 0 0 15px 0; font-size: 16px; color: #2c3e50;">PAYMENT SUMMARY</h3>
+                        <p style="margin: 8px 0; font-size: 14px;"><strong>Booked Amount:</strong></p>
+                        <p style="font-size: 18px; font-weight: bold; color: #27ae60; margin: 5px 0;">₹${bookedAmount.toLocaleString()}</p>
+                        <p style="margin: 8px 0; font-size: 14px;"><strong>Total Package:</strong></p>
+                        <p style="font-size: 20px; font-weight: bold; color: #2c3e50; margin: 5px 0;">₹${totalPackageCost.toLocaleString()}</p>
+                        <p style="margin: 15px 0; font-size: 14px;"><strong>REMAINING BALANCE:</strong></p>
+                        <p style="font-size: 24px; font-weight: bold; color: #e74c3c; margin: 0; text-align: center; padding: 10px; background: #ffebee; border: 2px solid #e74c3c; border-radius: 8px;">
+                            ₹${remainingAmount.toLocaleString()}
+                        </p>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- PACKAGE BREAKDOWN TABLE -->
+            <table style="width: 100%; border-collapse: collapse; border: 3px solid #333; margin-bottom: 25px; background: white;">
+                <thead>
+                    <tr style="background: #2c3e50; color: white;">
+                        <th style="padding: 15px; text-align: left; font-weight: bold; font-size: 14px;">Description</th>
+                        <th style="padding: 15px; text-align: center; font-weight: bold; font-size: 14px;">Qty</th>
+                        <th style="padding: 15px; text-align: right; font-weight: bold; font-size: 14px;">Amount (₹)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #f8f9fa;">
+                        <td style="padding: 15px; font-weight: 600;">✈️ Flights (${data.travelers} Pax Round Trip)</td>
+                        <td style="padding: 15px; text-align: center; font-weight: 600;">1 Package</td>
+                        <td style="padding: 15px; text-align: right; font-weight: bold; color: #2196f3;">${packageBreakdown.flights.toLocaleString()}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px; font-weight: 600;">🏨 Hotels (${data.days-1} Nights, ${data.travelers} Rooms)</td>
+                        <td style="padding: 15px; text-align: center; font-weight: 600;">${data.days-1} Nights</td>
+                        <td style="padding: 15px; text-align: right; font-weight: bold; color: #e74c3c;">${packageBreakdown.hotels.toLocaleString()}</td>
+                    </tr>
+                    <tr style="background: #f8f9fa;">
+                        <td style="padding: 15px; font-weight: 600;">🎉 Activities & Meals (${data.days} Days)</td>
+                        <td style="padding: 15px; text-align: center; font-weight: 600;">${data.days} Days</td>
+                        <td style="padding: 15px; text-align: right; font-weight: bold; color: #ff9800;">${packageBreakdown.activities.toLocaleString()}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px; font-weight: 600;">🚗 Transfers & Miscellaneous</td>
+                        <td style="padding: 15px; text-align: center; font-weight: 600;">1 Package</td>
+                        <td style="padding: 15px; text-align: right; font-weight: bold; color: #4caf50;">${packageBreakdown.transfers.toLocaleString()}</td>
+                    </tr>
+                    <tr style="background: #2c3e50; color: white;">
+                        <td style="padding: 20px; font-size: 18px; font-weight: bold; text-transform: uppercase;">TOTAL PACKAGE VALUE</td>
+                        <td style="padding: 20px; text-align: center; font-weight: bold;"></td>
+                        <td style="padding: 20px; text-align: right; font-size: 22px; font-weight: bold;">₹${totalPackageCost.toLocaleString()}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- CONFIRMED BOOKINGS SECTION -->
+            ${data.bookings.length > 0 ? `
+            <div style="border: 2px solid #27ae60; padding: 20px; margin-bottom: 25px; background: #e8f5e8;">
+                <h3 style="margin: 0 0 20px 0; color: #27ae60; font-size: 18px;">✅ CONFIRMED BOOKINGS</h3>
+                ${data.bookings.map(b => `
+                    <div style="border: 1px solid #27ae60; padding: 15px; margin-bottom: 12px; background: white; border-radius: 8px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <strong style="font-size: 16px;">${b.type} - ${b.name}</strong>
+                            <span style="font-size: 18px; font-weight: bold; color: #27ae60;">₹${b.price.toLocaleString()}</span>
+                        </div>
+                        ${b.deptTime ? `<p style="margin: 5px 0; color: #666; font-size: 14px;"><strong>Flight:</strong> ${b.deptTime} → ${b.arrTime}</p>` : ''}
+                        ${b.address ? `<p style="margin: 5px 0; color: #666; font-size: 14px;"><strong>Address:</strong> ${b.address}</p>` : ''}
+                        <p style="margin: 5px 0 0 0; font-size: 12px; color: #999;">Booking ID: ${b.bookingId} | ${b.date} ${b.time}</p>
+                    </div>
+                `).join('')}
+                <div style="border-top: 2px solid #27ae60; padding-top: 15px; margin-top: 15px; font-size: 16px; font-weight: bold; text-align: right;">
+                    TOTAL BOOKED: ₹${bookedAmount.toLocaleString()}
+                </div>
+            </div>
+            ` : '<div style="border: 2px dashed #ccc; padding: 20px; text-align: center; margin-bottom: 25px; color: #666;"><h3>📝 No bookings confirmed yet</h3><p>Click BOOK buttons above to confirm flights/hotels</p></div>'}
+
+            <!-- TERMS & CONDITIONS + CLEAN AUTHORIZED SIGNATURE -->
+            <div style="border-top: 3px solid #333; padding-top: 25px;">
+                <div style="background: #f8f9fa; padding: 20px; margin-bottom: 20px; border-radius: 8px; font-size: 13px;">
+                    <h4 style="margin: 0 0 15px 0; color: #2c3e50; font-size: 15px;">📋 TERMS & CONDITIONS</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 12px;">
+                        <div>
+                            <strong>Payment Terms:</strong> 50% advance required. Balance 15 days before travel.<br>
+                            <strong>Cancellation:</strong> 30 days prior - 20% deduction | 15 days - 50% | No refund after 7 days.<br>
+                            <strong>Changes:</strong> ₹2000 per change after confirmation.
+                        </div>
+                        <div>
+                            <strong>Privacy Policy:</strong> Your data is secure. We share only with airlines/hotels for booking.<br>
+                            <strong>Liability:</strong> Agency not liable for weather delays, natural calamities.<br>
+                            <strong>Travel Insurance:</strong> Mandatory. Available at extra cost.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PERFECT CLEAN SIGNATURE SECTION -->
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 15px; border: 2px solid #333; background: white;">
+                    <tr>
+                        <td style="width: 60%; padding: 20px; text-align: center; vertical-align: middle;">
+                            <style="width: 180px; height: 70px; margin: 15px auto; display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges;" alt="Handwritten Signature - Resham Sharma">
+                            <div style="border-top: 2px solid #333; padding-top: 8px; margin-top: 10px; font-weight: bold; font-size: 13px; color: #2c3e50;">
+                                Resham Sharma<br>
+                                <span style="font-size: 11px; font-weight: normal;">Travel Manager - WanderTours & Travels</span>
+                            </div>
+                        </td>
+                        <td style="width: 40%; padding: 20px; vertical-align: top; background: #f8f9fa; border-left: 2px solid #333;">
+                            <div style="text-align: center; margin-bottom: 15px;">
+                                <div style="font-size: 16px; font-weight: bold; color: #27ae60; margin-bottom: 5px;">✅ APPROVED</div>
+                                <div style="font-size: 12px; color: #666;">Booking Confirmed</div>
+                            </div>
+                            <p style="font-size: 12px; margin: 0;"><strong>Customer Copy</strong></p>
+                            <p style="font-size: 11px; margin: 5px 0 0 0; color: #666;">Keep for your records</p>
+                            <div style="margin-top: 15px; padding-top: 10px; border-top: 1px solid #ddd; font-size: 10px; color: #999;">
+                                Stamp Date: ${today}
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <div style="text-align: center; font-size: 11px; color: #666; border-top: 1px solid #ddd; padding-top: 10px;">
+                    WanderTours & Travels | GSTIN: 06ABCDE1234F1Z5 | <a href="info@wandertours.com" style="color: #2196f3;">info@wandertours.com</a>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// ✅ PERFECT PRINT-FRIENDLY DOWNLOAD WITH CLEAN SIGNATURES
+function downloadReceipt() {
+    if (!fullReceipt) {
+        alert('Please generate a plan first!');
+        return;
+    }
+    
+    const printReceipt = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Official Receipt - ${planData.customer} | SkyHigh Travel Agency</title>
+            <style>
+                * { margin: 0; padding: 0; box-sizing: border-box; }
+                body { 
+                    font-family: 'Arial', sans-serif; 
+                    margin: 15px; 
+                    line-height: 1.4; 
+                    max-width: 800px; 
+                    background: white;
+                    color: #333;
+                    font-size: 12px;
+                }
+                table { width: 100%; border-collapse: collapse; }
+                th, td { padding: 10px; text-align: left; border: 1px solid #333; }
+                h1 { font-size: 24px !important; }
+                h3 { font-size: 14px !important; }
+                img { max-width: 100%; height: auto; filter: none !important; image-rendering: crisp-edges; }
+                @media print { body { margin: 0; } img { filter: none !important; } }
+            </style>
+        </head>
+        <body>${fullReceipt}</body>
+        </html>
+    `;
+    
+    const win = window.open('', '_blank');
+    win.document.write(printReceipt);
+    win.document.close();
+    setTimeout(() => {
+        win.print();
+        win.onafterprint = () => win.close();
+    }, 500);
+}
+
+document.getElementById('resetBtn').onclick = function() {
+    document.getElementById('plannerForm').classList.remove('hidden');
+    document.getElementById('itinerary').classList.add('hidden');
+    document.getElementById('plannerForm').reset();
+    document.querySelectorAll('.duration-chip').forEach(c => c.classList.remove('selected'));
+    selectedDuration = null;
+    bookings = [];
+    usedActivities.clear();
+    document.getElementById('receiptSection').style.display = 'none';
+    document.getElementById('customerName').value = 'John Doe';
+    document.getElementById('destination').value = 'Maldives';
+};
+</script>

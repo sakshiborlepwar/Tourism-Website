@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traveler Journey Timeline | Wanderlust</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --timeline-blue: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            --timeline-gold: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --glass-overlay: rgba(255, 255, 255, 0.9);
+            --shadow-timeline: 0 20px 60px rgba(59, 130, 246, 0.15);
+            --radius-timeline: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 50%, #e0f2fe 100%);
+            color: #1e293b;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 2px;
+            height: 100%;
+            background: var(--timeline-blue);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Modern Navbar */
+        .timeline-navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(30px);
+            border-bottom: 2px solid rgba(59, 130, 246, 0.2);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--timeline-blue);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #475569;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            border: 2px solid transparent;
+            background: linear-gradient(white, white) padding-box, var(--timeline-blue) border-box;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: var(--timeline-blue);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Timeline Hero */
+        .timeline-hero {
+            min-height: 100vh;
+            padding: 160px 5% 80px;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Progress Header */
+        .progress-header {
+            text-align: center;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-timeline);
+            padding: 3rem 2.5rem;
+            margin-bottom: 4rem;
+            box-shadow: var(--shadow-timeline);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .header-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--timeline-blue);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-around;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #1d4ed8;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* TIMELINE ITEMS */
+        .timeline-container {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+            max-height: 2000px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            position: relative;
+            animation: slideInUp 0.8s ease forwards;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .timeline-item.left {
+            flex-direction: row;
+        }
+
+        .timeline-item.right {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: var(--card-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: var(--radius-timeline);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-timeline);
+            position: relative;
+            transform: translateY(0);
+            transition: all 0.4s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(59, 130, 246, 0.25);
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--timeline-gold);
+            border: 5px solid #fff;
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            box-shadow: 0 0 20px rgba(234, 179, 8, 0.6);
+        }
+
+        .timeline-date {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--timeline-gold);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(234, 179, 8, 0.4);
+            white-space: nowrap;
+        }
+
+        .traveler-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .traveler-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--timeline-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.4rem;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .traveler-meta h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+        }
+
+        .traveler-email {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .feedback-message {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #334155;
+            font-style: italic;
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .feedback-message::before {
+            content: '“';
+            font-size: 4rem;
+            color: rgba(59, 130, 246, 0.2);
+            position: absolute;
+            top: -20px;
+            left: 0;
+            font-family: serif;
+        }
+
+        .feedback-rating {
+            display: flex;
+            gap: 0.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .star {
+            color: #fbbf24;
+            font-size: 1.3rem;
+        }
+
+        /* Empty Timeline */
+        .empty-timeline {
+            text-align: center;
+            padding: 8rem 4rem;
+            background: var(--card-bg);
+            border-radius: var(--radius-timeline);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* CTA Button */
+        .cta-timeline {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem 3rem;
+            background: var(--timeline-blue);
+            color: white;
+            border-radius: var(--radius-timeline);
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: var(--shadow-timeline);
+            margin: 4rem auto;
+            transition: all 0.4s ease;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .cta-timeline:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 80px rgba(59, 130, 246, 0.35);
+        }
+
+        @keyframes slideInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body::before {
+                left: 30px;
+            }
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 60px;
+            }
+            .timeline-item.right {
+                flex-direction: row;
+            }
+            .timeline-dot {
+                left: 30px;
+            }
+            .timeline-date {
+                left: 30px;
+                transform: translateX(0);
+            }
+            .nav-links {
+                display: none;
+            }
+            .progress-stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Timeline Navbar -->
+    <nav class="timeline-navbar">
+        <div class="nav-container">
+            <div class="logo">WanderTours & Travels</div>
+            <ul class="nav-links">
+                <li><a href="main">Home</a></li>
+                <li><a href="/bookings">Bookings</a></li>
+                <li><a href="/contacts">Contacts</a></li>
+                <li><a href="/feedbacks">Feedback</a></li>
+                <li><a href="/admin">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Timeline Journey -->
+    <section class="timeline-hero">
+        <div class="container">
+            <!-- Progress Header -->
+            <div class="progress-header">
+                <h1 class="header-title">Traveler Journey Feedback</h1>
+                <div class="progress-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">{{ feedbacks|length if feedbacks else 0 }}</div>
+                        <div class="stat-label">Stories Shared</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4.9/5</div>
+                        <div class="stat-label">Avg Rating</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">{{ (feedbacks|length * 92)|int / 100 if feedbacks else 0 }}%</div>
+                        <div class="stat-label">Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+
+            {% if feedbacks %}
+            <div class="timeline-container">
+                {% for fb in feedbacks %}
+                <div class="timeline-item {{ 'left' if loop.index0 % 2 == 0 else 'right' }}">
+                    <div class="timeline-date">{{ fb.timestamp }}</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="traveler-info">
+                            <div class="traveler-avatar">
+                                {{ fb.name[0].upper() if fb.name else 'T' }}
+                            </div>
+                            <div class="traveler-meta">
+                                <h3>{{ fb.name or 'Traveler' }}</h3>
+                                <p class="traveler-email">{{ fb.email }}</p>
+                            </div>
+                        </div>
+                        <div class="feedback-message">
+                            {{ fb.message }}
+                        </div>
+                        <div class="feedback-rating">
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-timeline">
+                <i class="fas fa-road" style="font-size: 6rem; color: #cbd5e1; margin-bottom: 2rem;"></i>
+                <h2 style="font-size: 2.5rem; font-weight: 600; color: #475569; margin-bottom: 1rem;">
+                    No Timeline Entries
+                </h2>
+                <p style="font-size: 1.3rem; color: #64748b;">First traveler stories will appear here chronologically</p>
+            </div>
+            {% endif %}
+
+            <!-- CTA -->
+            <a href="main" class="cta-timeline">
+                <i class="fas fa-map-location-dot"></i>
+                Start Your Journey
+            </a>
+        </div>
+    </section>
+
+    <script>
+        // Animate timeline items on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = `${index * 0.2}s`;
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        });
+
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>

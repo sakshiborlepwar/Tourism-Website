@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WanderTours & Travels | Luxury Travel Experiences</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html { 
+      font-family: 'Inter', sans-serif; 
+      line-height: 1.6;
+      color: #1f2937;
+      overflow-x: hidden;
+    }
+
+    /* HERO SECTION - DEAD CENTER */
+    .hero-section {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), 
+                  url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100vw;
+      height: 100vh;
+      padding: 0 20px;
+    }
+
+    .hero-main-title {
+      font-size: 4.8rem;
+      font-weight: 800;
+      margin-bottom: 36px;
+      letter-spacing: -0.06em;
+      line-height: 1.0;
+      white-space: nowrap;
+      color: #ffffff;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.6);
+      max-width: 100%;
+    }
+
+    .hero-subtitle-main {
+      font-size: 1.9rem;
+      font-weight: 400;
+      margin-bottom: 28px;
+      opacity: 0.95;
+      font-style: italic;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-description {
+      font-size: 1.4rem;
+      font-weight: 300;
+      margin-bottom: 72px;
+      opacity: 0.9;
+      max-width: 800px;
+      line-height: 1.75;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 24px 64px;
+      background: #2563eb;
+      color: white;
+      text-decoration: none;
+      border-radius: 16px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 16px 40px rgba(37,99,235,0.4);
+    }
+
+    .hero-cta:hover {
+      background: #1d4ed8;
+      transform: translateY(-4px);
+      box-shadow: 0 24px 60px rgba(37,99,235,0.5);
+    }
+
+    /* STATS SECTION - SMALLER BOXES */
+    .stats-section {
+      padding: 100px 0;
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 40px;
+    }
+
+    .stat-item {
+      padding: 24px 16px;
+    }
+
+    .stat-item h3 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #2563eb;
+      margin-bottom: 12px;
+      line-height: 1;
+    }
+
+    .stat-item p {
+      font-size: 1rem;
+      color: #6b7280;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    /* FINAL CTA */
+    .cta-section {
+      padding: 120px 0;
+      background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+      color: white;
+      text-align: center;
+    }
+
+    .cta-title {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-subtitle {
+      font-size: 1.3rem;
+      margin-bottom: 56px;
+      opacity: 0.95;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 24px 64px;
+      background: white;
+      color: #1e40af;
+      text-decoration: none;
+      border-radius: 18px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 24px 60px rgba(255,255,255,0.3);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 32px 80px rgba(255,255,255,0.4);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1200px) {
+      .hero-main-title { font-size: 4.2rem; }
+    }
+
+    @media (max-width: 1024px) {
+      .hero-main-title { font-size: 3.8rem; }
+    }
+
+    @media (max-width: 768px) {
+      .hero-main-title { 
+        font-size: 3rem; 
+        white-space: normal;
+        line-height: 1.15;
+        max-width: 95vw;
+      }
+      .hero-subtitle-main { font-size: 1.6rem; }
+      .hero-description { font-size: 1.25rem; }
+      .container { padding: 0 24px; }
+      .stats-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 32px; 
+      }
+      .cta-title { font-size: 2.6rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-main-title { font-size: 2.6rem; }
+      .hero-content { padding: 0 16px; }
+      .stats-grid { 
+        grid-template-columns: 1fr; 
+        gap: 28px; 
+      }
+      .stat-item h3 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HERO SECTION - DEAD CENTER -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-main-title">Welcome To WanderTours & Travels</h1>
+      <p class="hero-subtitle-main">Luxury Travel Redefined</p>
+      <p class="hero-description">
+        Curated experiences for discerning travelers seeking extraordinary destinations 
+        and impeccable service worldwide.
+      </p>
+      <a href="/signin" class="hero-cta">Discover Journeys</a>
+    </div>
+  </section>
+
+  <!-- STATS - SMALLER & CLEANER -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <h3>10,000+</h3>
+          <p>Journeys Completed</p>
+        </div>
+        <div class="stat-item">
+          <h3>98%</h3>
+          <p>Client Satisfaction</p>
+        </div>
+        <div class="stat-item">
+          <h3>50+</h3>
+          <p>Countries Served</p>
+        </div>
+        <div class="stat-item">
+          <h3>24/7</h3>
+          <p>Concierge Service</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <h2 class="cta-title">Ready For Your Journey?</h2>
+      <p class="cta-subtitle">
+        Let our travel experts craft your perfect itinerary with exclusive access 
+        and personalized service from start to finish.
+      </p>
+      <a href="/signin" class="cta-button">Begin Planning</a>
+    </div>
+  </section>
+</body>
+</html>

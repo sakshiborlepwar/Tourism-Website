@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JourneyExplorer - Our Epic Story</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --accent-gold: #FFD700;
+            --dark-bg: #0a0a23;
+            --card-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            --glass-bg: rgba(255,255,255,0.1);
+            --glass-border: rgba(255,255,255,0.2);
+            --text-light: #ffffff;
+            --text-muted: rgba(255,255,255,0.7);
+            --warning-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--text-light);
+            overflow-x: hidden;
+            background: var(--dark-bg);
+        }
+
+        /* Enhanced Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10,10,35,0.95);
+            backdrop-filter: blur(25px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            transition: all 0.4s ease;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-gold);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 80%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120,119,198,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,119,198,0.3) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(102,126,234,0.4) 0%, rgba(118,75,162,0.4) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="a" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23667eea" stop-opacity="0.05"/></radialGradient></defs><circle fill="url(%23a)" cx="20" cy="20" r="15"/><circle fill="url(%23a)" cx="80" cy="80" r="12"/><circle fill="url(%23a)" cx="60" cy="30" r="8"/></svg>') repeat;
+            animation: float 20s ease-in-out infinite;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 2rem;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(4rem, 10vw, 7rem);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease 0.5s forwards;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease 0.8s forwards;
+            font-weight: 300;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Sections */
+        .section {
+            padding: 140px 5%;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 6vw, 4.5rem);
+            margin-bottom: 5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 5px;
+            background: var(--accent-gold);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+
+        /* Founders Section */
+        .founders {
+            background: rgba(255,255,255,0.05);
+            border-radius: 30px;
+            padding: 4rem;
+            margin: 3rem 0;
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .founders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .founder-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--glass-bg);
+            border-radius: 25px;
+            transition: all 0.5s ease;
+            border: 1px solid var(--glass-border);
+        }
+
+        .founder-card:hover {
+            transform: translateY(-20px);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .founder-avatar {
+            width: 120px;
+            height: 120px;
+            background: var(--secondary-gradient);
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 20px 40px rgba(240,87,108,0.4);
+        }
+
+        /* Detailed Timeline */
+        .timeline {
+            position: relative;
+            max-width: 1400px;
+            margin: 4rem auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 8px;
+            background: var(--primary-gradient);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+            box-shadow: 0 0 20px rgba(102,126,234,0.3);
+        }
+
+        .timeline-item {
+            margin: 5rem 0;
+            position: relative;
+            width: 48%;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 1s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 52%;
+        }
+
+        .timeline-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            padding: 3rem;
+            border-radius: 25px;
+            position: relative;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--glass-border);
+        }
+
+        .timeline-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--secondary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            box-shadow: 0 15px 35px rgba(240,87,108,0.5);
+        }
+
+        .timeline-year {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .timeline-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .timeline-metrics {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .metric {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            min-width: 120px;
+        }
+
+        .metric-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        /* Challenges Section */
+        .challenges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin: 4rem 0;
+        }
+
+        .challenge-card {
+            background: linear-gradient(135deg, rgba(245,87,108,0.2) 0%, rgba(249,93,251,0.2) 100%);
+            backdrop-filter: blur(20px);
+            padding: 3rem 2.5rem;
+            border-radius: 25px;
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .challenge-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--secondary-gradient);
+        }
+
+        .challenge-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--secondary-gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 2rem;
+            box-shadow: 0 15px 30px rgba(240,87,108,0.4);
+        }
+
+        /* Growth Dashboard */
+        .dashboard {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border-radius: 30px;
+            padding: 4rem;
+            border: 1px solid var(--glass-border);
+            margin: 4rem 0;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .dashboard-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.5s ease;
+            border: 1px solid var(--glass-border);
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .dashboard-number {
+            font-size: 4.5rem;
+            font-weight: 800;
+            background: var(--success-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin: 4rem 0;
+        }
+
+        .team-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 25px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            transition: all 0.5s ease;
+        }
+
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        /* Vision Section */
+        .vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            margin: 6rem 0;
+            align-items: center;
+        }
+
+        .vision-text {
+            font-size: 1.3rem;
+            line-height: 1.9;
+        }
+
+        .vision-graphic {
+            position: relative;
+        }
+
+        .future-circle {
+            width: 300px;
+            height: 300px;
+            background: conic-gradient(from 0deg, var(--primary-gradient), var(--secondary-gradient), var(--success-gradient));
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            animation: rotate 20s linear infinite;
+            box-shadow: 0 0 50px rgba(102,126,234,0.5);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--primary-gradient);
+            text-align: center;
+            padding: 8rem 5%;
+            margin: 6rem 5% 2rem;
+            border-radius: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--accent-gold);
+            box-shadow: 0 0 20px rgba(255,215,0,0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .timeline::before { left: 35px; }
+            .timeline-item { width: 100%; left: 80px !important; }
+            .vision { grid-template-columns: 1fr; gap: 3rem; }
+            .founders-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 5px;
+            background: var(--secondary-gradient);
+            z-index: 1001;
+            border-radius: 0 0 10px 10px;
+        }
+        
+        /* Financial Timeline - COMPLETE WORKING VERSION */
+.financial-timeline {
+    position: relative;
+    max-width: 1400px;
+    margin: 4rem auto;
+    padding: 2rem 0;
+}
+
+.financial-timeline::before {
+    content: '';
+    position: absolute;
+    width: 6px;
+    background: var(--warning-gradient);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 3px;
+    z-index: 1;           /* Line stays behind content */
+    box-shadow: 0 0 20px rgba(240, 87, 108, 0.4);
+}
+
+.financial-item {
+    width: 48%;
+    margin: 5rem 0;
+    position: relative;
+    z-index: 2;            /* Content above line */
+}
+
+.financial-item:nth-child(odd) { 
+    left: 0; 
+}
+.financial-item:nth-child(even) { 
+    left: 52%; 
+}
+
+/* CONNECTION DOTS (makes it look attached) */
+.financial-item::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: var(--warning-gradient);
+    border: 3px solid var(--glass-bg);
+    border-radius: 50%;
+    top: 2.5rem;
+    right: -10px;
+    z-index: 3;
+    box-shadow: 0 0 15px rgba(240, 87, 108, 0.6);
+}
+
+.financial-item:nth-child(even)::before {
+    right: auto;
+    left: -10px;
+}
+
+.financial-content {
+    background: var(--glass-bg);
+    backdrop-filter: blur(25px);
+    padding: 2.5rem;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    position: relative;
+    box-shadow: var(--card-shadow);
+    margin-left: 1rem;     /* Visual connection */
+}
+
+.financial-item:nth-child(even) .financial-content {
+    margin-left: 0;
+    margin-right: 1rem;
+}
+
+.financial-year {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+         /* Roadmap */
+        .roadmap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin: 4rem 0;
+        }
+
+        .roadmap-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 25px;
+            border: 1px solid var(--glass-border);
+            position: relative;
+        }
+
+        .roadmap-number {
+            position: absolute;
+            top: -20px;
+            left: 3rem;
+            width: 50px;
+            height: 50px;
+            background: var(--secondary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+/* VISION GRAPH - EXACT MATCH TO YOUR IMAGE (UNCHANGED) */
+.vision-growth-chart {
+    max-width: 1000px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background: rgba(20, 20, 40, 0.8);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: var(--card-shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.chart-container {
+    position: relative;
+    height: 550px;
+    margin: 2rem 0;
+}
+
+/* Grid lines */
+.chart-grid {
+    position: absolute;
+    top: 0;
+    left: 60px;
+    right: 40px;
+    bottom: 0;
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+    gap: 0;
+}
+
+.grid-line {
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+    position: relative;
+}
+
+.grid-label {
+    position: absolute;
+    right: -55px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Bars */
+.chart-bars {
+    position: absolute;
+    top: 0;
+    left: 70px;
+    right: 40px;
+    bottom: 40px;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    padding-bottom: 20px;
+}
+
+.bar {
+    flex: 1;
+    background: var(--success-gradient);
+    border-radius: 8px 8px 4px 4px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,242,254,0.3);
+}
+
+.bar:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 20px 50px rgba(0,242,254,0.6);
+}
+
+.bar-2026 { height: 25%; }
+.bar-2027 { height: 45%; }
+.bar-2028 { height: 65%; }
+.bar-2029 { height: 85%; }
+.bar-2030 { height: 100%; }
+
+.bar-value {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: 700;
+    color: var(--accent-gold);
+    font-size: 0.9rem;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.bar-label {
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.85rem;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+/* X-axis */
+.x-axis {
+    position: absolute;
+    bottom: 0;
+    left: 60px;
+    right: 20px;
+    height: 30px;
+    border-top: 2px solid rgba(255,255,255,0.2);
+}
+
+.x-labels {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 8px;
+}
+
+.x-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Chart title */
+.chart-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    background: var(--success-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+}
+
+.chart-subtitle {
+    text-align: center;
+    color: var(--accent-gold);
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* NEW INFO SECTION STYLES */
+.chart-insights {
+    background: rgba(30, 30, 60, 0.6);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-top: 2rem;
+    border: 1px solid rgba(0,242,254,0.2);
+    backdrop-filter: blur(15px);
+}
+
+.insights-title {
+    font-size: 1.4rem;
+    color: var(--accent-gold);
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.insight-card {
+    background: rgba(40, 40, 80, 0.5);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border-left: 4px solid var(--success-gradient);
+    transition: all 0.3s ease;
+}
+
+.insight-card:hover {
+    transform: translateX(8px);
+    box-shadow: 0 10px 30px rgba(0,242,254,0.2);
+}
+
+.insight-icon {
+    font-size: 1.8rem;
+    background: var(--success-gradient);
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    color: #000;
+}
+
+.insight-number {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent-gold);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.insights-footer {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .vision-growth-chart {
+        padding: 1.5rem;
+        margin: 2rem 0;
+    }
+    
+    .chart-container {
+        height: 300px;
+    }
+    
+    .chart-bars {
+        gap: 15px;
+    }
+    
+    .insights-grid {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="scroll-progress"></div>
+
+    <!-- Hero -->
+    <section id="story" class="hero">
+        <div class="hero-content">
+            <h1>From ₹0 to ₹250Cr Empire</h1>
+            <p class="hero-subtitle">Chakan garage → Global leader. 25K+ dreamers served. This is the story that proves YOUR dream is possible.</p>
+        </div>
+    </section>
+
+    <!-- Founders -->
+    <section id="founders" class="section">
+        <h2 class="section-title">The Dream Team</h2>
+        <div class="founders">
+            <div class="founders-grid">
+                <div class="founder-card fade-in">
+                    <div class="founder-avatar"><i class="fas fa-rocket"></i></div>
+                    <h3>Anjali Mehta</h3>
+                    <p class="text-muted">CEO & Visionary<br>Ex-IITian who quit corporate to chase freedom</p>
+                    <div style="margin-top: 1.5rem;">
+                        <i class="fab fa-linkedin text-muted" style="font-size: 1.5rem; margin: 0 0.5rem;"></i>
+                        <i class="fab fa-twitter text-muted" style="font-size: 1.5rem; margin: 0 0.5rem;"></i>
+                    </div>
+                </div>
+                <div class="founder-card fade-in">
+                    <div class="founder-avatar" style="background: var(--success-gradient);"><i class="fas fa-chart-line"></i></div>
+                    <h3>Priya Patel</h3>
+                    <p class="text-muted">COO & Operations<br>Built partnerships with 200+ luxury resorts</p>
+                    <div style="margin-top: 1.5rem;">
+                        <i class="fab fa-linkedin text-muted" style="font-size: 1.5rem; margin: 0 0.5rem;"></i>
+                    </div>
+                </div>
+                <div class="founder-card fade-in">
+                    <div class="founder-avatar" style="background: var(--success-gradient);"><i class="fas fa-code"></i></div>
+                    <h3>Akshay Desai</h3>
+                    <p class="text-muted">CTO & Tech<br>AI personalization engine creator</p>
+                    <div style="margin-top: 1.5rem;">
+                        <i class="fab fa-github text-muted" style="font-size: 1.5rem; margin: 0 0.5rem;"></i>
+                        <i class="fab fa-linkedin text-muted" style="font-size: 1.5rem; margin: 0 0.5rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Timeline -->
+    <section id="timeline" class="section">
+        <h2 class="section-title">11-Year Transformation</h2>
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <div class="timeline-icon"><i class="fas fa-seedling"></i></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2015</div>
+                    <h3 class="timeline-title">₹0 Startup</h3>
+                    <p>3 friends in Chakan garage. First weekend tour to Lonavala. 12 clients. ₹25K revenue.</p>
+                    <div class="timeline-metrics">
+                        <div class="metric">
+                            <div class="metric-number">3</div>
+                            <div>Team</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">₹25K</div>
+                            <div>Revenue</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">12</div>
+                            <div>Clients</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-icon"><i class="fas fa-fire"></i></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2018</div>
+                    <h3 class="timeline-title">Maldives 48hr Sellout</h3>
+                    <p>First luxury package. Sold 50 spots in 48 hours. Proved premium pricing works.</p>
+                    <div class="timeline-metrics">
+                        <div class="metric">
+                            <div class="metric-number">50</div>
+                            <div>Packages</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">₹2Cr</div>
+                            <div>Revenue</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">500</div>
+                            <div>Total Clients</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-icon"><i class="fas fa-globe"></i></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2021</div>
+                    <h3 class="timeline-title">COVID Pivot Success</h3>
+                    <p>Virtual tours reached 1L+. Post-recovery: 10K travelers. Industry awards won.</p>
+                    <div class="timeline-metrics">
+                        <div class="metric">
+                            <div class="metric-number">30+</div>
+                            <div>Countries</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">10K</div>
+                            <div>Travelers</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">₹50Cr</div>
+                            <div>Revenue</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-icon"><i class="fas fa-crown"></i></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2026</div>
+                    <h3 class="timeline-title">Market Leader</h3>
+                    <p>AI-driven personalization. Carbon-neutral trips. 75 experts. Global domination.</p>
+                    <div class="timeline-metrics">
+                        <div class="metric">
+                            <div class="metric-number">50+</div>
+                            <div>Countries</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">25K+</div>
+                            <div>Journeys</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">₹250Cr</div>
+                            <div>Revenue</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Challenges -->
+    <section id="challenges" class="section">
+        <h2 class="section-title">Lessons From Failures</h2>
+        <div class="challenges-grid">
+            <div class="challenge-card fade-in">
+                <div class="challenge-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                <h3>2017: Near Bankruptcy</h3>
+                <p>Cheap packages failed. Lost ₹15L. Lesson: Premium > Discount.</p>
+            </div>
+            <div class="challenge-card fade-in">
+                <div class="challenge-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>2020: COVID Zero Revenue</h3>
+                <p>100% cancellations. Pivot to virtual tours saved company.</p>
+            </div>
+            <div class="challenge-card fade-in">
+                <div class="challenge-icon"><i class="fas fa-users"></i></div>
+                <h3>2023: Team Exodus</h3>
+                <p>20 employees left. Rebuilt with equity sharing model.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Growth Dashboard -->
+    <section id="growth" class="section">
+        <h2 class="section-title">Growth Metrics</h2>
+        <div class="dashboard">
+            <div class="dashboard-grid">
+                <div class="dashboard-card fade-in">
+                    <div class="dashboard-number">50X</div>
+                    <div>Revenue Growth</div>
+                    <div style="font-size: 0.9rem; opacity: 0.7;">₹5L → ₹250Cr</div>
+                </div>
+                <div class="dashboard-card fade-in">
+                    <div class="dashboard-number">500X</div>
+                    <div>Client Growth</div>
+                    <div style="font-size: 0.9rem; opacity: 0.7;">50 → 25K+</div>
+                </div>
+                <div class="dashboard-card fade-in">
+                    <div class="dashboard-number">98%</div>
+                    <div>Repeat Rate</div>
+                    <div style="font-size: 0.9rem; opacity: 0.7;">Industry: 23%</div>
+                </div>
+                <div class="dashboard-card fade-in">
+                    <div class="dashboard-number">75</div>
+                    <div>Team Size</div>
+                    <div style="font-size: 0.9rem; opacity: 0.7;">Remote-first</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section id="team" class="section">
+        <h2 class="section-title">Powerhouse Team</h2>
+        <div class="team-grid">
+            <div class="team-card fade-in">
+                <div class="team-avatar"><i class="fas fa-plane"></i></div>
+                <h4>25 Destination Experts</h4>
+                <p>Local guides in 50+ countries. 10+ years experience each.</p>
+            </div>
+            <div class="team-card fade-in">
+                <div class="team-avatar"><i class="fas fa-robot"></i></div>
+                <h4>15 Tech Wizards</h4>
+                <p>AI, VR, mobile app developers. Built from scratch.</p>
+            </div>
+            <div class="team-card fade-in">
+                <div class="team-avatar"><i class="fas fa-handshake"></i></div>
+                <h4>20 Partnership Managers</h4>
+                <p>200+ luxury resorts, airlines, experiences.</p>
+            </div>
+        </div>
+    </section>
+
+       <!-- NEW: Financial Timeline -->
+    <section id="financial" class="section">
+        <h2 class="section-title">Financial Journey</h2>
+        <div class="financial-timeline">
+            <div class="financial-item fade-in">
+                <div class="financial-content">
+                    <div class="financial-year">2015</div>
+                    <h4>₹25K Revenue</h4>
+                    <p>Bootstrapped from savings</p>
+                </div>
+            </div>
+            <div class="financial-item fade-in">
+                <div class="financial-content">
+                    <div class="financial-year">2018</div>
+                    <h4>₹2Cr Revenue</h4>
+                    <p>Maldives breakthrough</p>
+                </div>
+            </div>
+            <div class="financial-item fade-in">
+                <div class="financial-content">
+                    <div class="financial-year">2021</div>
+                    <h4>₹50Cr Revenue</h4>
+                    <p>Post-COVID explosion</p>
+                </div>
+            </div>
+            <div class="financial-item fade-in">
+                <div class="financial-content">
+                    <div class="financial-year">2026</div>
+                    <h4>₹250Cr Revenue</h4>
+                    <p>Market domination</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: Success Roadmap -->
+    <section id="roadmap" class="section">
+        <h2 class="section-title">Our Success Roadmap</h2>
+        <div class="roadmap">
+            <div class="roadmap-item fade-in">
+                <div class="roadmap-number">1</div>
+                <h4>Start Small</h4>
+                <p>Weekend tours → ₹25K first month</p>
+            </div>
+            <div class="roadmap-item fade-in">
+                <div class="roadmap-number">2</div>
+                <h4>Premium Pivot</h4>
+                <p>Luxury packages → 10x margins</p>
+            </div>
+            <div class="roadmap-item fade-in">
+                <div class="roadmap-number">3</div>
+                <h4>Tech Leap</h4>
+                <p>AI + Mobile → 100x scale</p>
+            </div>
+            <div class="roadmap-item fade-in">
+                <div class="roadmap-number">4</div>
+                <h4>Global Dominate</h4>
+                <p>50 countries → ₹1000Cr empire</p>
+            </div>
+        </div>
+    </section>
+
+<!-- VISION 2030 WITH EXACT GRAPH + PROFESSIONAL INFO SECTION -->
+<section id="vision" class="section">
+    <h2 class="section-title">Future Vision 2030</h2>
+
+    <!-- GRAPH (ALL FEATURES PERFECTLY PRESERVED) -->
+    <div class="vision-growth-chart fade-in">
+        <div class="chart-title">Revenue Growth to 2030</div>
+        <div class="chart-subtitle">₹250Cr → ₹1000Cr Empire</div>
+        
+        <div class="chart-container">
+            <!-- Y-axis grid -->
+            <div class="chart-grid">
+                <div class="grid-line"><span class="grid-label">₹1000Cr</span></div>
+                <div class="grid-line"><span class="grid-label">₹800Cr</span></div>
+                <div class="grid-line"><span class="grid-label">₹600Cr</span></div>
+                <div class="grid-line"><span class="grid-label">₹400Cr</span></div>
+                <div class="grid-line"><span class="grid-label">₹200Cr</span></div>
+                <div class="grid-line"><span class="grid-label">₹0</span></div>
+            </div>
+            
+            <!-- Bars (EXACT heights from your image pattern) -->
+            <div class="chart-bars">
+                <div class="bar bar-2026">
+                    <div class="bar-value">₹250Cr</div>
+                    <div class="bar-label">2026</div>
+                </div>
+                <div class="bar bar-2027">
+                    <div class="bar-value">₹450Cr</div>
+                    <div class="bar-label">2027</div>
+                </div>
+                <div class="bar bar-2028">
+                    <div class="bar-value">₹650Cr</div>
+                    <div class="bar-label">2028</div>
+                </div>
+                <div class="bar bar-2029">
+                    <div class="bar-value">₹850Cr</div>
+                    <div class="bar-label">2029</div>
+                </div>
+                <div class="bar bar-2030">
+                    <div class="bar-value">₹1000Cr</div>
+                    <div class="bar-label">2030</div>
+                </div>
+            </div>
+            
+            <!-- X-axis -->
+            <div class="x-axis">
+                <div class="x-labels">
+                    <span>2026</span>
+                    <span>2027</span>
+                    <span>2028</span>
+                    <span>2029</span>
+                    <span>2030</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW PROFESSIONAL INSIGHTS SECTION -->
+    <div class="chart-insights fade-in">
+        <h3 class="insights-title">🚀 Strategic Growth Milestones</h3>
+        
+        <div class="insights-grid">
+            <div class="insight-card">
+                <div class="insight-icon">📈</div>
+                <div class="insight-number">4X Growth</div>
+                <strong>Revenue Multiplier:</strong> From ₹250Cr to ₹1000Cr in 5 years
+            </div>
+            
+            <div class="insight-card">
+                <div class="insight-icon">⚡</div>
+                <div class="insight-number">300% CAGR</div>
+                <strong>Compound Growth:</strong> Consistent 60% YoY acceleration
+            </div>
+            
+            <div class="insight-card">
+                <div class="insight-icon">🎯</div>
+                <div class="insight-number">₹750Cr</div>
+                <strong>Mid-term Target:</strong> ₹750Cr by 2028 - Market Leadership
+            </div>
+            
+            <div class="insight-card">
+                <div class="insight-icon">🏆</div>
+                <div class="insight-number">₹1000Cr</div>
+                <strong>Empire Status:</strong> Billionaire revenue club by 2030
+            </div>
+        </div>
+        
+        <div class="insights-footer">
+            Projections based on 35% market penetration + 25% annual innovation cycles
+        </div>
+    </div>
+</section>
+
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 4.5rem; margin-bottom: 2rem;">
+            OUR Startup Story Starts Here
+        </h2>
+        <p style="font-size: 1.5rem; max-width: 800px; margin: 0 auto 3rem; line-height: 1.6;">
+            From Chakan garage to global empire. We proved it's possible. 
+            Now it's YOUR turn to build something legendary.
+        </p>
+        <button class="cta-btn" onclick="startJourney()" style="font-size: 1.4rem; padding: 25px 80px;">
+            Launch Your Journey <i class="fas fa-rocket ml-3"></i>
+        </button>
+    </section>
+
+    <script>
+        // Navigation & Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Scroll Effects
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            const scrollProgress = document.querySelector('.scroll-progress');
+            
+            header.style.background = window.scrollY > 100 ? 
+                'rgba(10,10,35,0.98)' : 'rgba(10,10,35,0.95)';
+            
+            const scrollTop = window.scrollY;
+            const docHeight = document.body.offsetHeight - window.innerHeight;
+            scrollProgress.style.width = (scrollTop / docHeight) * 100 + '%';
+        });
+
+        // Intersection Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Staggered Timeline Animation
+        document.querySelectorAll('.timeline-item').forEach((item, index) => {
+            item.style.transitionDelay = `${index * 0.15}s`;
+        });
+
+        // CTA Action
+        function startJourney() {
+            document.querySelector('.cta-section').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                alert('🚀 Welcome to JourneyExplorer!\n\nFrom garage dreams to global domination.\nYOUR legendary story starts NOW!');
+            }, 600);
+        }
+
+        // Parallax
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.querySelector('.hero').style.transform = `translateY(${scrolled * 0.4}px)`;
+        });
+    </script>
+</body>
+</html>
